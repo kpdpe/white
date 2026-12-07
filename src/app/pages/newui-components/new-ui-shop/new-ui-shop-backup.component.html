@@ -1,0 +1,401 @@
+    <!-- Hero Section -->
+<!-- terms Section -->
+<!-- <section class="data-section lightWihteLabel" *ngIf="store && storeList.length > 0">
+    <article class="container-new">
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-sm-12 col-12">
+                <div class="custom-slider-vertical"> -->
+<!-- <div class="card-slider-boxes"> -->
+<!-- <ng-container *ngFor="let item of storeList; let i = index">
+        <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"   [ngClass]="{'selected-card': store.storefront_id == item.storefront_id  }"
+        (click)="onRowSelected(item)">
+            <div class="wl-card-content" [attr.data-index]="i">
+                <h5 class="card-name">{{ item?.name }}</h5>
+            </div>
+            <div class="wl-img-card">
+                <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+            </div>
+        </div>
+</ng-container> -->
+<!-- Repeat similar blocks for other campaigns -->
+<!-- <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="storeConfig">
+    <div ngxSlickItem *ngFor="let item of storeList; let i = index" class="slide">
+      <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i" [ngClass]="{'selected-card': store.storefront_id == item.storefront_id  }"
+      (click)="onRowSelected(item)">
+      <div class="wl-card-content" [attr.data-index]="i">
+        <h5 class="card-name">{{ item?.name }}</h5>
+    </div>
+    <div class="wl-img-card">
+        <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+    </div>
+      </div>
+    </div>
+  </ngx-slick-carousel> -->
+<!-- </div> -->
+<!-- <div class="slider-indicators mt-5"></div> -->
+<!-- <div class="other-articles-list mb-0"></div> -->
+<!-- </div>
+</div> -->
+<!-- <div class="col-lg-9 col-md-8 col-sm-12 col-12">
+    <div class="wl-blog-details-tabs">
+        <section class="wl-tabs-box">
+            <ul class="nav nav-tabs mvTabsList align-items-center mb-lg-3 mb-md-2 mb-sm-2 mb-2 p-o" id="mvLTabs" role="tablist">
+                <li class="nav-item me-auto">
+                   <h3 class="sub-title"><b>{{store?.name}}</b></h3>
+                </li>
+                <li class="nav-item ms-1">
+                    <a (click)="redirectToGive(store.storefront_id)" class="btn custom-btn py-2 px-4 TopTablightBtn voilet-txt me-lg-3 me-md-3 me-sm-3 me-0">
+                        <span>Shop Now</span>
+                     </a>
+                </li>
+            </ul> -->
+<!--
+                            <div class="side-action-wl d-flex flex-wrap align-items-center justify-content-center">
+                                <a href="#" class="btn custom-btn py-2 px-4 lightBtn voilet-txt  me-lg-3 me-md-3 me-sm-3 me-0 mb-3">
+                                   <span>Shop Now</span>
+                                </a>
+
+                            </div> -->
+<!-- <div
+    class="side-social-action-wl d-flex flex-wrap align-items-center justify-content-center">
+    <a
+        class="btn likeBtnsCount custom-btn VoiletBtn py-1 px-4 text-white me-lg-2 me-md-2 me-sm-2 me-0 mb-3">
+        <i class="bi bi-hand-thumbs-up-fill me-1 "></i><span class="me-2">Like</span><span
+            class="totalLikes">0</span>
+    </a>
+    <a (click)="openShareDialogue()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <i class="bi bi-facebook"></i>
+    </a>
+    <a (click)="instagramUrlShare()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <i class="bi bi-instagram"></i>
+    </a>
+    <a (click)="threadShare()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <i class="bi bi-threads"></i>
+    </a>
+    <a (click)="twitterShare()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <i class="bi bi-twitter-x"></i>
+    </a>
+    <a (click)="whatsappShare()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+    <a (click)="emailUrl()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <i class="bi bi-envelope-fill"></i>
+    </a>
+    <a (click)="nextdoorShare()"
+        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+        <svg fill="none" height="24" viewBox="0 0 24 24" width="24"
+            xmlns="http://www.w3.org/2000/svg" class="socialBtnsLinks ">
+            <path clip-rule="evenodd"
+                d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                fill="black" fill-rule="evenodd" />
+        </svg>
+    </a>
+</div> -->
+<!-- <div class="tab-content mvTabsContent-view" id="mvTabsContent">
+    <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel" aria-labelledby="addCampBox-tab">
+        <div class="campBoxContent">
+            <div class="iframeVideoMW imge-blog-container position-relative"> -->
+<!-- <iframe src="https://www.youtube.com/embed/fWG3M_EcMw4?si=hxTgI_Sb_iV6jgNV" width="100%" height="350" id="iframevideocontent"></iframe> -->
+<!-- <img  class="defaultViewBigTileImg--box img-bg" [src]="store?.image_url"> -->
+<!-- <img  [src]="store?.image_url" width="100%" alt="default Image" class="img-fluid defaultViewBigTileImg" />
+
+</div> -->
+<!-- <div class="row m-0 w-100 py-2">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center"> -->
+<!-- <p class="blogTags mb-1 blue-txt"><span class="me-1">#Title Tag</span><span class="me-1">#Title Tag</span></p> -->
+<!-- <p class="sub-para pb-0 pt-2 mb-0">
+                                                Proceeds from store funds {{store?.campaign}}
+                                            </p>
+                                            <p class="sub-para pb-0 pt-2 mb-0">
+                                                <span class="collapsable float-left">{{ (store?.description?.length>firstCount) ? (store?.description |
+                                                    slice:0:counter)+'..':(store?.description) }}
+                                                    <span class="readTxt" *ngIf="(store?.description?.length>100)" (click)="toggleSkil()">
+                                                      {{showTxt}}
+                                                    </span>
+                                                  </span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+        </div>
+    </article>
+</section> -->
+<!-- /terms Section -->
+
+
+
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<section class="data-section lightWihteLabel" *ngIf="store && storeList.length > 0">
+  <article class="container-new">
+    <div class="row">
+
+      <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+          <section class="wl-tabs-box">
+
+            <!-- <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100"
+                id="mvLTabs" role="tablist" style="width: 100%;">
+                <ng-container *ngIf="campaign?.video_url?.trim()">
+                    <span (click)="showVideo(campaign?.video_url)">
+                        <li class="ms-1" *ngIf="!showVideoFlag && campaign.video_url != ''">
+                            <a class="playyoutubebtn"><i
+                                    class="bi bi-youtube d-flex align-items-center"></i></a>
+                        </li>
+                        <li class="ms-1" *ngIf="showVideoFlag">
+                            <a class="imagebtn"><i
+                                    class="bi bi-image d-flex align-items-center"></i></a>
+                        </li>
+                    </span>
+                </ng-container>
+            </ul> -->
+            <div class="row w-100 m-0 AllTbasContentRow">
+
+              <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+
+                <div class="lefthandBoardContent py-3 row w-100 m-0">
+
+                  <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0">
+                    <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                      <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{store?.name}}</h3>
+                      <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto"
+                          id="mvLTabsUpdate" role="tablist">
+                        <!-- Add YOUTUBE BUTTON HERE -->
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Social Links Buttons -->
+                  <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                    <!-- <a class="btn likeBtnsCount custom-btn VoiletBtn py-1 px-4 text-white me-lg-2 me-md-2 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-hand-thumbs-up-fill me-1 "></i><span class="me-2">Like</span><span
+                            class="totalLikes">0</span>
+                    </a> -->
+                    <!-- <div style="position: relative; width: 80px; height: 30px; " class="btn likeBtnsCount custom-btn VoiletBtn">
+                        <iframe id="iframe"
+                        [src]="faceBookLikeUrl | safe"
+                        width="80" height="30" style="position: absolute; top: 0; left: 0; border: none; overflow: hidden;"
+                        scrolling="no" frameborder="0"
+                        allowTransparency="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                        <div *ngIf="this.status !== 'connected'" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent;"
+                        (click)="likeButton()"></div>
+                      </div> -->
+                    <div class="position-relative mb-3 ">
+                      <!-- <iframe id="iframe"
+                      [src]="faceBookLikeUrl | safe"
+                      width="80" height="30" style=" border: none; overflow: hidden;"
+                      scrolling="no" frameborder="0"
+                      allowTransparency="true"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                      <div *ngIf="this.status !== 'connected'" style="position: absolute; top: 0; left: 0; width: 100%; background: transparent;"
+                      (click)="likeButton()"></div> -->
+                      <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                              style="border: none; overflow: hidden;" scrolling="no" frameborder="0" allowfullscreen="true"
+                              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                      </iframe>
+                    </div>
+                    <a (click)="openShareDialogue()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                    <a (click)="instagramUrlShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                    <a (click)="threadShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-threads"></i>
+                    </a>
+                    <a (click)="twitterShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a (click)="whatsappShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a (click)="emailUrl()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                    <a (click)="tiktokShare()"
+                        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                      </a>
+                    <a (click)="nextdoorShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <svg fill="none" height="24" viewBox="0 0 24 24" width="24"
+                           xmlns="http://www.w3.org/2000/svg" class="socialBtnsLinks ">
+                        <path clip-rule="evenodd"
+                              d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                              fill="black" fill-rule="evenodd" />
+                      </svg>
+                    </a>
+
+                  </div>
+
+                  <!-- Tabs Sections -->
+                  <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2" id="mvTabsContent">
+                    <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                         aria-labelledby="addCampBox-tab">
+                      <div class="campBoxContent">
+
+                        <div class="row m-0 w-100 py-2">
+                          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                            <p class="blogTags mb-1 blue-txt"><span class="me-1">Proceeds from store funds {{store?.campaign}}</span></p>
+                            <p class="sub-para pb-0 pt-2 mb-0">
+                              <!--<span class="collapsable float-left">{{ (store?.description?.length>firstCount) ? (store?.description |
+                                slice:0:counter)+'..':(store?.description) }}
+                                <span class="readTxt" *ngIf="(store?.description?.length>firstCount)" (click)="toggleSkil()">
+                                  {{showTxt}}
+                                </span>
+                              </span>-->
+                              <ng-container *ngIf="isReadMoreRefresh">
+                                <app-read-more *ngIf="store?.description" [content]="store?.description" [limit]="1000" [completeWords]="true"> </app-read-more>
+                              </ng-container>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide Action Button -->
+                  <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center for-sm order-lg-3 order-md-3 order-sm-3 order-3">
+                    <a (click)="redirectToGive(store.storefront_id)"
+                       class="btn custom-btn">
+                      <i class="bi bi-bag-heart me-2"></i> <span>Shop Now</span>
+                    </a>
+
+                  </div>
+                  <!-- slider action button end -->
+
+                </div>
+
+              </div>
+
+
+              <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                <div class="image-content-right-sides position-relative">
+                  <div class="row w-100 m-0">
+                    <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <!-- <div class="iframeVideoMW position-relative"
+                          *ngIf="showVideoFlag && campaign.video_url != ''">
+                          <iframe [src]="youtubeVideoUrl" width="100%" height="100%"
+                              id="iframevideocontent"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                              allowfullscreen class="video"></iframe>
+                      </div> -->
+                      <div class="iframeVideoMW position-relative">
+                        <img  class="defaultViewBigTileImg--box img-bg" [src]="store?.image_url">
+                      </div>
+                    </div>
+                    <div class="col-12 p-0 order-lg-1 order-md-1 order-sm-0 order-0">
+                      <!-- Slide Action Button -->
+                      <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center for-lg">
+                        <a (click)="redirectToGive(store.storefront_id)"
+                           class="btn custom-btn">
+                          <i class="bi bi-bag-heart me-2"></i> <span>Shop Now</span>
+                        </a>
+
+                      </div>
+                      <!-- slider action button end -->
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+
+            </div>
+
+
+
+
+          </section>
+        </div>
+      </div>
+      <!-- Top View Clip -->
+
+
+
+    </div>
+  </article>
+</section>
+<!-- /terms Section -->
+<!-- Video and Images -->
+<section class="data-section videoImage-sliderImage" *ngIf="store && storeList.length > 0">
+  <article class="container-new">
+    <div class="row">
+      <div class="col-12">
+        <div class="slider-imagesandVideo mt-4">
+          <h5 class="sub-title text-white lineText mb-4"><span>Stores</span></h5>
+
+          <!-- Customer Slider Start -->
+          <div class=" custom-slider-horizontal">
+            <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="storeConfig">
+              <div ngxSlickItem *ngFor="let item of storeList; let i = index" class="slide">
+                <ng-container>
+                  <div class="ar-wl-card cardBlogsTile smSizeCard bg-white p-3" [attr.data-index]="i" [ngClass]="{'selected-card': store.storefront_id == item.storefront_id  }"
+                       (click)="onRowSelected(item)">
+                    <div class="wl-card-content">
+                      <h5 class="card-name">{{ item?.name }}</h5>
+                    </div>
+                    <div class="wl-img-card">
+                      <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+                    </div>
+
+                    <!-- <div class="wl-card-content d-flex align-items-center justify-content-between">
+                      <p class="light-subpara" *ngIf="item.show_details">
+                        <strong>Items Sold:</strong> {{ item.items_sold }}
+                      </p>
+                      <p class="light-subpara" *ngIf="item.show_details">
+                        <strong>Total Revenue:</strong> {{ item.total_revenue | currency:'USD' }}
+                      </p>
+                    </div> -->
+                    <!-- <div class="wl-card-content d-flex align-items-center justify-content-between" *ngIf="item.name !== 'General Store'">
+                      <p class="light-subpara">
+                        <i class="bi bi-calendar me-1" *ngIf="item.start_date !== '01/01/0001'"></i>
+                        <span>{{ item.start_date === "01/01/0001" ? "" : item.start_date | date: 'mediumDate' }}</span>
+                        <span *ngIf="item.end_date !== '01/01/0001'">
+                          <b class="mx-1">-</b><span>{{ item.end_date | date: 'mediumDate' }}</span>
+                        </span>
+                      </p>
+                      <p class="light-subpara" *ngIf="item.end_date === '01/01/0001'">
+                        <b class="wl-status-active">{{ item.show_store ? "Active" : "Inactive" }}</b>
+                      </p>
+                    </div> -->
+                  </div>
+                </ng-container>
+              </div>
+            </ngx-slick-carousel>
+          </div>
+
+
+          <!--Custom Slider End -->
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+
+<div class="container py-5" *ngIf="noStoreFounds">
+  <div class="card">
+    <div class="card-body">
+      <h1 class="text-center voilet-txt">No Store available for shopping</h1>
+    </div>
+  </div>
+</div>

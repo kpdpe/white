@@ -1,0 +1,97 @@
+<!-- Sub header Diplayed all raffled pages except raffle dashboard-->
+<!-- <div class="col-md-12 col-lg-12 container-new" *ngIf="showSubHeader" style="padding-top:5%;">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="dropdown" *ngIf="showRaffleDropDown">
+        <ejs-dropdownlist (change)='onRaffleChange($event)' [(value)]="raffleId" [fields]='raffleDropDownFields'
+                          [dataSource]='raffleList'></ejs-dropdownlist>
+
+      </div>
+      <div class="dropdown">
+        <a class="need_main" [routerLink]="['/raffle/search/order']"
+           [queryParams]="{qrcode_id: fetchedParams.qrcode_id, organizationid: fetchedParams.organizationid, emailid: getUrlParam('emailid'), actionid: getUrlParam('actionid')}" style="cursor: pointer;">
+          <u>Need help locating your previous order?</u>
+        </a>
+      </div>
+    </div>
+    <div class="col-md-6 button-2"> -->
+<!--<div class="search-button">
+  <button type="search" class="btn">
+    <i class="bi bi-search"
+       aria-hidden="true" style="margin-right: 6px !important;"></i><span>Search</span>
+  </button>
+
+</div>-->
+<!-- <div class="cart-button">
+        <button class="btn" [routerLink]="['/raffle/order/checkout']"
+                [queryParams]="{qrcode_id: fetchedParams.qrcode_id, organizationid: fetchedParams.organizationid, emailid: getUrlParam('emailid'), actionid: getUrlParam('actionid')}">
+          <i class="bi bi-cart-fill" aria-hidden="true" style="margin-right: 6px !important;"></i><span>
+            View
+            cart
+          </span>
+        </button>
+      </div>
+      <span class="position-relative translate-middle badge rounded-pill"
+            style="color: #fff;background-color: #0F0E5B;height: 25px;margin-left: -10px;">
+        {{common.getCartRaffleBadge(organizationid,common.raffleCartType)}}
+      </span>
+    </div>
+
+  </div>
+</div> -->
+<!-- Hero Section -->
+<section class="features-hero-section purple-bg-color singleHeader py-lg-5 py-md-5 py-sm-5 py-5" *ngIf="campaignsData">
+  <article class="container-new topheader-feature-relative">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+        <div class="features-content position-relative ">
+          <h1 class="banner-title text-white mb-0" data-aos="fade-up" data-aos-offset="0" data-aos-anchor=".features-hero-section">
+            {{campaignsData?.organization_display_name}}
+          </h1>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<!-- /Hero Section -->
+<!------------------------------ NEW HEADER ------------------------------>
+<section class="data-section lightWihteLabel pb-0">
+  <!--Search Filter Header -->
+  <div class="container-new pt-lg-4 pt-md-4 pt-sm-2 pt-0" *ngIf="showSubHeader">
+    <div class="row">
+      <div class="col-lg-4 col-md-4 col-sm-12 col-12 align-self-center">
+        <div class="dropdown pb-lg-0 pb-md-0 pb-ms-3 pb-3">
+          <p class="note_help_main text-start" [routerLink]="['/raffle/search/order']"
+             [queryParams]="fetchedParams" style="cursor: pointer;">
+            <span><i class="bi bi-info-circle-fill"></i></span> Need help locating your previous order?
+          </p>
+        </div>
+
+      </div>
+      <div class="col-lg-8 col-md-8 col-sm-12 col-12 button-2">
+        <div class="top-action-shopbtns d-flex align-items-center flex-wrap justify-content-end">
+
+          <div class="dropdown mb-lg-0 mb-md-0 mb-sm-3 mb-3 align-self-center" *ngIf="showRaffleDropDown">
+            <!-- <ejs-dropdownlist (change)='onStoreChange($event)' [(value)]="storeId" [fields]='storeDropDownFields'
+                [dataSource]='storeList' class="dropdown_shorts"></ejs-dropdownlist> -->
+            <ejs-dropdownlist (change)='onRaffleChange($event)' [(value)]="raffleId" [fields]='raffleDropDownFields'
+                              [dataSource]='raffleList' class="dropdown_shorts"></ejs-dropdownlist>
+          </div>
+          <div class="cart-button postion-relative ms-lg-2 ms-md-2 ms-sm-2 ms-2">
+            <button class="btn" [routerLink]="['/raffle/order/checkout']"
+                    [queryParams]="fetchedParams">
+              <i class="bi bi-cart-fill" aria-hidden="true" style="margin-right: 6px !important;"></i><span>View cart</span>
+            </button>
+            <span class="translate-middle badge rounded-pill countaddtocart text-white">
+              {{common.getCartRaffleBadge(organizationid,common.raffleCartType)}}
+            </span>
+          </div>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+  <!--/Search Filter Header -->
+</section>

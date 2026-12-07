@@ -1,0 +1,292 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<header class="top-header" *ngIf="!isEmbedded && (fatchedParams?.organizationid || fatchedParams?.qrcode_id)">
+  <section class="top-navbar">
+    <article class="navbar-box">
+      <div class="container-new">
+        <div class="row">
+          <!-- Brand Image Logo col -->
+          <div class="col-lg-2 col-md-3 col-sm-6 col-5 align-self-center order-md-0 order-sm-0 order-0">
+            <div class="brand-logo">
+
+              <a class="brand-logo-link">
+                <span *ngIf="!this.campaignsData?.organization_logo">
+                  <img loading="lazy" src="../../../../assets/images/logo.webp" alt="GoGiveAnywhere" class="img-fluid brand-image" />
+                </span>
+                <span *ngIf="this.campaignsData?.organization_logo">
+                  <img loading="lazy" [src]="this.campaignsData?.organization_logo" alt="GoGiveAnywhere" class="img-fluid brand-image scanQrcodeImage" />
+                </span>
+              </a>
+            </div>
+          </div>
+          <!-- /Brand Image Logo Col-->
+          <!-- Primary Menu Col-->
+          <div class="col-lg-8 col-md-6 col-sm-0 col-0 align-self-center order-md-1 order-sm-2 order-2">
+
+            <!-- For Organization -->
+            <div class="primary-menu headerWhitemenu" [attr.id]="eventsPresentation ? 'events-primary-navigation' : null" [class.mobile-menu-open]="isMobileMenuOpen" *ngIf="this.campaignsData && this.campaignsData?.account_type === 'organization'">
+              <ul class="primary-menu-list list-group align-items-center">
+
+                <li class="list-group-item">
+                  <a [routerLinkActive]="['active']" [routerLink]="['/campaign']" [queryParams]="{qrcode_id: fatchedParams.qrcode_id, organizationid: fatchedParams.organizationid}" class="list-group-link">
+                    <img loading="lazy" src="../../../../assets/images/Newui-image/wallet.webp" class="img-fluid MenuiconImage" /> <span>Campaigns</span>
+                  </a>
+                </li>
+
+
+
+                <li class="list-group-item" *ngIf="common.eventNavigationData?.isEventNavigationLinkVisible">
+                  <a [routerLinkActive]="['active']" [routerLink]="common.eventNavigationData?.routerLink" [queryParams]="common.eventNavigationData?.queryParams" class="list-group-link">
+                    <img loading="lazy" [src]="availableServiceMap['event']?.banner_icon" class="img-fluid MenuiconImage" /> <span>Events</span>
+                  </a>
+                </li>
+
+                <li class="list-group-item" *ngIf="common.raffleNavigationData?.isRaffleNavigationLinkVisible">
+                  <a [routerLinkActive]="['active']" [routerLink]="common.raffleNavigationData?.routerLink" [queryParams]="common.raffleNavigationData?.queryParams" class="list-group-link">
+                    <img loading="lazy" [src]="availableServiceMap['raffle']?.banner_icon" class="img-fluid MenuiconImage" /> <span>Raffles</span>
+                  </a>
+                </li>
+
+                <li class="list-group-item" *ngIf="common.auctionNavigationData?.isAuctionNavigationLinkVisible">
+                  <a [routerLinkActive]="['active']" [routerLink]="common.auctionNavigationData?.routerLink" [queryParams]="common.auctionNavigationData?.queryParams" class="list-group-link">
+                    <img loading="lazy" [src]="availableServiceMap['auction']?.banner_icon" class="img-fluid MenuiconImage" /> <span>Auctions</span>
+                  </a>
+                </li>
+
+                <li class="list-group-item" *ngIf="common.classNavigationData?.isClassNavigationLinkVisible">
+                  <a [routerLinkActive]="['active']" [routerLink]="common.classNavigationData?.routerLink" [queryParams]="common.classNavigationData?.queryParams" class="list-group-link">
+                    <img loading="lazy" [src]="availableServiceMap['class']?.banner_icon" class="img-fluid MenuiconImage" /> <span>Classes</span>
+                  </a>
+                </li>
+
+
+
+                <li class="list-group-item" *ngIf="common.storeNavigationData?.isStoreNavigationLinkVisible">
+                  <a [routerLinkActive]="['active']" [routerLink]="common.storeNavigationData?.routerLink" [queryParams]="common.storeNavigationData?.queryParams" class="list-group-link">
+                    <img loading="lazy" [src]="availableServiceMap['store']?.banner_icon" class="img-fluid MenuiconImage" /> <span>Stores</span>
+                  </a>
+                </li>
+
+                <li class="list-group-item moreiconsParentmenu" [class.more-menu-open]="isMoreMenuOpen">
+                  <button type="button" class="list-group-link not-sm-device more-menu-toggle" (click)="toggleMoreMenu()" [attr.aria-expanded]="isMoreMenuOpen" aria-controls="more-navigation" aria-label="More navigation options">
+                    <i class="bi bi-three-dots-vertical me-2" aria-hidden="true"></i><span>More</span>
+                  </button>
+                  <ul id="more-navigation" class="primary-menu-list list-group moreiconsSubMenu">
+                     <li class="list-group-item" *ngIf="common.communityNavigationData?.isCommunityNavigationLinkVisible">
+                        <a [routerLinkActive]="['active']" [routerLink]="common.communityNavigationData?.routerLink" [queryParams]="common.communityNavigationData?.queryParams" class="list-group-link" style="padding:10px !important;">
+                          <img loading="lazy" [src]="availableServiceMap['community']?.banner_icon" class="img-fluid MenuiconImage" /> <span>{{ availableServiceMap['community']?.banner_title || 'Community' }}</span>
+                        </a>
+                      </li>
+                    <li class="list-group-item" *ngIf="campaignsData">
+                      <a [routerLinkActive]="['active']" [routerLink]="['/contact']" [queryParams]="fatchedParams" class="list-group-link" style="padding:10px !important;">
+                        <img loading="lazy" src="../../../../assets/images/Newui-image/mailing.webp" class="img-fluid MenuiconImage" /> <span>Contact List</span>
+                      </a>
+                    </li>
+
+                    <li class="list-group-item" hidden *ngIf="campaignsData">
+                      <a [routerLinkActive]="['active']" [routerLink]="['/referral']" [queryParams]="{qrcode_id: fatchedParams.qrcode_id, organizationid: fatchedParams.organizationid}" class="list-group-link" style="padding:10px !important;">
+                        <img loading="lazy" src="../../../../assets/images/Newui-image/referral-program.webp" class="img-fluid MenuiconImage" /> <span>Referral</span>
+                      </a>
+                    </li>
+
+                    <li class="list-group-item">
+                      <a [routerLinkActive]="['active']" [routerLink]="['/aboutus']" [queryParams]="fatchedParams" class="list-group-link">
+                        <img loading="lazy" src="../../../../assets/images/Newui-image/about-us.webp" class="img-fluid MenuiconImage" /> <span>About Us</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- <li class="list-group-item have-child">
+                    <a href="javascript:void(0);" class="list-group-link parent-link"><img loading="lazy" src="../../../../assets/images/Newui-image/user.webp" class="img-fluid MenuiconImage"/> <span class="me-2">Use My Wallet</span><i class="bi bi-caret-down-fill"></i></a>
+                    <div class="sub-child-menu sm-sub-menu-list">
+                        <div class="sub-child-list">
+                            <div class="links-creater ">
+                                <a href="#" class="sub-menu-link ps-4">Sign In</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </li> -->
+
+
+              </ul>
+            </div>
+
+            <!-- For Individual -->
+            <div class="primary-menu headerWhitemenu" [class.mobile-menu-open]="isMobileMenuOpen" *ngIf="this.campaignsData && this.campaignsData?.account_type !== 'organization'">
+              <ul class="primary-menu-list list-group">
+
+                <li class="list-group-item">
+                  <a [routerLinkActive]="['active']" [routerLink]="['individualhome']" [queryParams]="{qrcode_id: fatchedParams.qrcode_id, organizationid: fatchedParams.organizationid}" class="list-group-link">
+                    <img loading="lazy" src="../../../../assets/images/Newui-image/wallet.webp" class="img-fluid MenuiconImage" /> <span>Campaigns</span>
+                  </a>
+                </li>
+
+                <!-- <li class="list-group-item have-child">
+                    <a href="javascript:void(0);" class="list-group-link parent-link"><img loading="lazy" src="../../../../assets/images/Newui-image/user.webp" class="img-fluid MenuiconImage"/> <span class="me-2">Use My Wallet</span><i class="bi bi-caret-down-fill"></i></a>
+                    <div class="sub-child-menu sm-sub-menu-list">
+                        <div class="sub-child-list">
+                            <div class="links-creater ">
+                                <a href="#" class="sub-menu-link ps-4">Sign In</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </li> -->
+
+
+              </ul>
+            </div>
+          </div>
+          <!-- /Primary Menu Col-->
+          <!-- All Action Menu Col-->
+          <div class="col-lg-2 col-md-3 col-sm-6 col-7 align-self-center order-md-2 order-sm-1 order-1">
+            <div class="all-top-action-menu">
+              <!-- Toggle Action -->
+              <div class="toggle-menu">
+                <button type="button" [attr.aria-label]="eventsPresentation ? (isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu') : null" [attr.aria-expanded]="eventsPresentation ? isMobileMenuOpen : null" [attr.aria-controls]="eventsPresentation ? 'events-primary-navigation' : null" class="btn toggle-action-btn p-0 text-center" (click)="toggleMobileMenu()" style="font-size: 30px;">
+                  <i class="bi" [ngClass]="isMobileMenuOpen ? 'bi-x' : 'bi-list'"></i>
+                </button>
+              </div>
+              <!-- /Toggle Action -->
+              <!-- Search Action -->
+              <!-- <div class="search-btn">
+                  <button class="btn search-action-btn">
+                      <i class="bi bi-search"></i>
+                  </button>
+                  <div class="search-box">
+                      <form class="search-form">
+                          <div class="form-group position-relative">
+                              <input type="text" class="form-control search-input custom-field" placeholder="Search here..."/>
+                              <input type="submit" value="Seach" class="btn submit-search sm-voilet-btn d-block mt-2 ms-auto"/>
+                          </div>
+                      </form>
+                  </div>
+              </div> -->
+              <!-- /Search Action -->
+              <div class="login-register-action d-flex align-items-center">
+                <div class="profile-action have-child main-btn-acc-whtlabel">
+                  <ng-container *ngIf="authService.isUserLoggedIn(); then loggedInTemplate else loggedoutTemplate"></ng-container>
+                  <ng-template #loggedoutTemplate>
+                    <a href="javascript:void(0);"><img loading="lazy" src="../../../../assets/images/Newui-image/user-profile.webp" alt="user profile" class="img-fluid userprofileImg" /><span class="btn-icon-option"><i class="bi bi-caret-down-fill"></i></span></a>
+                    <div class="sub-child-menu sm-sub-menu-list">
+                      <div class="sub-child-list">
+                        <div class="links-creater profile-submenu">
+                          <a class="sub-menu-link px-3" style="text-decoration: none;">Your account is where you can view all transactions, manage payment methods & recurring donations</a>
+
+                          <a [attr.tabindex]="eventsPresentation ? 0 : null" (keydown.enter)="eventsPresentation && openSignInModal(true, false)" (click)="openSignInModal(true, false)" class="sub-menu-link px-3 cursor-pointer">Sign in</a>
+
+                          <a [attr.tabindex]="eventsPresentation ? 0 : null" (keydown.enter)="eventsPresentation && signup()" (click)="signup()" class="sub-menu-link px-3 cursor-pointer">Sign Up</a>
+                        </div>
+
+                      </div>
+                    </div>
+                  </ng-template>
+                  <ng-template #loggedInTemplate>
+
+                    <a href="javascript:void(0);">
+                      <ng-container *ngIf="isImageLoading || !userProfileData?.customImageURL?.trim()">
+                        <img loading="lazy" src="../../../../assets/images/Newui-image/user-profile.webp" width="54px" class="img-fluid userprofileImg" alt="Avatar Image">
+                      </ng-container>
+                      <img loading="lazy" [src]="userProfileData?.customImageURL" (load)="onProfileImageLoad()" (error)="onProfileImageError()" alt="user profile" class="img-fluid userprofileImg"
+                           [ngClass]="{'d-inline': !isImageLoading, 'd-none': isImageLoading}" />
+                      <span class="btn-icon-option"><i class="bi bi-caret-down-fill"></i></span>
+                    </a>
+                    <div class="sub-child-menu sm-sub-menu-list">
+                      <div class="sub-child-list">
+                        <div class="links-creater profile-submenu">
+                          <a [attr.tabindex]="eventsPresentation ? 0 : null" (keydown.enter)="eventsPresentation && onLogout()" (click)="onLogout()" class="sub-menu-link ps-4 cursor-pointer">Logout</a>
+                        </div>
+
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <!-- /All Action Menu Col-->
+        </div>
+
+      </div>
+    </article>
+  </section>
+</header>
+
+<!-- Pop up module -->
+<ng-template class="modal fade" #signInModal tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <!--<div class="modal-header">-->
+  <!--<div class="login-content p-0 modal-title">
+    <h2>
+      <ng-container *ngIf="isLoginClicked && !isIndividualSignUp">
+        Sign <strong>in</strong>
+      </ng-container>
+      <ng-container *ngIf="isForgetPassword">
+        Forgot <strong>Password</strong>
+      </ng-container>
+      <ng-container *ngIf="isResetPassword">
+        Reset <strong>Password</strong>
+      </ng-container>
+      <ng-container *ngIf="isVerification">
+        Email <strong>Verification</strong>
+      </ng-container>
+      <ng-container *ngIf="isIndividualSignUp">
+        Individual <strong>Signup</strong>
+      </ng-container>
+    </h2>
+  </div>-->
+  <!--<h5 class="modal-title " id="exampleModalLabel">
+    <ng-container *ngIf="isLoginClicked && !isIndividualSignUp">
+      Sign <strong>in</strong>
+    </ng-container>
+    <ng-container *ngIf="isForgetPassword">
+      Forgot <strong>Password</strong>
+    </ng-container>
+    <ng-container *ngIf="isResetPassword">
+      Reset <strong>Password</strong>
+    </ng-container>
+    <ng-container *ngIf="isVerification">
+      Email <strong>Verification</strong>
+    </ng-container>
+    <ng-container *ngIf="isIndividualSignUp">
+      Individual <strong>Signup</strong>
+    </ng-container>
+
+  </h5>-->
+  <!--<button type="button" class="btn-close" aria-label="Close" (click)="closeSignInModal()"></button>
+  </div>-->
+  <div class="modal-body">
+    <div class=" position-relative shopping_expreience_login_block"
+         *ngIf="isLoginClicked && !isIndividualSignUp">
+      <app-signin (SignInResultEvent)="getSignInResult($event);" (ForceUpdatePasswordResultEvent)="getForcePasswordUpdateSignInResult($event);"></app-signin>
+    </div>
+    <div class=" position-relative shopping_expreience_login_block"
+         *ngIf="isForgetPassword">
+      <app-forget-password (ForgetPasswordResultEvent)="getForgetPasswordResult($event);"></app-forget-password>
+    </div>
+    <div class=" position-relative shopping_expreience_login_block"
+         *ngIf="isResetPassword">
+      <app-reset-password (ResetPasswordResultEvent)="getResetPasswordResult($event);"></app-reset-password>
+    </div>
+    <div class=" position-relative shopping_expreience_login_block"
+         *ngIf="isVerification">
+      <app-signup-verification (VerificationResultEvent)="getVerificationResult($event);"></app-signup-verification>
+    </div>
+    <div class=" position-relative shopping_expreience_login_block"
+         *ngIf="isIndividualSignUp">
+      <app-individual-signup (SignUpResultEvent)="getSignUpResult($event);"></app-individual-signup>
+    </div>
+
+  </div>
+</ng-template>
+
+
+<ng-template class="modal fade" #forceUpdatePasswordModal tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-body">
+    <app-update-password (UpdatePasswordResultEvent)="getForcePasswordUpdateResult($event);" ></app-update-password>
+  </div>
+
+</ng-template>
+

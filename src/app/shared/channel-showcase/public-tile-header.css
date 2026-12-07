@@ -1,0 +1,17 @@
+/* Listing tile header keeps the share target separate from wrapping titles. */
+.tile-content-header { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+.tile-content-header > h3 { flex:1; min-width:0; overflow-wrap:anywhere; margin-bottom:8px; }
+.tile-content-header > app-channel-share { flex:0 0 44px; margin:0!important; }
+
+/* Fill listing artwork frames consistently across public channels. */
+:host .support-card .support-image img,
+:host .event-card:not(.featured) .event-media img,
+:host .channel-card > img,
+:host .channel-card > .channel-image-select > img,
+:host .class-card > img,
+:host .class-card > .channel-image-select > img,
+:host .auction-preview-card > img,
+:host .prize-teaser > img {
+  object-fit: cover;
+  object-position: center;
+}

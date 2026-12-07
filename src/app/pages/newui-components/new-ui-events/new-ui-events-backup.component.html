@@ -1,0 +1,565 @@
+<!-- <main class="inside-body-content"> -->
+<!-- Hero Section -->
+
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<section class="data-section lightWihteLabel" *ngIf="event && !noEventFounds && eventList.length > 0">
+  <article class="container-new">
+    <div class="row w-100 m-0">
+
+      <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+          <section class="wl-tabs-box">
+            <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100"
+                id="mvLTabs" role="tablist" style="width: 100%;">
+
+              <!-- <ng-container *ngIf="event?.video_url?.trim()">
+                  <span (click)="showVideo(event?.video_url)">
+                      <li class="ms-1" *ngIf="!showVideoFlag && event?.video_url != ''">
+                          <a class="playyoutubebtn"><i
+                                  class="bi bi-youtube d-flex align-items-center"></i></a>
+                      </li>
+                      <li class="ms-1" *ngIf="showVideoFlag">
+                          <a class="imagebtn"><i
+                                  class="bi bi-image d-flex align-items-center"></i></a>
+                      </li>
+                  </span>
+              </ng-container> -->
+            </ul>
+
+            <div class="row w-100 m-0 AllTbasContentRow">
+
+              <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+
+                <div class="lefthandBoardContent py-3 row w-100 m-0">
+
+                  <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0">
+                    <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                      <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{event?.name}}</h3>
+                      <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto"
+                          id="mvLTabsUpdate" role="tablist">
+
+                        <ng-container *ngIf="event?.video_url?.trim()">
+                          <li (click)="showVideo(event?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                            <span *ngIf="!showVideoFlag && event?.video_url != ''">
+                              <a class="playyoutubebtn">
+                                <i class="bi bi-youtube d-flex align-items-center"></i>
+                              </a>
+                            </span>
+                            <span *ngIf="showVideoFlag">
+                              <a class="imagebtn">
+                                <i class="bi bi-image d-flex align-items-center"></i>
+                              </a>
+                            </span>
+                          </li>
+                        </ng-container>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Social Links Buttons -->
+                  <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                    <!-- <a class="btn likeBtnsCount custom-btn VoiletBtn py-1 px-4 text-white me-lg-2 me-md-2 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-hand-thumbs-up-fill me-1 "></i><span class="me-2">Like</span><span
+                            class="totalLikes">0</span>
+                    </a> -->
+                    <!-- <div style="position: relative; width: 80px; height: 30px; " class="btn likeBtnsCount custom-btn VoiletBtn">
+                        <iframe id="iframe"
+                        [src]="faceBookLikeUrl | safe"
+                        width="80" height="30" style="position: absolute; top: 0; left: 0; border: none; overflow: hidden;"
+                        scrolling="no" frameborder="0"
+                        allowTransparency="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                        <div *ngIf="this.status !== 'connected'" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent;"
+                        (click)="likeButton()"></div>
+                      </div> -->
+                    <div class="position-relative mb-3 ">
+                      <!-- <iframe id="iframe"
+                      [src]="faceBookLikeUrl | safe"
+                      width="80" height="30" style=" border: none; overflow: hidden;"
+                      scrolling="no" frameborder="0"
+                      allowTransparency="true"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                      <div *ngIf="this.status !== 'connected'" style="position: absolute; top: 0; left: 0; width: 100%; background: transparent;"
+                      (click)="likeButton()"></div> -->
+                      <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                              style="border: none; overflow: hidden;" scrolling="no" frameborder="0" allowfullscreen="true"
+                              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                      </iframe>
+                    </div>
+                    <a (click)="openShareDialogue()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                    <a (click)="instagramUrlShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                    <a (click)="threadShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-threads"></i>
+                    </a>
+                    <a (click)="twitterShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a (click)="whatsappShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a (click)="emailUrl()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                    <a (click)="tiktokShare()"
+                        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                      </a>
+                    <a (click)="nextdoorShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <svg fill="none" height="24" viewBox="0 0 24 24" width="24"
+                           xmlns="http://www.w3.org/2000/svg" class="socialBtnsLinks ">
+                        <path clip-rule="evenodd"
+                              d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                              fill="black" fill-rule="evenodd" />
+                      </svg>
+                    </a>
+
+                  </div>
+
+                  <!-- Tabs Sections -->
+                  <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2" id="mvTabsContent">
+                    <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                         aria-labelledby="addCampBox-tab">
+                      <div class="campBoxContent">
+
+                        <div class="row m-0 w-100 py-2">
+                          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                            <p class="blogTags mb-1 blue-txt"><span class="me-1">Proceeds from event funds {{event?.campaign_name}}.</span></p>
+                            <p class="sub-para pb-0 pt-2 mb-0">
+                              <span *ngIf="event?.event_datetime">
+                                <b>Start Date Time:</b>
+                                {{event?.event_datetime | date : 'MM/dd/yyyy'}}
+                              </span>
+                              <span *ngIf="event?.recurring_settings?.recurring_end_date != null && event?.event_end_datetime == null">
+                                <b>End Date Time:</b>
+                                {{event?.recurring_settings?.recurring_end_date | date : 'MM/dd/yyyy'}}
+                              </span>
+                              <span *ngIf="event?.event_end_datetime != null && event?.recurring_settings?.recurring_end_date == null">
+                                <b>End Date Time:</b>
+                                {{event?.event_end_datetime | date : 'MM/dd/yyyy'}}
+                              </span>
+                              <span *ngIf="event?.recurring_settings?.recurring_end_date == null && event?.event_end_datetime == null">
+                                <b>End Date Time:</b> None
+                              </span>
+                              <span *ngIf="event?.event_datetime">
+                                <b>Time:</b>
+                                {{event?.event_datetime | date : 'hh:mma'}}
+                                <label *ngIf="event?.recurring_settings?.recurring_end_date != null">
+                                  - {{event?.recurring_settings?.recurring_end_date | date : 'hh:mma'}}
+                                </label>
+                                <label *ngIf="event?.event_end_datetime != null">
+                                  - {{event?.event_end_datetime | date : 'hh:mma'}}
+                                </label>
+                              </span>
+                              <span *ngIf="event?.recurring_settings?.recurring_end_date == null && event?.event_end_datetime == null">
+
+                              </span>
+                              <span *ngIf="event?.recurring_settings?.day_in_month != 0 || event?.recurring_settings?.recurring_interval != 0">
+                                <b>Monthly:</b> {{
+                                                                    getMonthlyRecurrenceDescription(event?.recurring_settings)
+                                }}
+                              </span>
+                              <span *ngIf="event?.recurring_settings?.days_in_week?.length !== 0">
+                                <b>Days</b>: {{
+                                                                    getDaysInWeek(event?.recurring_settings?.days_in_week)
+                                }}
+                              </span>
+                              <span *ngIf="event?.locationAddress">
+                                <b>Venue:</b>
+                                {{event?.location_name}}
+                              </span>
+                              <span *ngIf="event?.locationAddress"><b>Address:</b> {{event?.locationAddress}}</span>
+                              <!--<span><b>Description:</b> {{ (event?.description?.length>firstCount)
+                                  ? (event?.description |
+                                  slice:0:counter)+'..':(event?.description) }}
+                                  <span class="readTxt" *ngIf="(event?.description?.length>100)"
+                                      (click)="toggleSkil()">
+                                      {{showTxt}}
+                                  </span></span>-->
+                              <ng-container *ngIf="isReadMoreRefresh">
+                                <span>
+                                  <b>Description: </b>
+                                  <app-read-more *ngIf="event?.description" [content]="event?.description" [limit]="600" [completeWords]="true"> </app-read-more>
+                                </span>
+
+                              </ng-container>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Slide Action Button -->
+                  <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center for-sm order-3 extra_order-sm-btn p-0">
+                    <a [routerLink]="['/event/eventdetail', event.event_id]"
+                       [queryParams]="fetchedParams"
+                       class="btn custom-btn">
+                      <i class="bi bi-ticket me-2"></i> <span>Purchase Ticket Now</span>
+                    </a>
+
+                  </div>
+                  <!-- slider action button end -->
+                </div>
+
+              </div>
+
+
+              <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                <div class="image-content-right-sides position-relative">
+                  <div class="row w-100 m-0">
+                    <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <div class="iframeVideoMW position-relative"
+                           *ngIf="showVideoFlag && event.video_url != ''">
+                        <iframe [src]="youtubeVideoUrl" width="100%" height="350"
+                                id="iframevideocontent"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen class="video"></iframe>
+                      </div>
+                      <div class="iframeVideoMW position-relative" *ngIf="!showVideoFlag">
+                        <img  class="defaultViewBigTileImg--box img-bg" [src]="event?.image_url">
+                      </div>
+                    </div>
+                    <div class="col-12 p-0 order-lg-1 order-md-1 order-sm-0 order-0">
+                      <!-- Slide Action Button -->
+                      <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center for-lg">
+                        <a [routerLink]="['/event/eventdetail', event.event_id]"
+                           [queryParams]="fetchedParams"
+                           class="btn custom-btn">
+                          <i class="bi bi-ticket me-2"></i> <span>Purchase Ticket Now</span>
+                        </a>
+
+                      </div>
+                      <!-- slider action button end -->
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+
+            </div>
+
+
+
+
+          </section>
+        </div>
+      </div>
+      <!-- Top View Clip -->
+
+
+
+    </div>
+  </article>
+</section>
+<!-- /terms Section -->
+
+<section class="data-section videoImage-sliderImage" *ngIf="eventList?.length > 0">
+  <article class="container-new">
+    <div class="row">
+      <div class="col-12">
+        <div class="slider-imagesandVideo mt-4">
+          <h5 class="sub-title text-white lineText mb-4"><span>Events</span></h5>
+
+          <!-- Customer Slider Start -->
+          <div class=" custom-slider-horizontal">
+            <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="slideConfig">
+              <div ngxSlickItem *ngFor="let eventDataGrid of eventList; let i = index" class="slide">
+                <ng-container>
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+                       [ngClass]="{'selected-card': event.event_id == eventDataGrid.event_id  }"
+                       (click)="onRowSelected(eventDataGrid)">
+                    <div class="wl-card-content" [attr.data-index]="i">
+                      <h5 class="card-name">{{eventDataGrid.name}}</h5>
+                    </div>
+                    <div class="wl-img-card">
+                      <img  *ngIf="eventDataGrid?.image_url != ' '" [src]="eventDataGrid.image_url" class="img-fluid wlImg" alt="card image" />
+                    </div>
+                    <div class="wl-card-content d-block">
+                      <p class="light-subpara my-2">
+                        <i class="bi bi-calendar me-1"></i>
+                        <span>{{eventDataGrid?.event_datetime | date : 'mediumDate'}}</span>
+
+                        <span *ngIf="eventDataGrid?.event_end_datetime != null && eventDataGrid?.recurring_settings?.recurring_end_date == null">
+                          <b class="mx-1"> - </b>{{eventDataGrid?.event_end_datetime | date : 'mediumDate'}}
+                        </span>
+                        <span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date != null && eventDataGrid?.event_end_datetime == null">
+                          <b class="mx-1"> - </b>{{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'mediumDate'}}
+                        </span>
+                        <!-- <span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date == null && eventDataGrid?.event_end_datetime == null"><b class="mx-1"> - </b>None</span> -->
+                      </p>
+                      <!-- <p class="light-subpara my-2"><b>Start Date : </b><i class="bi bi-calendar me-1"></i> <span>{{eventDataGrid?.event_datetime | date : 'MM/dd/yyyy'}}</span></p>
+                      <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date != null"><b>End Date : </b><i class="bi bi-calendar me-1"></i> <span>{{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'MM/dd/yyyy'}}</span></p>
+                      <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date == null"><b>End Date : </b><i class="bi bi-calendar me-1"></i> <span>None</span></p> -->
+                      <!-- <p class="light-subpara" *ngIf="eventDataGrid?.event_datetime"><b></b><i class="bi bi-clock me-1"></i><span>{{eventDataGrid?.event_datetime | date : 'hh:mma'}} - {{eventDataGrid?.event_end_datetime | date : 'hh:mma'}}</span></p> -->
+                      <p class="light-subpara">
+                        <b></b><i class="bi bi-clock me-1"></i>
+                        <span *ngIf="eventDataGrid?.event_datetime">{{eventDataGrid?.event_datetime | date : 'hh:mma'}}</span>
+                        <span *ngIf="eventDataGrid?.event_end_datetime"> - {{eventDataGrid?.event_end_datetime | date : 'hh:mma'}}</span><span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date"> - {{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'hh:mma'}}</span>
+                      </p>
+                      <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.day_in_month != 0 || eventDataGrid?.recurring_settings?.recurring_interval != 0"><b></b><i class="bi bi-arrow-repeat me-1"></i> <span>{{ getMonthlyRecurrenceDescription(eventDataGrid?.recurring_settings) }}</span></p>
+                      <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.days_in_week?.length !== 0"><b></b><i class="bi bi-arrow-repeat me-1"></i> <span>{{ getDaysInWeek(eventDataGrid?.recurring_settings?.days_in_week) }}</span></p>
+                    </div>
+
+                  </div>
+                </ng-container>
+              </div>
+            </ngx-slick-carousel>
+          </div>
+
+
+          <!--Custom Slider End -->
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- Old one terms Section -->
+<!-- <section class="data-section lightWihteLabel" *ngIf="event && !noEventFounds && eventList.length > 0">
+    <article class="container-new">
+        <div class="row"> -->
+<!-- <div class="col-lg-3 col-md-4 col-sm-12 col-12">
+    <div class="custom-slider-vertical"> -->
+<!-- <div class="card-slider-boxes"> -->
+<!-- <ng-container *ngFor="let eventDataGrid of eventList; let i = index">
+    <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+        [ngClass]="{'selected-card': event.event_id == eventDataGrid.event_id  }"
+        (click)="onRowSelected(eventDataGrid)">
+        <div class="wl-card-content" [attr.data-index]="i">
+            <h5 class="card-name">{{eventDataGrid.name}}</h5>
+        </div>
+        <div class="wl-img-card">
+            <img  *ngIf="eventDataGrid?.image_url != ' '" [src]="eventDataGrid.image_url"
+                class="img-fluid wlImg" alt="card image" />
+        </div>
+
+        <div class="wl-card-content d-block">
+            <p class="light-subpara my-2"><i class="bi bi-calendar me-1"></i> <span>{{eventDataGrid?.event_datetime | date : 'mediumDate'}}</span><b class="mx-1"> - </b><span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date != null">{{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'mediumDate'}}</span><span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date == null">None</span></p>
+             <p class="light-subpara" *ngIf="eventDataGrid?.event_datetime"><b></b><i class="bi bi-clock me-1"></i><span>{{eventDataGrid?.event_datetime | date : 'hh:mma'}} - {{eventDataGrid?.event_end_datetime | date : 'hh:mma'}}</span></p>
+            <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.day_in_month != 0 || eventDataGrid?.recurring_settings?.recurring_interval != 0"><b></b><i class="bi bi-arrow-repeat me-1"></i> <span>{{ getMonthlyRecurrenceDescription(eventDataGrid?.recurring_settings) }}</span></p>
+            <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.days_in_week?.length !== 0"><b></b><i class="bi bi-arrow-repeat me-1"></i> <span>{{ getDaysInWeek(eventDataGrid?.recurring_settings?.days_in_week) }}</span></p>
+        </div>
+    </div>
+</ng-container> -->
+<!-- <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="slideConfig">
+    <div ngxSlickItem *ngFor="let eventDataGrid of eventList; let i = index" class="slide"> -->
+<!-- {{eventDataGrid | json}} -->
+<!-- <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+[ngClass]="{'selected-card': event.event_id == eventDataGrid.event_id  }"
+(click)="onRowSelected(eventDataGrid)">
+<div class="wl-card-content" [attr.data-index]="i">
+    <h5 class="card-name">{{eventDataGrid.name}}</h5>
+</div>
+<div class="wl-img-card">
+    <img  *ngIf="eventDataGrid?.image_url != ' '" [src]="eventDataGrid.image_url"
+        class="img-fluid wlImg" alt="card image" />
+</div>
+<div class="wl-card-content d-block">
+    <p class="light-subpara my-2">
+        <i class="bi bi-calendar me-1"></i>
+        <span>{{eventDataGrid?.event_datetime | date : 'mediumDate'}}</span>
+
+        <span *ngIf="eventDataGrid?.event_end_datetime != null && eventDataGrid?.recurring_settings?.recurring_end_date == null">
+            <b class="mx-1"> - </b>{{eventDataGrid?.event_end_datetime | date : 'mediumDate'}}
+        </span>
+        <span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date != null && eventDataGrid?.event_end_datetime == null">
+            <b class="mx-1"> - </b>{{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'mediumDate'}}
+        </span> -->
+<!-- <span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date == null && eventDataGrid?.event_end_datetime == null"><b class="mx-1"> - </b>None</span> -->
+<!-- </p> -->
+<!-- <p class="light-subpara my-2"><b>Start Date : </b><i class="bi bi-calendar me-1"></i> <span>{{eventDataGrid?.event_datetime | date : 'MM/dd/yyyy'}}</span></p>
+<p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date != null"><b>End Date : </b><i class="bi bi-calendar me-1"></i> <span>{{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'MM/dd/yyyy'}}</span></p>
+<p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date == null"><b>End Date : </b><i class="bi bi-calendar me-1"></i> <span>None</span></p> -->
+<!-- <p class="light-subpara" *ngIf="eventDataGrid?.event_datetime"><b></b><i class="bi bi-clock me-1"></i><span>{{eventDataGrid?.event_datetime | date : 'hh:mma'}} - {{eventDataGrid?.event_end_datetime | date : 'hh:mma'}}</span></p> -->
+<!-- <p class="light-subpara"><b></b><i class="bi bi-clock me-1"></i>
+              <span *ngIf="eventDataGrid?.event_datetime">{{eventDataGrid?.event_datetime | date : 'hh:mma'}}</span>
+              <span *ngIf="eventDataGrid?.event_end_datetime"> - {{eventDataGrid?.event_end_datetime | date : 'hh:mma'}}</span><span *ngIf="eventDataGrid?.recurring_settings?.recurring_end_date"> - {{eventDataGrid?.recurring_settings?.recurring_end_date | date : 'hh:mma'}}</span>
+          </p>
+          <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.day_in_month != 0 || eventDataGrid?.recurring_settings?.recurring_interval != 0"><b></b><i class="bi bi-arrow-repeat me-1"></i> <span>{{ getMonthlyRecurrenceDescription(eventDataGrid?.recurring_settings) }}</span></p>
+          <p class="light-subpara" *ngIf="eventDataGrid?.recurring_settings?.days_in_week?.length !== 0"><b></b><i class="bi bi-arrow-repeat me-1"></i> <span>{{ getDaysInWeek(eventDataGrid?.recurring_settings?.days_in_week) }}</span></p>
+      </div>
+  </div>
+  </div>
+</ngx-slick-carousel> -->
+<!-- </div> -->
+<!-- </div>
+    <div class="other-articles-list mb-0"></div>
+</div> -->
+<!-- <div class="col-lg-9 col-md-8 col-sm-12 col-12">
+                <div class="wl-blog-details-tabs">
+                    <section class="wl-tabs-box">
+                        <ul class="nav nav-tabs mvTabsList align-items-center mb-lg-3 mb-md-2 mb-sm-2 mb-2"
+                            id="mvLTabs" role="tablist">
+                            <li class="me-auto firtNameList">
+                                <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2"><b>{{event?.name}}</b></h3>
+                            </li>
+                            <ng-container *ngIf="event?.video_url?.trim()">
+                                <span (click)="showVideo(event?.video_url)">
+                                    <li class="ms-1" *ngIf="!showVideoFlag && event?.video_url != ''">
+                                        <a class="playyoutubebtn"><i
+                                                class="bi bi-youtube d-flex align-items-center"></i></a>
+                                    </li>
+                                    <li class="ms-1" *ngIf="showVideoFlag">
+                                        <a class="imagebtn"><i
+                                                class="bi bi-image d-flex align-items-center"></i></a>
+                                    </li>
+                                </span>
+                            </ng-container>
+                        </ul>
+
+
+                        <div class="side-action-wl d-flex flex-wrap align-items-center justify-content-center">
+                            <a [routerLink]="['/event/eventdetail', event.event_id]"
+                                [queryParams]="{qrcode_id: fetchedParams.qrcode_id || campaignID, organizationid: fetchedParams.organizationid, emailid: getUrlParam('emailid'), actionid: getUrlParam('actionid')}"
+                                class="btn custom-btn py-2 px-4 lightBtn voilet-txt  me-lg-3 me-md-3 me-sm-3 me-0 mb-3">
+                                <span>Purchase Ticket Now</span>
+                            </a>
+
+                        </div>
+                        <div
+                            class="side-social-action-wl d-flex flex-wrap align-items-center justify-content-center">
+                            <a
+                                class="btn likeBtnsCount custom-btn VoiletBtn py-1 px-4 text-white me-lg-2 me-md-2 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-hand-thumbs-up-fill me-1 "></i><span class="me-2">Like</span><span
+                                    class="totalLikes">0</span>
+                            </a>
+                            <a (click)="openShareDialogue()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a (click)="instagramUrlShare()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a (click)="threadShare()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-threads"></i>
+                            </a>
+                            <a (click)="twitterShare()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a (click)="whatsappShare()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                            <a (click)="emailUrl()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <i class="bi bi-envelope-fill"></i>
+                            </a>
+                            <a (click)="nextdoorShare()"
+                                class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                                <svg fill="none" height="24" viewBox="0 0 24 24" width="24"
+                                    xmlns="http://www.w3.org/2000/svg" class="socialBtnsLinks ">
+                                    <path clip-rule="evenodd"
+                                        d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                        fill="black" fill-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="tab-content mvTabsContent-view" id="mvTabsContent">
+                            <div class="tab-pane fade show active addCampView" id="aboutRaffle" role="tabpanel"
+                                aria-labelledby="aboutRaffle-tab">
+                                <div class="campBoxContent">
+                                    <div class="campBoxContent">
+                                        <div class="iframeVideoMW position-relative"
+                                            *ngIf="showVideoFlag && event.video_url != ''">
+                                            <iframe [src]="youtubeVideoUrl" title="YouTube video player"
+                                                width="100%" height="350" id="iframevideocontent"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowfullscreen class="video"></iframe>
+                                        </div>
+                                        <div class="iframeVideoMW position-relative" *ngIf="!showVideoFlag">
+                                            <img  class="defaultViewBigTileImg--box img-bg" [src]="event?.image_url">
+                                            <img  [src]="event?.image_url" width="100%" height="350"
+                                                class=" img-fluid defaultViewBigTileImg">
+                                        </div>
+                                    </div>
+
+                                    <div class="row m-0 w-100 py-2">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+                                            <p class="sub-para pb-0 pt-2 mb-0">
+                                                <b>Proceeds from event funds {{event?.campaign_name}}.</b>
+                                            </p>
+                                            <p class="sub-para pb-0 pt-2 mb-0 d-flex flex-column  flex-wrap">
+                                                <span *ngIf="event?.event_datetime"><b>Start Date Time:</b>
+                                                    {{event?.event_datetime | date : 'MM/dd/yyyy'}}</span>
+                                                <span *ngIf="event?.recurring_settings?.recurring_end_date != null && event?.event_end_datetime == null">
+                                                    <b>End Date Time:</b>
+                                                        {{event?.recurring_settings?.recurring_end_date | date : 'MM/dd/yyyy'}}
+                                                </span>
+                                                <span *ngIf="event?.event_end_datetime != null && event?.recurring_settings?.recurring_end_date == null">
+                                                    <b>End Date Time:</b>
+                                                        {{event?.event_end_datetime | date : 'MM/dd/yyyy'}}
+                                                </span>
+                                                <span *ngIf="event?.recurring_settings?.recurring_end_date == null && event?.event_end_datetime == null">
+                                                    <b>End Date Time:</b> None
+                                                </span>
+                                                <span *ngIf="event?.event_datetime"><b>Time:</b>
+                                                    {{event?.event_datetime | date : 'hh:mma'}}
+                                                    <span *ngIf="event?.recurring_settings?.recurring_end_date != null">
+                                                        - {{event?.recurring_settings?.recurring_end_date | date : 'hh:mma'}}
+                                                    </span>
+                                                    <span *ngIf="event?.event_end_datetime != null">
+                                                        - {{event?.event_end_datetime | date : 'hh:mma'}}
+                                                    </span>
+                                                </span>
+                                                <span *ngIf="event?.recurring_settings?.recurring_end_date == null && event?.event_end_datetime == null">
+
+                                                </span>
+                                                <span
+                                                    *ngIf="event?.recurring_settings?.day_in_month != 0 || event?.recurring_settings?.recurring_interval != 0">
+                                                    <b>Monthly:</b> {{
+                                                    getMonthlyRecurrenceDescription(event?.recurring_settings)
+                                                    }}
+                                                </span>
+                                                <span *ngIf="event?.recurring_settings?.days_in_week?.length !== 0">
+                                                    <b>Days</b>: {{
+                                                    getDaysInWeek(event?.recurring_settings?.days_in_week) }}
+                                                </span>
+                                                <span *ngIf="event?.locationAddress"><b>Venue:</b>
+                                                    {{event?.location_name}}</span>
+                                                <span
+                                                    *ngIf="event?.locationAddress"><b>Address:</b> {{event?.locationAddress}}</span>
+                                                <span><b>Description:</b> {{ (event?.description?.length>firstCount)
+                                                    ? (event?.description |
+                                                    slice:0:counter)+'..':(event?.description) }}
+                                                    <span class="readTxt" *ngIf="(event?.description?.length>100)"
+                                                        (click)="toggleSkil()">
+                                                        {{showTxt}}
+                                                    </span></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+        </div>
+    </article>
+</section> -->
+<!-- /terms Section -->
+
+<div class="container py-5" *ngIf="noEventFounds">
+  <div class="card">
+    <div class="card-body">
+      <h1 class="text-center voilet-txt">No Active Events available</h1>
+    </div>
+  </div>
+</div>
+<!-- </main> -->

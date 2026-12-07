@@ -1,0 +1,61 @@
+/* Imported by each channel after its own branding. No global theme overrides. */
+:host .public-featured.unified-detail {
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-rows:minmax(var(--detail-top-height,0px),auto) minmax(0,1fr);gap:16px 24px;padding:16px;height:auto;align-items:start;
+}
+:host .unified-detail > .detail-visual {grid-column:1;grid-row:1 / span 2;min-width:0}
+:host .unified-detail .public-featured-media {position:relative;aspect-ratio:16/10;min-height:0;height:auto;width:100%;overflow:hidden;border-radius:12px 0 0 0}
+:host .unified-detail .public-featured-media > img,
+:host .unified-detail .public-featured-media > iframe {display:block;position:absolute;inset:0;min-height:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+:host .unified-detail > .public-featured-body {grid-column:2;grid-row:1;padding:0;min-width:0;align-self:start}
+:host .unified-detail > .public-featured-share,
+:host .unified-detail > .detail-actions {grid-row:2;align-self:stretch;min-width:0;padding:16px;margin:0;border:1px solid;border-color:inherit;border-radius:14px}
+:host .unified-detail > .public-featured-share {grid-column:1}
+:host .unified-detail > .detail-actions {grid-column:2}
+:host .unified-detail .actions,
+:host .unified-detail .event-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;align-items:start}
+:host .unified-detail .actions > *,
+:host .unified-detail .event-actions > * {min-width:0;min-height:48px;height:auto;white-space:normal;overflow-wrap:anywhere;margin:0;display:flex;align-items:center;justify-content:center;padding:12px}
+:host .unified-detail .actions > :only-child,
+:host .unified-detail .event-actions > :only-child {grid-column:1/-1}
+:host .unified-detail .description p,
+:host .unified-detail .event-summary {white-space:pre-line;max-height:none;overflow:visible;-webkit-line-clamp:unset}
+:host .unified-detail app-channel-highlights {border-color:inherit}
+:host .unified-detail .detail-navigation{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+:host .unified-detail .detail-navigation > a,:host .unified-detail .detail-navigation > button{padding:10px 12px;min-height:44px}
+:host .unified-detail .detail-secondary-title{font-size:18px;font-weight:700;text-align:center;margin:20px 0 12px}
+@media(min-width:768px) and (max-width:991px){
+  :host .unified-detail .actions,:host .unified-detail .event-actions{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:767px){
+  :host .public-featured.unified-detail{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px;padding:12px}
+  :host .unified-detail > .detail-visual{display:contents}
+  :host .unified-detail .public-featured-media{grid-column:1;grid-row:1}
+  :host .unified-detail > .public-featured-body{grid-column:1;grid-row:3}
+  :host .unified-detail > .detail-actions{grid-column:1;grid-row:4}
+  :host .unified-detail app-channel-highlights{grid-column:1;grid-row:2}
+  :host .unified-detail > .public-featured-share{grid-column:1;grid-row:5}
+}
+@media(max-width:575px){
+  :host .unified-detail .actions,:host .unified-detail .event-actions{grid-template-columns:minmax(0,1fr)}
+}
+
+/* QR/access and sharing stay white regardless of organization banner colors. */
+:host .unified-detail > .public-featured-share,
+:host .unified-detail .campaign-qr-strip,
+:host .unified-detail .campaign-qr-copy {background:#fff !important;}
+
+/* One white impact/access group beneath the image, with an inset share card. */
+:host .unified-detail .detail-impact-share {min-width:0;margin-top:12px;padding:16px;border:0 solid var(--ga-border-subtle,#dfe3ea);border-radius:16px;background:#fff;}
+:host .unified-detail .detail-impact-share > .public-featured-share {display:block;min-width:0;margin:calc(12px + var(--detail-share-offset,0px)) 0 0;padding:16px;border:1px solid var(--ga-border-subtle,#cbd1dc);border-radius:14px;background:#fff !important;}
+@media(max-width:767px){
+  :host .unified-detail .detail-impact-share {grid-column:1;grid-row:2;margin-top:0;padding:12px;}
+  :host .unified-detail .detail-impact-share > .public-featured-share {padding:12px;}
+}
+
+/* Match both lower card edges; mobile cards keep their natural stacked heights. */
+@media(min-width:768px){
+  :host .unified-detail > .detail-actions {align-self:start;}
+  :host .unified-detail > .detail-actions,
+  :host .unified-detail .detail-impact-share > .public-featured-share {box-sizing:border-box;min-height:var(--detail-bottom-height,0px);}
+}

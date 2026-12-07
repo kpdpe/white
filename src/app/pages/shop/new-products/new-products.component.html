@@ -1,0 +1,32 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="store-catalog lightWihteLabel">
+  <a class="channel-back-action back-link" [routerLink]="['/shop', storeId]" [queryParams]="fetchedParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to stores</a>
+  <header class="catalog-heading">
+    <div><p class="eyebrow">SHOP WITH PURPOSE</p><h2>{{selectedStore?.name || 'Shop products'}}</h2><p>Find something you love and support our community.</p></div>
+    <a class="cart-link" [routerLink]="['/shop/store/checkout']" [queryParams]="fetchedParams"><i class="bi bi-cart3" aria-hidden="true"></i> View cart <span class="cart-count">{{common.getCartProductBadge(organizationid,common.storeCartType)}}</span></a>
+  </header>
+  <section class="catalog-toolbar" aria-label="Find products">
+    <label>Store<select [ngModel]="storeId" (ngModelChange)="onStoreChange({value: $event})"><option *ngFor="let store of storeList" [value]="store.storefront_id">{{store.name}}</option></select></label>
+    <label class="product-search">Search products<div class="search-field"><i class="bi bi-search" aria-hidden="true"></i><input type="search" [(ngModel)]="productSearch" (ngModelChange)="currentPage=1" placeholder="Search by name or description" aria-label="Search products"></div></label>
+    <button class="order-link" type="button" (click)="onSearchClick()"><i class="bi bi-receipt" aria-hidden="true"></i> Find an order</button>
+  </section>
+  <p *ngIf="isStoreItemLoading" class="catalog-state" role="status">Loading products…</p>
+  <section *ngIf="productLoadError" class="catalog-state" role="alert"><p>{{productLoadError}}</p><button type="button" (click)="getOrganizationStoresItems()">Try again</button></section>
+  <ng-container *ngIf="!isStoreItemLoading && !productLoadError">
+    <p class="product-count" aria-live="polite">{{filteredProducts.length}} {{filteredProducts.length === 1 ? 'product' : 'products'}}<span *ngIf="productSearch"> matching “{{productSearch}}”</span></p>
+    <div class="product-grid">
+      <article class="product-card" *ngFor="let item of visibleProducts">
+        <a class="product-image" [routerLink]="['/shop/products', storeId, 'detail',item.storefront_item_id]" [queryParams]="fetchedParams" [attr.aria-label]="'View ' + item.name">
+          <img *ngIf="item.image_url; else imagePlaceholder" [src]="item.image_url" [alt]="item.name" loading="lazy">
+          <ng-template #imagePlaceholder><i class="bi bi-bag-heart" aria-hidden="true"></i></ng-template>
+        </a>
+        <div class="product-content"><h3><a [routerLink]="['/shop/products', storeId, 'detail',item.storefront_item_id]" [queryParams]="fetchedParams">{{item.name}}</a></h3><p class="product-price">{{item.price | currency:'USD'}}</p>
+          <a class="product-details" [routerLink]="['/shop/products', storeId, 'detail',item.storefront_item_id]" [queryParams]="fetchedParams" [attr.aria-label]="'View details for ' + item.name">View Details <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </div>
+    <section class="catalog-state" *ngIf="!filteredProducts.length"><i class="bi bi-bag" aria-hidden="true"></i><h3>{{productSearch ? 'No matching products' : 'No products available yet'}}</h3><p>{{productSearch ? 'Try another name or clear your search.' : 'Please check back soon or explore another store.'}}</p><button type="button" *ngIf="productSearch" (click)="productSearch='';currentPage=1">Clear search</button></section>
+    <nav class="catalog-pagination" *ngIf="productPageCount > 1" aria-label="Product pages"><button type="button" (click)="currentPage=currentPage-1" [disabled]="currentPage<=1">Previous</button><span>Page {{currentPage}} of {{productPageCount}}</span><button type="button" (click)="currentPage=currentPage+1" [disabled]="currentPage>=productPageCount">Next</button></nav>
+  </ng-container>
+  <aside class="catalog-help"><div><i class="bi bi-receipt" aria-hidden="true"></i><span><strong>Looking for a previous order?</strong><br>Find your order details and purchase history.</span></div><a [routerLink]="['/shop/store/order']" [queryParams]="fetchedParams">Find an order <i class="bi bi-arrow-right" aria-hidden="true"></i></a></aside>
+</main>

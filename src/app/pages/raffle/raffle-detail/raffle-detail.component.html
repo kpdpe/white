@@ -1,0 +1,31 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<div class="raffle-flow"><app-purchase-progress [step]="2" [firstStep]="prizeSpecific ? 'Select Prize' : 'Choose Raffle'"></app-purchase-progress>
+  <nav class="flow-nav" aria-label="Raffle navigation"><a [routerLink]="['/raffle',raffleId]" [queryParams]="fetchedParams">← Back to raffle</a><a class="secondary" [routerLink]="['/raffle/order/checkout']" [queryParams]="fetchedParams">View cart ({{common.getCartRaffleBadge(organizationid,common.raffleCartType)}})</a></nav>
+  <p class="notice" *ngIf="!raffleDetail">Raffle details are unavailable. Return to the raffle list to find available tickets.</p>
+  <ng-container *ngIf="raffleDetail">
+    <div class="prize-picker" *ngIf="rafflePrizesList.length>1"><label for="prize-selection">{{prizeSpecific ? 'Choose a prize drawing' : 'Explore the raffle prizes'}}</label><select id="prize-selection" [ngModel]="selectedPrize?.raffle_prize_id" (ngModelChange)="selectPrize($event)"><option *ngFor="let prize of rafflePrizesList" [value]="prize.raffle_prize_id">{{prize.name}}</option></select></div>
+    <div class="purchase-layout" *ngIf="selectedPrize as prize;else noPrize">
+      <article class="prize-card">
+        <div class="prize-image"><img *ngIf="(prize.image_url||prize.image_uri)&&!imageFailed;else imageFallback" [src]="prize.image_url||prize.image_uri" [alt]="prize.name" (error)="imageFailed=true"><ng-template #imageFallback><span>Prize image unavailable</span></ng-template><button type="button" class="prize-video-toggle" *ngIf="prize.video_url" (click)="showVideo(prize)" [attr.aria-label]="prize.showVideoFlag ? 'Hide prize video' : 'Watch prize video'" [attr.title]="prize.showVideoFlag ? 'Hide prize video' : 'Watch prize video'" [attr.aria-expanded]="!!prize.showVideoFlag" aria-controls="prize-video"><i class="bi bi-play-btn-fill" aria-hidden="true"></i></button></div>
+        <div class="prize-copy"><p class="eyebrow">Raffle prize</p><h2>{{prize.name}}</h2><p class="description">{{prize.description}}</p>
+          <dl><ng-container *ngIf="prize.prize_value!=null&&prize.prize_value>0"><dt>Estimated value</dt><dd>{{prize.prize_value | currency:'USD'}}</dd></ng-container><ng-container *ngIf="prize.sponsored_by"><dt>Sponsored by</dt><dd>{{prize.sponsored_by}}</dd></ng-container><ng-container *ngIf="date(raffleDetail.drawing_datetime)"><dt>Drawing</dt><dd>{{date(raffleDetail.drawing_datetime)}}</dd></ng-container></dl>
+          <iframe id="prize-video" *ngIf="prize.showVideoFlag" [src]="prize.youtubeVideoUrl" title="Prize video" allowfullscreen></iframe>
+        </div>
+      </article>
+      <section class="selection-card" aria-labelledby="selection-title"><p class="eyebrow">{{raffleDetail.name}}</p><h2 id="selection-title">Choose your raffle tickets</h2><span class="availability">{{allowedToBook() ? 'Tickets available' : 'Ticket sales unavailable'}}</span>
+        <p class="notice allocation">{{prizeSpecific ? 'Your entries are for the selected prize drawing: '+prize.name+'.' : 'Your tickets enter the raffle across its prizes. Viewing a prize does not assign your entries to that prize.'}}</p>
+        <p class="schedule" *ngIf="date(raffleDetail.event_end_datetime)">Ticket sales close: {{date(raffleDetail.event_end_datetime)}}</p>
+        <form [formGroup]="form" (ngSubmit)="purchase()" novalidate>
+          <ng-container *ngIf="raffleDetail.raffle_bundles?.length;else legacyPrice"><label for="raffle-bundle">Ticket bundle</label><select id="raffle-bundle" [(ngModel)]="selectedBundleId" [ngModelOptions]="{standalone:true}" (ngModelChange)="cartMessage=''"><option *ngIf="raffleDetail.price > 0" value="">Individual tickets · {{raffleDetail.price | currency:'USD'}} each</option><option *ngFor="let bundle of availableBundles" [value]="bundle.bundle_id">{{bundle.name}} · {{bundle.entries_per_bundle}} entries · {{bundle.price | currency:'USD'}}</option></select><p *ngIf="!availableBundles.length" class="notice">No bundle offers are currently available.</p></ng-container>
+          <ng-template #legacyPrice><p class="legacy-price">{{raffleDetail.price | currency:'USD'}} <span>per entry</span></p></ng-template>
+          <label for="raffle-quantity">{{selectedBundle ? 'Number of bundles' : 'Number of entries'}}</label><div class="quantity-control"><button type="button" aria-label="Decrease quantity" (click)="minus();cartMessage=''" [disabled]="form.value.quantity<=1">−</button><input id="raffle-quantity" type="number" inputmode="numeric" min="1" step="1" formControlName="quantity" (input)="cartMessage=''" aria-describedby="quantity-error" [attr.aria-invalid]="form.controls.quantity.touched&&!validQuantity"><button type="button" aria-label="Increase quantity" (click)="plus();cartMessage=''">+</button></div>
+          <p id="quantity-error" class="error" *ngIf="form.controls.quantity.touched&&!validQuantity">Choose a positive whole quantity within the supported range.</p>
+          <div class="purchase-totals" *ngIf="validQuantity"><div><span>Total entries</span><strong>{{entryCount | number}}</strong></div><div><span>Subtotal</span><strong>{{subtotal | currency:'USD'}}</strong></div></div>
+          <p class="hint">Any applicable fees are shown during checkout.</p><button type="submit" class="primary" [disabled]="!allowedToBook()">Add to Cart</button>
+          <p class="notice" *ngIf="cartMessage" role="status">{{cartMessage}} <a [routerLink]="['/raffle/order/checkout']" [queryParams]="fetchedParams">View cart</a></p>
+        </form>
+      </section>
+      <section class="prize-restrictions" *ngIf="prize.disclaimer"><details><summary>Details &amp; restrictions</summary><p>{{prize.disclaimer}}</p></details></section>
+    </div><ng-template #noPrize><p class="notice">Prize details are unavailable. Tickets cannot be selected at this time.</p></ng-template>
+  </ng-container>
+</div>

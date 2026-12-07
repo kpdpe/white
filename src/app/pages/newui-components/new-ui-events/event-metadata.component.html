@@ -1,0 +1,15 @@
+<div class="event-metadata">
+  <span *ngIf="validDate(event?.event_datetime) as start"><i class="bi bi-calendar3" aria-hidden="true"></i>
+    <time [attr.datetime]="start">{{ format(start, 'date') }}</time>
+  </span>
+  <span *ngIf="validDate(event?.event_datetime) as start"><i class="bi bi-clock" aria-hidden="true"></i>
+    {{ format(start, 'time') }}
+    <ng-container *ngIf="!full && endLabel"> – {{ endLabel }}</ng-container>
+  </span>
+  <span *ngIf="listing ? listingVenue(event) : location(event)" [class.venue-summary]="listing && !full"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>{{ listing ? listingVenue(event) : location(event) }}</span>
+</div>
+<p class="event-address" *ngIf="full && end(event) as finish"><strong>Ends:</strong> {{ format(finish, 'date') }}, {{ format(finish, 'time') }}</p>
+<div class="event-address" *ngIf="full">
+  <p *ngIf="text(event?.location_name)"><strong>Venue:</strong> {{ text(event?.location_name) }}</p>
+  <p *ngIf="address(event)"><strong>Address:</strong> {{ address(event) }}</p>
+</div>

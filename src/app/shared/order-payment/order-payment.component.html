@@ -1,0 +1,33 @@
+<form class="order-payment" [attr.aria-busy]="loading || busy || awaitingConfirmation" (ngSubmit)="submit()" novalidate>
+  <div class="payment-summary"><span>Order <strong>{{order.number || order.id}}</strong></span><span class="secure-label"><i class="bi bi-lock-fill" aria-hidden="true"></i> Secure payment</span></div>
+  <p class="receipt-email" *ngIf="order.email">Your confirmation will be sent to <strong>{{order.email}}</strong>.</p>
+  <p *ngIf="loading" role="status">Loading secure payment…</p>
+  <p *ngIf="notice" class="notice" role="status">{{notice}}</p>
+  <p *ngIf="error && !awaitingConfirmation" class="payment-error" role="alert">{{error}}</p>
+  <section *ngIf="awaitingConfirmation" class="confirmation-panel" role="status" aria-live="polite">
+    <h3>{{confirmationDelayed ? 'Confirmation is taking longer than expected' : 'Checking your payment status'}}</h3>
+    <p>{{confirmationDelayed ? 'Your order is not yet confirmed. We are still checking for an update.' : 'A payment attempt is recorded for this order. We are checking whether it completed.'}}</p>
+    <p>Please do not submit another payment. You can view your order status below or contact support with your order number.</p>
+  </section>
+  <p *ngIf="awaitingConfirmation" class="notice"><a href="mailto:support@gogiveanywhere.com">support@gogiveanywhere.com</a> · <a href="tel:+19493426501">(949) 342-6501</a></p>
+  <fieldset [disabled]="loading || busy || awaitingConfirmation || !ready" [hidden]="isFree || awaitingConfirmation">
+    <legend>Payment method</legend>
+    <label *ngIf="savedCards.length" class="field-label">Choose a payment method
+      <select [(ngModel)]="selectedCard" name="savedCard"><option value="">New credit or debit card</option><option *ngFor="let card of savedCards" [value]="card.card_id">{{card.brand_of_card}} •••• {{card.last_four}}</option></select>
+    </label>
+    <div [hidden]="!!selectedCard" class="new-card">
+      <label class="field-label">Name on card<input name="cardholder" autocomplete="cc-name" [(ngModel)]="name" maxlength="150" placeholder="Full name"></label>
+      <div class="field-label"><span id="payment-number-label">Card number</span><div #numberHost class="stripe-field" role="group" aria-labelledby="payment-number-label"></div></div>
+      <div class="card-row"><div class="field-label"><span id="payment-expiry-label">Expiration date</span><div #expiryHost class="stripe-field" role="group" aria-labelledby="payment-expiry-label"></div></div><div class="field-label"><span id="payment-cvc-label">Security code</span><div #cvcHost class="stripe-field" role="group" aria-labelledby="payment-cvc-label"></div></div><label class="field-label">ZIP code<input name="postal" autocomplete="billing postal-code" [(ngModel)]="zip" maxlength="10" placeholder="ZIP"></label></div>
+      <p *ngIf="cardError" class="payment-error" role="alert">{{cardError}}</p>
+      <label class="checkbox-label" *ngIf="order.payerAccountId"><input type="checkbox" name="futureUse" [(ngModel)]="futureUse"> Save this payment method for future use</label>
+    </div>
+    <label class="checkbox-label fee-choice"><input type="checkbox" name="coverFees" [(ngModel)]="coverFees" (change)="updateFees()"> I’d like to cover {{fee | currency:'USD'}} in processing and platform fees.</label>
+    <p class="fee-note" *ngIf="fees?.note">{{fees.note}}</p>
+  </fieldset>
+  <p *ngIf="isFree && ready && !awaitingConfirmation" class="free-order">No payment is needed. Complete your order below.</p>
+  <dl class="payment-totals" *ngIf="ready && !awaitingConfirmation"><div><dt>Order amount</dt><dd>{{order.amount | currency:'USD'}}</dd></div><div *ngIf="!isFree"><dt>Processing and platform fees</dt><dd>{{(coverFees ? fee : 0) | currency:'USD'}}</dd></div><div class="total"><dt>Total</dt><dd>{{total | currency:'USD'}}</dd></div></dl>
+  <div [hidden]="!walletAvailable || !!selectedCard || busy || awaitingConfirmation || loading" class="wallet-option"><div #walletHost></div><p>or pay by card</p></div>
+  <button *ngIf="!awaitingConfirmation" class="complete-payment" type="submit" [disabled]="!ready || loading || busy || awaitingConfirmation"><i class="bi" [ngClass]="busy ? 'bi-hourglass-split' : isFree ? 'bi-check-circle' : 'bi-lock-fill'" aria-hidden="true"></i> {{confirmationDelayed ? 'Confirmation delayed' : awaitingConfirmation ? 'Confirming your order…' : busy ? 'Processing…' : isFree ? 'Complete order' : 'Pay ' + (total | currency:'USD')}}</button>
+  <p *ngIf="!awaitingConfirmation" class="payment-assurance">Your card details are securely handled by Stripe.</p>
+</form>

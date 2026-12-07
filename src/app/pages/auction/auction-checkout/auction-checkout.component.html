@@ -1,0 +1,184 @@
+<header class="channel-flow-heading"><h1>Auction checkout</h1><p>{{getSponsorshipPackageCount() ? 'Review your sponsorship and continue to secure payment.' : 'Review your bid. Placing a bid does not charge your card.'}}</p><div class="channel-flow-steps"><span>1. Choose items</span><strong aria-current="step">2. Review &amp; checkout</strong><span *ngIf="getSponsorshipPackageCount()">3. Checkout &amp; payment</span><span>{{getSponsorshipPackageCount() ? '4' : '3'}}. Confirmation</span></div></header>
+
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+
+<main>
+  <section class="shopping_expreience_main mt-15">
+    <div class="container-new">
+      <div class="shopping_expreience_row" *ngIf="getAuctionControls().controls?.length || getSponsorshipPackageCount()">
+        <section class="auction-sponsor-card" *ngIf="getSponsorshipPackageCount()"><h2><i class="bi bi-heart" aria-hidden="true"></i> Your sponsorship</h2><app-sponsorship-contact [packages]="getSponsorshipPackages()" (remove)="removeCheckoutSponsorship($event)"></app-sponsorship-contact></section>
+        <section class="auction-signin" *ngIf="!allowedToCheckout"><h2>Continue to checkout</h2><p>Choose how you’d like to complete your checkout.</p><div><button type="button" class="primary" (click)="onGuestCheckout()">Continue as guest</button><button type="button" (click)="onLogin()">Sign in to check out</button></div><button type="button" class="account-link" (click)="onCreateAccount()">Create an account</button></section>
+
+
+        
+
+        
+        <div class="col-xl-5 col-lg-5 col-md-6 position-relative contact" style="width: 50%;"
+          *ngIf="countinueAsGuest || authService.isUserLoggedIn()">
+          <div class="shopping_expreience_cart_item_block">
+            <div class="shopping_expreience_cart_header">
+              <h2><i class="bi bi-person me-2" aria-hidden="true"></i>Contact Information</h2>
+            </div>
+            <div class="contact_box" style="padding: 2%;">
+              <ng-container *ngIf="authService.isUserLoggedIn() && userProfileData">
+                <div class="">
+                  <h2 class="checkout-welcome">Welcome {{userProfileData?.user_name}}</h2>
+                </div>
+                <div class="text-end mb-1">
+                  <a (click)="onLogout()" class="cursor-pointer">Logout</a>
+                </div>
+                
+              </ng-container>
+              <ng-container *ngIf="countinueAsGuest || allowedToCheckout">
+                <div class="form-content">
+                  <div class="row m-0 w-100" [formGroup]="getContactForm()" *ngIf="getContactForm()" style="margin: 0;">
+                    <div class="col-sm-12 mb-20">
+                      <label for="campaign_name" class="form-label">First Name</label>
+                      <ejs-textbox class="form-control " formControlName="first_name" placeholder="First Name"
+                        [ngClass]="{ 'is-invalid': (getContactForm().controls['first_name'].touched ) && getContactForm().controls['first_name'].errors, 'is-valid': getContactForm().controls['first_name'].valid }"></ejs-textbox>
+                      <div
+                        *ngIf="getContactForm().controls['first_name'].invalid &&
+                                            (getContactForm().controls['first_name'].touched || getContactForm().controls['first_name'].dirty )">
+                        <small class="text-danger"
+                          *ngIf="getContactForm().controls['first_name'].errors.required || getContactForm().controls['first_name'].errors.whitespace ">
+                          First name is required
+                        </small>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 mb-20">
+                      <label for="campaign_name" class="form-label">Last Name</label>
+                      <ejs-textbox class="form-control " formControlName="last_name" placeholder="Last name"
+                        [ngClass]="{ 'is-invalid': (getContactForm().controls['last_name'].touched ) && getContactForm().controls['last_name'].errors, 'is-valid': getContactForm().controls['last_name'].valid }"></ejs-textbox>
+                      <div
+                        *ngIf="getContactForm().controls['last_name'].invalid &&
+                                            (getContactForm().controls['last_name'].touched || getContactForm().controls['last_name'].dirty )">
+                        <small class="text-danger"
+                          *ngIf="getContactForm().controls['last_name'].errors.required || getContactForm().controls['last_name'].errors.whitespace ">
+                          Last name is required
+                        </small>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 mb-20">
+                      <label for="campaign_name" class="form-label">Email</label>
+                      <ejs-textbox class="form-control" formControlName="email" placeholder="Email"
+                        [ngClass]="{ 'is-invalid': (getContactForm().controls['email'].touched ) && getContactForm().controls['email'].errors, 'is-valid': getContactForm().controls['email'].valid }"></ejs-textbox>
+                      <div
+                        *ngIf="getContactForm().controls['email'].invalid &&
+                                   (getContactForm().controls['email'].touched || getContactForm().controls['email'].dirty )">
+                        <small class="text-danger"
+                          *ngIf="getContactForm().controls['email'].errors.required || getContactForm().controls['email'].errors.whitespace ">
+                          Email is required
+                        </small>
+                        <small class="text-danger" *ngIf="getContactForm().controls['email'].errors.invalidEmail ">
+                          Please enter valid email
+                        </small>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 mb-20">
+                      <label for="campaign_name" class="form-label">Phone Number</label>
+                      <ejs-maskedtextbox mask='000-000-0000' class="form-control " formControlName="phone"
+                        placeholder="Phone number" type="tel"
+                        [ngClass]="{ 'is-invalid': (getContactForm().controls['phone'].touched ) && getContactForm().controls['phone'].errors, 'is-valid': getContactForm().controls['phone'].valid }"></ejs-maskedtextbox>
+                      <div
+                        *ngIf="getContactForm().controls['phone'].invalid &&
+                                            (getContactForm().controls['phone'].touched || getContactForm().controls['phone'].dirty )">
+                        <small class="text-danger"
+                          *ngIf="getContactForm().controls['phone'].errors.required || getContactForm().controls['phone'].errors.whitespace ">
+                          Phone number is required
+                        </small>
+                        <small class="text-danger"
+                          *ngIf="getContactForm().controls['phone'].errors.minlength || getContactForm().controls['phone'].errors.whitespace">
+                          Please keep your phone number within 10 digits
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container><br>
+              
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="shopping_expreience_cart_item">
+          <div class="shopping_expreience_cart_item_block">
+            <div class="shopping_expreience_cart_header">
+              <h2 *ngIf="getAuctionControls().controls?.length">Your auction items ({{getAuctionControls().controls?.length}})</h2>
+              
+            </div>
+
+
+            <div style="max-height: 542px !important;  overflow-y: auto;">
+              <div [formGroup]="auction" *ngFor="let auction of getAuctionControls().controls; let i=index">
+                <div class="shopping_expreience_cart_img " *ngIf="auction.value.image_url">
+                  <img  [src]="auction.value.image_url" alt="auction.value.name"
+                    style="width: 70%;height: 50%;border-radius: 10px;">
+                </div>
+
+                <div class="shopping_expreience_cart_info">
+                  <div class="shopping_expreience_cart_title">
+                    <h2>{{auction.value.name}}</h2>
+                    <div class="shopping_expreience_cart_qty_block">
+                      <div class="shopping_expreience_cart_qty">
+                        
+                        
+
+                      </div>
+
+                      <ejs-tooltip target='.deletebtn'>
+                        <button type="button" class="shopping_expreience_cart_remove" title="Remove auction"
+                          (click)="deleteAuction(auction.value, i)">
+                          <i class="bi bi-trash3-fill"></i>
+                        </button>
+                      </ejs-tooltip>
+                    </div>
+
+                  </div>
+                  <p class="shopping_expreience_cart_caption">
+                  </p>
+
+                  <div class="shopping_expreience_cart_price">
+                    Price <span> {{auction.value.quantity.bid_price | currency:'USD' }}</span>
+                  </div>
+                  <div class="shopping_expreience_cart_total" *ngIf="auction.controls['quantity'].valid">
+                    Total <span>{{auction.value.quantity.bid_price | currency:'USD'}}
+                    </span>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="auction-order-summary" *ngIf="allowedToCheckout || authService.isUserLoggedIn()" aria-label="Order summary">
+ <h2><i class="bi bi-receipt" aria-hidden="true"></i> Order summary</h2>
+ <p><span>{{getSponsorshipPackageCount() ? 'Subtotal' : 'Bid amount'}}</span><strong>{{getTotal() | currency:'USD'}}</strong></p>
+ <button type="button" class="auction-continue" (click)="onCheckout()">{{getSponsorshipPackageCount() ? 'Continue to payment' : 'Submit bid'}}</button>
+ <button type="button" class="auction-cancel" *ngIf="countinueAsGuest" (click)="onGuestCheckoutCancel()">Cancel guest checkout</button>
+</section>
+          </div>
+        </div>
+      </div>
+      <div class="card mt-20 mb-10" *ngIf="getAuctionControls().controls?.length == 0 && cartAuctions?.length == 0 && !getSponsorshipPackageCount()">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-sm-12 text-center">
+              <h1><i class="bi bi-cart-fill text-primary"></i></h1>
+
+              <h2>Your cart is empty!</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shoping-button">
+        <a type="submit" class="channel-back-action general_fund_for_info_btn general_fund_for_info_btn_1" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to auction items</a>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+
+

@@ -1,0 +1,268 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<section class="data-section lightWihteLabel" *ngIf="campaignsData">
+  <article class="container-new">
+    <div class="row w-100 m-0">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+          <section class="wl-tabs-box">
+            <div class="row w-100 m-0 AllTbasContentRow">
+              <div class="col-lg-6 col-md-6 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+                <div class="row">
+                  <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                    <div class="iframeVideoMW position-relative">
+                      <img loading="lazy" class="defaultViewBigTileImg--box img-bg mailListBrand" [src]="campaignsData?.selected_campaign?.image_url">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lefthandBoardContent py-3 row w-100 m-0">
+                  <div class="col-sm-12">
+                    Stay connected! Join our mailing list for inspiring updates, success stories, and ways you can
+                    make a difference. Together, we're changing lives!
+                  </div>
+
+                  <!-- Social Links Buttons -->
+                  <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                    <a (click)="openShareDialogue()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                    <a (click)="instagramUrlShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                    <a (click)="threadShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-threads"></i>
+                    </a>
+                    <a (click)="twitterShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a (click)="whatsappShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a (click)="emailUrl()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                    <a (click)="tiktokShare()"
+                        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                      </a>
+                    <a (click)="nextdoorShare()"
+                       class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <svg fill="none" height="24" viewBox="0 0 24 24" width="24"
+                           xmlns="http://www.w3.org/2000/svg" class="socialBtnsLinks ">
+                        <path clip-rule="evenodd"
+                              d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                              fill="black" fill-rule="evenodd" />
+                      </svg>
+                    </a>
+                  </div>
+                  <!-- Tabs Sections -->
+                </div>
+              </div>
+
+
+              <div class="col-lg-6 col-md-6 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                <div class="image-content-right-sides position-relative">
+                  <div class="row w-100 m-0">
+                    <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <div class=" position-relative contact GuestloginShopAuthForm">
+                        <div class="shopping_expreience_cart_item_block pt-2">
+                          <div class="shopping_expreience_cart_header pb-2">
+                            <h6 class="contactTitle">Contact Information</h6>
+                          </div>
+                          <div class="contact_box mailingContact_box">
+                            <div class="form-content">
+                              <div class="row mailingForm" [formGroup]="form"
+                                   style="margin: 0;">
+                                                                  <div class="col-lg-6 col-md-6 col-sm-12 col-12 pe-lg-2 pe-md-2 pe-sm-0 pe-0 mb-3">
+                                  <label for="campaign_name" class="form-label">Email</label>
+                                  <ejs-textbox class="form-control " formControlName="email"
+                                               placeholder="Email"
+                                               [ngClass]="{ 'is-invalid': (form.controls['email'].touched ) && form.controls['email'].errors, 'is-valid': form.controls['email'].valid }"></ejs-textbox>
+                                  <div *ngIf="form.controls['email'].invalid && (form.controls['email'].touched || form.controls['email'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['email'].errors.required || form.controls['email'].errors.whitespace ">
+                                      Email is required
+                                    </small>
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['email'].errors.invalidEmail ">
+                                      Please enter valid email
+                                    </small>
+                                  </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-12 ps-lg-2 ps-md-2 ps-sm-0 ps-0 mb-3">
+                                  <label for="campaign_name" class="form-label">Phone</label>
+                                  <ejs-maskedtextbox mask='000-000-0000' class="form-control "
+                                                     formControlName="phone" placeholder="Phone number" type="tel"
+                                                     [ngClass]="{ 'is-invalid': (form.controls['phone'].touched ) && form.controls['phone'].errors, 'is-valid': form.controls['phone'].valid }"></ejs-maskedtextbox>
+
+
+                                  <div *ngIf="form.controls['phone'].invalid &&
+                                                        (form.controls['phone'].touched || form.controls['phone'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['phone'].errors.required || form.controls['phone'].errors.whitespace ">
+                                      Phone number is required
+                                    </small>
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['phone'].errors.minlength">
+                                      Please keep your phone number within 10 digits
+                                    </small>
+                                    <!--<small class="text-danger" *ngIf="form.controls['phone'].errors.minlength ">
+                                      Please enter valid phone number
+                                    </small>-->
+                                  </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-12 pe-lg-2 pe-md-2 pe-sm-0 pe-0 mb-3">
+                                  <label for="campaign_name" class="form-label">First Name</label>
+                                  <ejs-textbox class="form-control " formControlName="first_name" placeholder="First name"
+                                               [ngClass]="{ 'is-invalid': (form.controls['first_name'].touched ) && form.controls['first_name'].errors, 'is-valid': form.controls['first_name'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['first_name'].invalid &&
+                                                            (form.controls['first_name'].touched || form.controls['first_name'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['first_name'].errors.required || form.controls['first_name'].errors.whitespace ">
+                                      First name is required
+                                    </small>
+                                  </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-12 ps-lg-2 ps-md-2 ps-sm-0 ps-0 mb-3">
+                                  <label for="campaign_name" class="form-label">Last Name</label>
+                                  <ejs-textbox class="form-control " formControlName="last_name" placeholder="Last name"
+                                               [ngClass]="{ 'is-invalid': (form.controls['last_name'].touched ) && form.controls['last_name'].errors, 'is-valid': form.controls['last_name'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['last_name'].invalid &&
+                                                            (form.controls['last_name'].touched || form.controls['last_name'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['last_name'].errors.required || form.controls['last_name'].errors.whitespace ">
+                                      Last name is required
+                                    </small>
+                                  </div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                  <label for="campaign_name" class="form-label">Social Handle</label>
+                                  <ejs-textbox class="form-control" formControlName="social_handle" placeholder="Social Handle"
+                                      [ngClass]="{ 'is-invalid': (form.controls['social_handle'].touched ) && form.controls['social_handle'].errors, 'is-valid': form.controls['social_handle'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['social_handle'].invalid && (form.controls['social_handle'].touched || form.controls['social_handle'].dirty )">
+                                    <small class="text-danger" *ngIf="form.controls['social_handle'].errors.whitespace ">
+                                      Please enter valid social handle
+                                    </small>
+                                    <small class="text-danger" *ngIf="form.controls['social_handle'].errors.pattern && !form.controls['social_handle'].errors.whitespace ">
+                                      Social handle must start with '@'
+                                    </small>
+                                  </div>
+                                </div>
+                                <!-- <div class="col-12 mb-3">
+                                  <label for="campaign_name" class="form-label">Address</label>
+                                  <ejs-textbox class="form-control " formControlName="address"
+                                               placeholder="Address"
+                                               [ngClass]="{ 'is-invalid': (form.controls['address'].touched ) && form.controls['address'].errors, 'is-valid': form.controls['address'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['address'].invalid &&
+                                                        (form.controls['address'].touched || form.controls['address'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['address'].errors.required || form.controls['address'].errors.whitespace ">
+                                      Please enter valid address
+                                    </small>
+                                  </div>
+
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-12 col-12 mb-3 ">
+                                  <label for="campaign_name" class="form-label">City</label>
+                                  <ejs-textbox class="form-control " formControlName="city" placeholder="City"
+                                               [ngClass]="{ 'is-invalid': (form.controls['city'].touched ) && form.controls['city'].errors, 'is-valid': form.controls['city'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['city'].invalid &&
+                                                        (form.controls['city'].touched || form.controls['city'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['city'].errors.required || form.controls['city'].errors.whitespace ">
+                                      Please enter valid city
+                                    </small>
+                                  </div>
+
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                                  <label for="campaign_name" class="form-label">State</label>
+                                  <ejs-textbox class="form-control " formControlName="state"  placeholder="State"
+                                               [ngClass]="{ 'is-invalid': (form.controls['state'].touched ) && form.controls['state'].errors, 'is-valid': form.controls['state'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['state'].invalid &&
+                                                        (form.controls['state'].touched || form.controls['state'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['state'].errors.required || form.controls['state'].errors.whitespace ">
+                                      Please enter valid state
+                                    </small>
+                                  </div>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-12 col-12 mb-3">
+                                  <label for="campaign_name" class="form-label">Country</label>
+                                  <ejs-textbox class="form-control " formControlName="country"
+                                               placeholder="Country"
+                                               [ngClass]="{ 'is-invalid': (form.controls['country'].touched ) && form.controls['country'].errors, 'is-valid': form.controls['country'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['country'].invalid &&
+                                                        (form.controls['country'].touched || form.controls['country'].dirty )">
+                                    <small class="text-danger"
+                                           *ngIf="form.controls['country'].errors.required || form.controls['country'].errors.whitespace ">
+                                      Please enter valid country
+                                    </small>
+                                  </div>
+                                </div> -->
+
+                                <div class="col-12 mb-3">
+                                  <label for="zip_code" class="form-label">Zip Code</label>
+                                  <ejs-textbox class="form-control" formControlName="zip_code" placeholder="Zip Code"
+                                      [ngClass]="{ 'is-invalid': (form.controls['zip_code'].touched ) && form.controls['zip_code'].errors, 'is-valid': form.controls['zip_code'].valid }"></ejs-textbox>
+
+                                  <div *ngIf="form.controls['zip_code'].invalid && (form.controls['zip_code'].touched || form.controls['zip_code'].dirty)">
+                                    <small class="text-danger" *ngIf="form.controls['zip_code'].errors.whitespace">
+                                      Please enter valid Zip Code
+                                    </small>
+                                  </div>
+                                </div>
+
+                                <ng-container *ngIf="isContactGroupPublicState">
+                                  <div class="col-12 mb-3">
+                                    <label for="campaign_name" class="form-label">Interests</label>
+                                    <div class="checkboxesall">
+                                      <div *ngFor="let group of groups">
+                                        <div class="form-check">
+                                          <input class="form-check-input" name="interest" type="checkbox" [value]="group"
+                                            (change)="onInterestChange(group.contact_group_id, $event)" [checked]="selectedGroups.get(group.contact_group_id)"/>
+                                          <label class="form-check-label" [for]="'interest_' + group">
+                                            {{ group.name }}
+                                          </label>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </ng-container>
+                              </div>
+                              <div class="mt-3">
+                                <a class="shopping_expreience_cart_pay_btn b-block text-decoration-none actionslightBtnLinks submitPay mt-3 mb-2 w-100" (click)="onSaveMailingList();">
+                                  <span>
+                                    Save
+                                  </span>
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- Top View Clip -->
+    </div>
+  </article>
+</section>

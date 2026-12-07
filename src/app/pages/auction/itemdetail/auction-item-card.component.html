@@ -1,0 +1,26 @@
+<article class="marketplace-card">
+  <img *ngIf="item.image && failedImage !== item.image; else placeholder" class="item-image" [src]="item.image"
+    [alt]="item.name" loading="lazy" (error)="failedImage = item.image">
+  <ng-template #placeholder>
+    <div class="item-placeholder" role="img" [attr.aria-label]="item.name + ' — image unavailable'">
+      <i class="bi bi-hammer" aria-hidden="true"></i><span>Image unavailable</span>
+    </div>
+  </ng-template>
+  <div class="item-copy">
+    <p class="item-category" *ngIf="item.category">{{item.category}}</p>
+    <h3>{{item.name}}</h3>
+    <p class="item-state" *ngIf="item.status !== 'Bidding open'">{{item.status === 'Ended' ? 'Auction ended' : item.status}}</p>
+    <dl>
+      <div class="item-price"><dt>{{item.priceLabel}}</dt><dd>{{item.price !== null ? (item.price | currency:'USD') : 'Not available'}}</dd></div>
+      <div *ngIf="item.estimatedValue !== null"><dt>Estimated value</dt><dd>{{item.estimatedValue | currency:'USD'}}</dd></div>
+      <div *ngIf="item.bidCount !== null"><dt>Bids</dt><dd>{{item.bidCount}}</dd></div>
+    </dl>
+    <p class="item-timing" *ngIf="item.timing"><i class="bi bi-clock" aria-hidden="true"></i> {{item.timing}}</p>
+    <p class="item-timing" *ngIf="item.status === 'Upcoming' && opens">Bidding opens {{opens}}</p>
+    <p class="item-timing" *ngIf="item.record.silent">Silent auction · bids are private</p>
+    <a class="item-action" [routerLink]="route" [queryParams]="params"
+      [attr.aria-label]="(item.status === 'Bidding open' ? 'View & Bid: ' : 'View details: ') + item.name">
+      {{item.status === 'Bidding open' ? 'View & Bid' : 'View Details'}} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

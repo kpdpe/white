@@ -1,0 +1,128 @@
+<app-channel-order-detail channel="Auctions" [loaded]="!!orderDetails" [status]="orderDetails?.status_state" [orderNumber]="''" [email]="orderDetails?.contact_info?.email" [total]="orderDetails?.bid_price" [bid]="true">
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+
+
+<div class="container-new h-100">
+    <div class="card order mt-2 contact_col" *ngIf="orderDetails">
+        <div class="contact_box">
+          <h2>Order Details</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-success row mt-20" *ngIf="orderDetails">
+            <div class="col-lg-6 col-md-12 col-sm-12 mb-2">
+              <div class="card h-100  content order">
+                <div class="card-body">
+                    <div class="user-details">
+                        <div class="row tracking-details my-2" *ngIf="orderDetails?.auction_item_id">
+                            <div class="col-4"><Strong>Item ID</Strong></div>
+                            <div class="col-8">{{orderDetails?.auction_item_id}}</div>
+                        </div>
+                        <div class="row tracking-details my-2" *ngIf="orderDetails?.bid_datetime">
+                            <div class="col-4"><Strong>Date</Strong></div>
+                            <div class="col-8">{{orderDetails?.bid_datetime | date : 'MM/dd/yyyy'}}</div>
+                        </div>
+                        <div class="row tracking-details my-2"
+                            *ngIf="orderDetails?.contact_info?.first_name && orderDetails?.contact_info?.first_name.trim()">
+                            <div class="col-4"><Strong>Name</Strong></div>
+                            <div class="col-8">{{orderDetails?.contact_info?.first_name + " " + orderDetails?.contact_info?.last_name}}</div>
+                        </div>
+                        <div class="row tracking-details my-2" *ngIf="orderDetails?.status_state">
+                            <div class="col-4"><Strong>Status</Strong></div>
+                            <div class="col-8">{{orderDetails?.status_state}}</div>
+                        </div>
+                        <div class="row tracking-details my-2"
+                            *ngIf="orderDetails?.contact_info?.email && orderDetails?.contact_info?.email.trim()">
+                            <div class="col-4"><Strong>Email</Strong></div>
+                            <div class="col-8">{{orderDetails?.contact_info?.email}}</div>
+                        </div>
+                        <div class="row tracking-details my-2"
+                            *ngIf="orderDetails?.contact_info?.phone && orderDetails?.contact_info?.phone.trim()">
+                            <div class="col-4"><Strong>Phone</Strong></div>
+                            <div class="col-8">{{orderDetails?.contact_info?.phone}}</div>
+                        </div>
+                        <div class="row tracking-details mt-2"  *ngIf="orderDetails">
+                            <div class="col-sm-12">
+                              Keep your item reference to find your bid or contact support. A bid confirmation does not confirm payment.
+                            </div>
+                          </div>
+                    </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12 mb-2">
+              <div class="card content  p-0 h-100 order">
+                <div class="card-header">
+                  <h5 class="mb-0 heading">Item Details</h5>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive" *ngIf="orderDetails?.bid_price > 0">
+                    <table class="table  table-bordered  ">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th scope="col">Name </th>
+                                <!-- <th scope="col">Qty</th> -->
+                                <th scope="col">Price</th>
+                                <th scope="col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                >
+                                <td>1</td>
+                                <!-- <td class="td-eventorderwidth">
+                                    <strong>{{orderItem?.ticket_event?.name}}</strong>
+                                    <div *ngIf="orderItem.ticket_type?.name">
+                                        <small>{{orderItem?.ticket_type?.name}}</small>
+                                    </div>
+                                    <div *ngIf="orderItem.price_category">
+                                        <small>{{orderItem.price_category?.name}}</small>
+                                    </div>
+                                    <div>
+                                        <small>{{orderItem?.ticket_event?.event_datetime | date :
+                                            'MMMM dd yyyy'}} at
+                                            {{orderItem?.ticket_event?.event_datetime | date :
+                                            'hh:mm a'}}</small>
+                                    </div>
+                                    <div
+                                        *ngIf="orderItem?.ticket_event?.location_name && orderItem?.ticket_event?.location_name?.trim()">
+                                        <small>{{orderItem?.ticket_event?.location_name}}</small>
+                                    </div>
+                                    <div *ngIf="getEventAddress(orderItem?.ticket_event)">
+                                        <small>{{getEventAddress(orderItem?.ticket_event)}}</small>
+                                    </div>
+
+
+                                </td> -->
+                                <td>{{itemDetails?.name}}</td>
+                                <td>{{orderDetails?.bid_price | currency:'USD'}}</td>
+                                <td>{{(orderDetails?.bid_price )| currency:'USD'}}
+                                </td>
+                            </tr>
+                        </tbody>
+                        <thead>
+                            <tr>
+                                <th colspan="3" class="text-end">Total</th>
+                                <th>{{orderDetails?.bid_price | currency:'USD'}}</th>
+                            </tr>
+                        </thead>
+
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer contact_box">
+            <div class="col-sm-12" style="text-align: center;">
+            <a class="channel-back-action general_fund_for_info_btn general_fund_for_info_btn_1 btn" [routerLink]="common.auctionNavigationData?.routerLink"
+            [queryParams]="fetchedParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to auction</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</app-channel-order-detail>

@@ -1,0 +1,176 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+
+<section class="data-section lightWihteLabel">
+  <div class="container-new h-100">
+    <div class="card card-main w-100 mb-3">
+
+      <div class="card-body search-order-1">
+        <h5 class="card-title search-order-text-1">Search Order</h5>
+      </div>
+
+      <div class="card-body search-order-body align-items-center">
+        <form [formGroup]="form" (ngSubmit)="OnSearch()" class="width-md-40">
+
+          <label class="input-label mb-1">Enter Order Id</label>
+          <div class="input-group mb-3 position-relative">
+
+
+            <input type="text" class="form-control" placeholder="Enter Order Id" formControlName="orderId" aria-label="Enter Order Id" aria-describedby="button-addon2"
+            >
+            <button class="search-button-2 asb-search-btn px-sm-4 py-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 36 36" fill="none">
+                <mask id="mask0_0_1583" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0"
+                      width="36" height="36">
+                  <rect width="36" height="36" fill="#D9D9D9" />
+                </mask>
+                <g mask="url(#mask0_0_1583)">
+                  <path d="M14.2746 23.4222C11.7131 23.4222 9.54385 22.5338 7.76695 20.7569C5.99002 18.9799 5.10156 16.8107 5.10156 14.2492C5.10156 11.6877 5.99002 9.51845 7.76695 7.74152C9.54385 5.96462 11.7131 5.07617 14.2746 5.07617C16.8361 5.07617 19.0053 5.96462 20.7823 7.74152C22.5592 9.51845 23.4476 11.6877 23.4476 14.2492C23.4476 15.3203 23.2678 16.3434 22.9082 17.3184C22.5486 18.2934 22.0688 19.1415 21.4688 19.8626L30.0996 28.4934C30.3073 28.7011 30.4135 28.9622 30.4183 29.2766C30.4231 29.591 30.3169 29.8569 30.0996 30.0742C29.8823 30.2915 29.6188 30.4001 29.3092 30.4001C28.9996 30.4001 28.7362 30.2915 28.5189 30.0742L19.888 21.4434C19.138 22.0626 18.2755 22.5472 17.3005 22.8972C16.3255 23.2472 15.3169 23.4222 14.2746 23.4222ZM14.2746 21.1723C16.2073 21.1723 17.8443 20.5016 19.1857 19.1603C20.527 17.8189 21.1977 16.1819 21.1977 14.2492C21.1977 12.3165 20.527 10.6795 19.1857 9.33812C17.8443 7.99677 16.2073 7.3261 14.2746 7.3261C12.3419 7.3261 10.7049 7.99677 9.36351 9.33812C8.02219 10.6795 7.35153 12.3165 7.35153 14.2492C7.35153 16.1819 8.02219 17.8189 9.36351 19.1603C10.7049 20.5016 12.3419 21.1723 14.2746 21.1723Z"
+                        fill="white" />
+                </g>
+              </svg>
+              Search
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="row mt-20 " *ngIf="isOrderNotFound">
+      <div class="col-sm-12 col-md-4 offset-md-4  offset-md-4 ">
+        <div class="card order mt-20 contact_col">
+          <div class="card-body">
+            <div class="form-success row">
+              <div class=" col-sm-12 details">
+                <div class="row content ">
+                  <div class="col-sm-12">
+                    <h5>Unable to find order.</h5>
+                  </div>
+                  <div class="col-sm-12 mt-4 d-flex">
+                    <Strong style="margin-top: 2%;">Contact Organization for assistance.</Strong>
+                    <a (click)="contactNoOrderFound()" class="general_fund_for_social_icon" style="margin-left: 2%;">
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                        <mask id="mask0_0_110" style="mask-type:alpha" maskUnits="userSpaceOnUse"
+                              x="0" y="0" width="28" height="28">
+                          <rect width="28" height="28" fill="#D9D9D9" />
+                        </mask>
+                        <g mask="url(#mask0_0_110)">
+                          <path d="M4.66262 23.3343C4.02095 23.3343 3.47165 23.1059 3.0147 22.6489C2.55776 22.192 2.32928 21.6427 2.32928 21.001V7.00101C2.32928 6.35935 2.55776 5.81004 3.0147 5.3531C3.47165 4.89615 4.02095 4.66768 4.66262 4.66768H23.3293C23.971 4.66768 24.5203 4.89615 24.9772 5.3531C25.4341 5.81004 25.6626 6.35935 25.6626 7.00101V21.001C25.6626 21.6427 25.4341 22.192 24.9772 22.6489C24.5203 23.1059 23.971 23.3343 23.3293 23.3343H4.66262ZM13.996 15.1677L23.3293 9.33435V7.00101L13.996 12.8343L4.66262 7.00101V9.33435L13.996 15.1677Z"
+                                fill="currentColor" />
+                        </g>
+                      </svg>
+                    </a>
+
+                  </div>
+                  <div class="col-sm-12  col-md-12 my-4">
+                    <a class="channel-back-action actionslightBtnLinks  text-decoration-none mt-3 b-block"
+                       [routerLink]="common.storeNavigationData?.routerLink"
+                       [queryParams]="common.storeNavigationData?.queryParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+                  </div>
+
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card order mt-2 contact_col" *ngIf="orderDetails">
+      <div class="contact_box ms-3 mt-2">
+        <h2>Order Details</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-success row mt-20" *ngIf="orderDetails">
+          <div class="col-lg-6 col-md-12 col-sm-12 mb-2">
+            <div class="card h-100  content order">
+              <div class="card-body">
+                <div class="user-details">
+                  <div class="row tracking-details my-2" *ngIf="orderDetails?.order?.order_number?.trim()">
+                    <div class="col-4"><Strong>Order Number</Strong></div>
+                    <div class="col-8">{{orderDetails?.order?.order_number?.trim()}}</div>
+                  </div>
+                  <div class="row tracking-details my-2" *ngIf="orderDetails?.order?.create_date">
+                    <div class="col-4"><Strong>Date</Strong></div>
+                    <div class="col-8">{{orderDetails?.order?.create_date | date : 'MM/dd/yyyy'}}</div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-sm-12 mt-4 d-flex">
+                    <Strong style="margin-top: 2%;">If contact information is incorrect contact organization</Strong>
+                    <a (click)="contactOrganization()" class="general_fund_for_social_icon" style="margin-left: 2%;">
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <mask id="mask0_0_110" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+                          <rect width="28" height="28" fill="#D9D9D9" />
+                        </mask>
+                        <g mask="url(#mask0_0_110)">
+                          <path d="M4.66262 23.3343C4.02095 23.3343 3.47165 23.1059 3.0147 22.6489C2.55776 22.192 2.32928 21.6427 2.32928 21.001V7.00101C2.32928 6.35935 2.55776 5.81004 3.0147 5.3531C3.47165 4.89615 4.02095 4.66768 4.66262 4.66768H23.3293C23.971 4.66768 24.5203 4.89615 24.9772 5.3531C25.4341 5.81004 25.6626 6.35935 25.6626 7.00101V21.001C25.6626 21.6427 25.4341 22.192 24.9772 22.6489C24.5203 23.1059 23.971 23.3343 23.3293 23.3343H4.66262ZM13.996 15.1677L23.3293 9.33435V7.00101L13.996 12.8343L4.66262 7.00101V9.33435L13.996 15.1677Z"
+                                fill="currentColor" />
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-12 col-sm-12 mb-2" *ngIf="orderDetails?.order">
+            <div class="card content p-0 h-100 order">
+              <div class="card-header">
+                <h5 class="mb-0 heading">Classes</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-bordered">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Attendee</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of orderDetails?.signup_items; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ item.admissions?.[0]?.class_start_datetime | date : 'MM/dd/yyyy' }}</td>
+                        <td>{{ item.admissions?.[0]?.class }}</td>
+                        <td>{{ item.price | currency:'USD' }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ (item.price * item.quantity) | currency:'USD' }}</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <th colspan="5" class="text-end">Total</th>
+                        <th>{{ orderDetails?.order?.total_amount | currency:'USD' }}</th>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer contact_box">
+        <div class="col-sm-12 " *ngIf="common.storeNavigationData?.isStoreNavigationLinkVisible">
+          <a class="channel-back-action general_fund_for_info_btn general_fund_for_info_btn_1 btn"
+             [routerLink]="common.storeNavigationData?.routerLink"
+             [queryParams]="common.storeNavigationData?.queryParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+

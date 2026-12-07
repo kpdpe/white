@@ -1,0 +1,47 @@
+/* Store-only refinements layered on the shared public channel layout. */
+.stores-page{max-width:1240px;padding:24px clamp(16px,4vw,40px) 40px}
+.feature-media{min-width:0;width:100%;background:#f0eaf7}
+.feature-media>img{object-fit:contain}
+.feature-badge{background:#5b2ca0}
+.feature-body .description{margin:8px 0 20px}
+.supporting,.catalog-status,.fulfillment,.product-status{font-size:13px;overflow-wrap:anywhere}
+.supporting i,.fulfillment i{color:#5b2ca0;margin-right:6px}
+.catalog-status{padding:12px;background:#eee5f8;border-radius:6px}
+.text-button{min-height:44px}
+.actions{gap:8px}
+.actions a{gap:6px}
+.featured-products{margin-top:32px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-heading h2{font-size:22px;margin:4px 0 0}
+.section-heading .shop-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600}
+.channel-card{min-width:0;overflow:visible}
+.channel-card>img,.channel-card>.channel-image-select>img,.card-placeholder{height:auto;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f3eff9;border-radius:7px 7px 0 0}
+.card-body{padding:18px}
+.card-body h3,.card-description,.full-description{overflow-wrap:anywhere}
+.card-description{min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.product-price{font-size:20px;font-weight:700;color:#101348;margin:0 0 10px}
+.product-price small{font-size:12px;font-weight:400;color:#526181}
+.product-status{color:#206842}
+.product-status.stock-empty{color:#8a3b24}
+.product-card .actions{padding-top:12px}
+.card-body app-channel-share{margin-top:16px}
+.full-description{white-space:pre-line}
+.filters{align-items:flex-end;flex-wrap:wrap}
+.filters label:first-child{flex:2}
+.filters label{min-width:180px}
+.clear-filters{min-height:44px;border:1px solid #9866c6;border-radius:5px;background:white;color:#5b2ca0;padding:10px 16px;font-size:13px}
+.results{font-size:13px}
+/* Featured card columns and breakpoints are owned by public-featured.css. */
+@media(min-width:640px) and (max-width:1023px){.stores-page .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1023px){.feature-media{aspect-ratio:16/9;min-height:260px}.feature-media>img{min-height:0}}
+@media(max-width:639px){.stores-page .channel-grid{grid-template-columns:minmax(0,1fr)}.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.filters{flex-direction:column;align-items:stretch}.feature-media{min-height:220px}.feature-media>img{min-height:0}.image-placeholder{min-height:220px}.pagination{flex-wrap:wrap}.feature-body h2{font-size:25px}}
+
+/* Featured merchandise should show the entire product without cropping. */
+:host .channel-card.product-card > img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.channel-image-select { display:block; flex-shrink:0; cursor:pointer; }
+.channel-image-select > img { display:block; }
+.channel-image-select:focus-visible { outline:3px solid #1667d9; outline-offset:-3px; }

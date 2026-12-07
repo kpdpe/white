@@ -1,0 +1,320 @@
+<main class="channel-content" [class.raffle-page]="channel==='raffle'" [class.auction-page]="channel==='auction'">
+  <p *ngIf="loading" role="status" class="state">Loading {{plural.toLowerCase()}}...</p>
+  <section *ngIf="error" class="state" role="alert">
+    <h2>{{error}}</h2>
+    <button *ngIf="organization" (click)="load()" type="button">Try again</button>
+  </section>
+  <p *ngIf="!loading && !error && !records.length" class="state">No active {{plural.toLowerCase()}} are available right now. Please check back soon.</p>
+  <ng-container *ngIf="selected && !loading && !error">
+    <article appChannelDetailLayout class="featured public-featured">
+      <div class="detail-visual">
+        <div class="feature-media public-featured-media">
+          <span class="feature-badge">Featured {{label}}</span>
+          <iframe *ngIf="video" [src]="video" [title]="selected.name + ' video'" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <img *ngIf="!video && text(selected.image_url) && !imageFailures.has(selected.event_id); else placeholder" [hidden]="!!video" [src]="selected.image_url" [alt]="selected.name" (error)="imageFailures.add(selected.event_id)">
+          <ng-template #placeholder>
+            <div *ngIf="!video" class="image-placeholder" role="img" [attr.aria-label]="selected.name + ' — image unavailable'">
+              <i [class]="channel === 'raffle' ? 'bi bi-ticket-perforated' : 'bi bi-hammer'" aria-hidden="true"></i>
+            </div>
+          </ng-template>
+          <button *ngIf="text(selected.video_url)" type="button" class="video-toggle" (click)="showVideo()">{{video ? 'View photo' : 'Watch video'}}</button>
+        </div>
+        <div class="detail-impact-share">
+          <app-channel-highlights class="campaign-impact-panel" *ngIf="highlights.length" [heading]="channel==='raffle' ? 'Raffle Highlights' : 'Auction Highlights'" [items]="highlights" [compact]="true"></app-channel-highlights>
+          <app-channel-share class="public-featured-share" [event]="selected" [channel]="channel" [queryParams]="query" [featured]="true" [rafflePresentation]="channel==='raffle'" [auctionPresentation]="channel==='auction'"></app-channel-share>
+        </div>
+      </div>
+      <div class="feature-body public-featured-body">
+        <header>
+          <div>
+            <h2>{{selected.name}}</h2>
+          </div>
+        </header>
+        <nav *ngIf="channel==='raffle'" class="showcase-detail-tabs" aria-label="Raffle information">
+          <button type="button" [class.active]="!details" (click)="details=false">Overview</button>
+          <a [routerLink]="action(selected)" [queryParams]="query">Prizes &amp; Details</a>
+          <button type="button" class="raffle-activity" [class.active]="details" (click)="loadDetails()" [attr.aria-expanded]="details" aria-controls="channel-details">Updates</button>
+        </nav>
+        <nav *ngIf="channel==='auction'" class="showcase-detail-tabs" aria-label="Auction information">
+          <button type="button" [class.active]="!details" (click)="details=false">Overview</button>
+          <a [routerLink]="action(selected)" [queryParams]="query">Auction Items</a>
+          <button type="button" [class.active]="details" (click)="loadDetails()" [attr.aria-expanded]="details" aria-controls="channel-details">Details</button>
+        </nav>
+        <p *ngIf="text(selected.campaign_name)" class="proceeds">Supporting {{selected.campaign_name}}</p>
+        <app-balanced-description class="description" [content]="description"></app-balanced-description>
+        <ng-container *ngIf="channel==='auction'">
+          <p class="auction-status" role="status">{{auctionStatus(selected)}}</p>
+          <div class="auction-schedule">
+            <p *ngIf="date(selected.event_datetime) as start">
+              <i class="bi bi-calendar-event" aria-hidden="true"></i>
+              <span><strong>Starts</strong> {{start}}</span>
+            </p>
+            <p *ngIf="date(auctionClosing(selected)) as end">
+              <i class="bi bi-clock-history" aria-hidden="true"></i>
+              <span>
+                <strong>Closes</strong>
+                <time [attr.datetime]="auctionClosing(selected)">{{end}}</time>
+              </span>
+            </p>
+            <p *ngIf="place(selected)">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>{{place(selected)}}
+            </p>
+            <p *ngIf="auctionItemStates[selected.event_id]==='loaded'">
+              {{auctionItems[selected.event_id].length}} public {{auctionItems[selected.event_id].length===1?'item':'items'}} to explore
+            </p>
+          </div>
+          <p *ngIf="auctionItemStates[selected.event_id]==='loaded' && !auctionItems[selected.event_id].length" class="auction-notice">
+            Auction items are not available yet. Please check back soon.
+          </p>
+        </ng-container>
+        <ng-container *ngIf="channel==='raffle'">
+          <div class="raffle-schedule">
+            <p *ngIf="date(selected.drawing_datetime) as drawing">
+              <i class="bi bi-calendar-event" aria-hidden="true"></i>
+              <span><strong>Drawing</strong>
+                <time [attr.datetime]="selected.drawing_datetime">{{drawing}}</time>
+              </span>
+            </p>
+            <p *ngIf="date(selected.event_datetime) as start">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span><strong>Event starts</strong>{{start}}</span>
+            </p>
+            <p *ngIf="date(selected.event_end_datetime) as end">
+              <i class="bi bi-clock-history" aria-hidden="true"></i>
+              <span><strong>Event ends</strong>{{end}}</span>
+            </p>
+            <p *ngIf="place(selected)">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>{{place(selected)}}
+            </p>
+          </div>
+          <a class="prize-teaser" *ngIf="prizePreviews[selected.event_id]?.length" [routerLink]="action(selected)" [queryParams]="query">
+            <img *ngIf="text(prizePreviews[selected.event_id][0].image_url) && !imageFailures.has('prize:'+selected.event_id)" [src]="prizePreviews[selected.event_id][0].image_url" [alt]="prizePreviews[selected.event_id][0].name" (error)="imageFailures.add('prize:'+selected.event_id)">
+            <span>
+              <small>{{prizePreviews[selected.event_id].length}} {{prizePreviews[selected.event_id].length===1?'prize':'prizes'}} to explore</small>
+              <strong>{{prizePreviews[selected.event_id][0].name}}</strong>
+              <span>View prizes <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <p class="raffle-price" *ngIf="startingPrice(selected)!==null">Tickets from {{startingPrice(selected) | currency:'USD'}}</p>
+          <p class="raffle-status" role="status">{{ticketStatus(selected)}}</p>
+
+        </ng-container>
+
+        <section *ngIf="details" id="channel-details" class="detail-panel"><h3>{{label}} details</h3><p *ngIf="date(channel==='raffle' ? selected.drawing_datetime : auctionClosing(selected))"><strong>{{channel === 'raffle' ? 'Drawing:' : 'Ends:'}}</strong> {{date(channel==='raffle' ? selected.drawing_datetime : auctionClosing(selected))}}</p><p *ngIf="selected.location_name">{{selected.location_name}}</p><p *ngIf="selected.location?.street_1">{{selected.location.street_1}} {{selected.location.street_2}}</p><p>{{description}}</p><ng-container *ngIf="channel==='raffle'"><p *ngIf="detailsLoading" role="status">Loading recent purchases...</p><p *ngIf="detailsError" role="alert">{{detailsError}}</p><h4>Recent purchases</h4><div class="table-scroll"><table><thead><tr><th>Date</th><th>Name</th><th>Amount</th></tr></thead><tbody><tr *ngFor="let purchase of purchases"><td>{{purchase.transactiondate | date:'mediumDate'}}</td><td>{{purchase.givername || 'Anonymous'}}</td><td>{{purchase.giveamount | currency:'USD'}}</td></tr></tbody></table></div><p *ngIf="!purchases.length && !detailsLoading">No recent purchases to display.</p><h4>Winners</h4><ul><li *ngFor="let winner of winners">{{winner.winner_contact_info?.first_name || 'Anonymous'}} {{winner.winner_contact_info?.last_name}} — {{winner.prize_name}}</li></ul><p *ngIf="!winners.length">No winners announced yet.</p></ng-container></section>
+
+      </div>
+
+      <app-channel-action-panel class="detail-actions" [heading]="channel === 'raffle' ? 'Enter This Raffle' : 'Explore This Auction'">
+      <ng-container *ngIf="channel === 'auction'">
+        <p>Find great items and place your bids.</p>
+        <p *ngIf="!auctionCanBrowse(selected) || !auctionItems[selected.event_id]?.length" role="status">{{auctionStatus(selected)}} · {{auctionItems[selected.event_id]?.length ? 'Browse the available details above.' : 'No auction items are currently available.'}}</p>
+        <div class="actions">
+          <a class="primary showcase-action-tile" [attr.aria-label]="auctionAction(selected)" *ngIf="auctionCanBrowse(selected) && auctionItems[selected.event_id]?.length" [routerLink]="action(selected)" [queryParams]="query">
+            <i class="bi bi-hammer" aria-hidden="true"></i>
+            <span>
+              <strong>{{auctionAction(selected)}}</strong>
+              <small>{{auctionAction(selected)==='Browse & Bid' ? 'View items and start bidding' : 'Explore available items'}}</small>
+            </span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <ng-container *ngIf="sponsorPackages(selected).length || admissionAvailable">
+          <h4 class="detail-secondary-title">Other Ways to Support</h4>
+          <div class="actions">
+            <a class="showcase-action-tile" aria-label="Buy Event Tickets" *ngIf="admissionAvailable" [routerLink]="['/event/eventdetail',selected.event_id]" [queryParams]="admissionQuery">
+              <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+              <span>
+                <strong>Buy Event Tickets</strong>
+                <small>Explore admission options</small>
+              </span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+            <a class="showcase-action-tile" aria-label="Purchase Package" *ngIf="sponsorPackages(selected).length" [routerLink]="['/auction/package-purchase',selected.event_id]" [queryParams]="query">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+              <span>
+                <strong>Purchase Package</strong>
+                <small>Support this auction</small>
+              </span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="channel === 'raffle'">
+        <p>Your entry supports a meaningful cause.</p>
+        <p *ngIf="!canBuy(selected)" role="status">{{ticketStatus(selected)}}</p>
+        <div class="actions">
+          <a class="primary showcase-action-tile" aria-label="Get Raffle Tickets" *ngIf="canBuy(selected)" [routerLink]="action(selected)" [queryParams]="query">
+            <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+            <span>
+              <strong>Get Raffle Tickets</strong>
+              <small>Explore available ticket options</small>
+            </span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <ng-container *ngIf="sponsorPackages(selected).length">
+          <h4 class="detail-secondary-title">Other Ways to Support</h4>
+          <div class="actions">
+            <a class="showcase-action-tile" aria-label="Purchase Package" [routerLink]="['/raffle/package-purchase',selected.event_id]" [queryParams]="query">
+              <i class="bi bi-people" aria-hidden="true"></i>
+              <span>
+                <strong>Purchase Package</strong>
+                <small>Support this raffle</small>
+              </span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </ng-container>
+      </ng-container>
+    </app-channel-action-panel>
+    </article>
+  <ng-container *ngIf="channel==='auction'">
+    <p class="auction-loading" *ngIf="auctionItemStates[selected.event_id]==='loading'" role="status">Loading auction items…</p>
+    <div class="auction-notice" *ngIf="auctionItemStates[selected.event_id]==='error'" role="alert">Auction items could not be loaded. 
+      <button class="text-button" type="button" (click)="retryAuctionItems()">Try again</button>
+    </div>
+    <section class="auction-preview" *ngIf="featuredItems.length" aria-labelledby="auction-items-heading">
+      <header>
+        <div>
+          <p class="eyebrow">FIND YOUR NEXT BID</p>
+          <h2 id="auction-items-heading">Featured Auction Items</h2>
+        </div>
+        <a [routerLink]="action(selected)" [queryParams]="query">View All Auction Items <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </header>
+      <div class="auction-item-grid">
+        <article class="auction-preview-card" *ngFor="let item of featuredItems">
+          <a class="channel-image-select" [routerLink]="['/'+channel,item.event_id]" [queryParams]="query" [attr.aria-label]="'Feature ' + channel + ': ' + item.name"><img *ngIf="text(item.image_url) && !imageFailures.has('auction-item:'+item.auction_item_id); else auctionItemPlaceholder" [src]="item.image_url" [alt]="item.name" loading="lazy" (error)="imageFailures.add('auction-item:'+item.auction_item_id)">
+            <ng-template #auctionItemPlaceholder>
+              <div class="auction-item-placeholder" role="img" [attr.aria-label]="item.name+' — image unavailable'">
+                <i class="bi bi-hammer" aria-hidden="true"></i>
+              </div>
+            </ng-template>
+          </a>
+          <div class="auction-item-body">
+            <p class="auction-item-status">{{itemStatus(item,selected)}}</p>
+            <h3>{{item.name}}</h3>
+            <p class="auction-item-description">{{text(item.description)}}</p>
+            <dl>
+              <div *ngIf="currentBid(item,auctionBids[selected.event_id+':'+item.auction_item_id])!==null">
+                <dt>Current bid</dt>
+                <dd>{{currentBid(item,auctionBids[selected.event_id+':'+item.auction_item_id]) | currency:'USD'}}</dd>
+              </div>
+              <div *ngIf="money(item.start_price)!==null">
+                <dt>Starting bid</dt>
+                <dd>{{money(item.start_price) | currency:'USD'}}</dd>
+              </div>
+            </dl>
+            <p class="auction-item-closing" *ngIf="date(item.end_datetime || auctionClosing(selected)) as end">
+              <i class="bi bi-clock" aria-hidden="true"></i> Closes {{end}}
+            </p>
+            <div class="actions">
+              <a class="primary" *ngIf="itemStatus(item,selected)==='Bidding open'; else viewAuctionItem" [routerLink]="auctionItemRoute(item)" [queryParams]="auctionItemQuery(item)">View &amp; Bid <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              <ng-template #viewAuctionItem>
+                <a [routerLink]="action(selected)" [queryParams]="query">View Items</a>
+              </ng-template>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </ng-container>
+    <section class="browse" *ngIf="!embedded">
+      <div class="filters">
+        <label>Search {{plural.toLowerCase()}}<input type="search" [(ngModel)]="search" (ngModelChange)="filterChanged()" [placeholder]="'Search '+plural.toLowerCase()+'...'" /></label>
+          <label>Location<select [(ngModel)]="location" (ngModelChange)="filterChanged()">
+            <option value="">All locations</option>
+            <option *ngFor="let city of locations" [value]="city">{{city}}</option>
+          </select>
+        </label>
+        <label *ngIf="channel==='auction'">Status<select [(ngModel)]="auctionFilter" (ngModelChange)="filterChanged()">
+          <option value="">All active listings</option>
+          <option value="Live Auction">Live auctions</option>
+          <option value="Upcoming">Upcoming</option>
+        </select>
+      </label>
+      <button class="clear-filters" *ngIf="search || location || auctionFilter" type="button" (click)="reset()">Clear filters</button>
+    </div>
+    <h2>More {{plural}}</h2>
+    <div class="channel-grid">
+      <article class="channel-card" *ngFor="let item of cards">
+        <img *ngIf="text(item.image_url) && !imageFailures.has(item.event_id);else cardPlaceholder" [src]="item.image_url" [alt]="item.name" loading="lazy" (error)="imageFailures.add(item.event_id)">
+        <ng-template #cardPlaceholder>
+          <div class="card-placeholder" aria-hidden="true">
+            <i [class]="channel === 'raffle' ? 'bi bi-ticket-perforated' : 'bi bi-hammer'"></i>
+          </div>
+        </ng-template>
+        <div class="card-body">
+          <div class="tile-content-header">
+            <h3>
+              <a [routerLink]="['/'+channel,item.event_id]" [queryParams]="query">{{item.name}}</a>
+            </h3>
+            <app-channel-share [tile]="true" [event]="item" [channel]="channel" [queryParams]="query" [rafflePresentation]="channel==='raffle'" [auctionPresentation]="channel==='auction'"></app-channel-share>
+          </div>
+          <p class="card-description">{{channel==='raffle' ? text(item.description) : text(item.description).slice(0,160)}}{{channel!=='raffle' && text(item.description).length>160 ? '...' : ''}}</p>
+          <ng-container *ngIf="channel==='auction'">
+            <p class="auction-status">{{auctionStatus(item)}}</p>
+            <div class="auction-schedule">
+              <p *ngIf="date(auctionClosing(item)) as closing">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                <span><strong>Closes</strong> {{closing}}</span>
+              </p>
+              <p *ngIf="place(item)">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>{{place(item)}}
+              </p>
+              <p *ngIf="auctionItemStates[item.event_id]==='loaded'">{{auctionItems[item.event_id].length}} public {{auctionItems[item.event_id].length===1?'item':'items'}}</p>
+            </div>
+            <div class="actions">
+              <a class="primary" *ngIf="auctionCanBrowse(item) && auctionItems[item.event_id]?.length" [routerLink]="action(item)" [queryParams]="query">{{auctionAction(item)}}</a>
+              <a class="channel-details-action" [routerLink]="['/auction',item.event_id]" [queryParams]="query">View Details</a>
+              <a *ngIf="sponsorPackages(item).length" [routerLink]="['/auction/package-purchase',item.event_id]" [queryParams]="query">
+                <i class="bi bi-heart" aria-hidden="true"></i><span>Purchase Package</span>
+              </a>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="channel==='raffle'">
+            <div class="raffle-schedule">
+              <p *ngIf="date(item.drawing_datetime) as drawing">
+                <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                <span><strong>Drawing</strong>{{drawing}}</span></p>
+                <p *ngIf="place(item)">
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>{{place(item)}}
+                </p>
+              </div>
+              <p class="card-prize" *ngIf="prizePreviews[item.event_id]?.length">
+                <i class="bi bi-gift" aria-hidden="true"></i> {{prizePreviews[item.event_id][0].name}}
+                <small>{{prizePreviews[item.event_id].length}} {{prizePreviews[item.event_id].length===1?'prize':'prizes'}}</small>
+              </p>
+              <p class="raffle-price" *ngIf="startingPrice(item)!==null">Tickets from {{startingPrice(item) | currency:'USD'}}</p>
+              <p class="raffle-status" *ngIf="!canBuy(item)">{{ticketStatus(item)}}</p>
+              <div class="actions">
+                <a class="primary" *ngIf="canBuy(item)" [routerLink]="action(item)" [queryParams]="query">
+                  <span>Buy Ticket</span>
+                </a>
+                <a class="channel-details-action" [routerLink]="action(item)" [queryParams]="query">
+                  <span>Prizes &amp; Details</span>
+                </a>
+                <a *ngIf="sponsorPackages(item).length" [routerLink]="['/raffle/package-purchase',item.event_id]" [queryParams]="query">
+                  <span>Purchase Package</span>
+                </a>
+              </div>
+            </ng-container>
+          </div>
+        </article>
+      </div>
+    <div *ngIf="!results.length" class="state">
+      <p>{{search || location || auctionFilter ? 'No matching '+plural.toLowerCase()+'.' : channel==='auction' ? 'More auctions are coming!' : 'The featured '+channel+' is the only active listing right now.'}}</p>
+      <p *ngIf="channel==='auction' && !search && !location && !auctionFilter">Explore the featured auction above, or check back for new opportunities to support this organization.</p>
+      <button *ngIf="search || location || auctionFilter" type="button" (click)="reset()">Clear filters</button>
+    </div>
+    <p class="raffle-results" *ngIf="channel==='raffle'" role="status">Showing {{resultStart}}–{{resultEnd}} of {{results.length}} raffles <span *ngIf="selected">· Featured raffle shown above</span></p>
+    <p class="auction-results" *ngIf="channel==='auction'" role="status">Showing {{resultStart}}–{{resultEnd}} of {{results.length}} auctions · Featured auction shown above</p>
+    <nav class="pagination" aria-label="Browse pages" *ngIf="pages>1">
+      <button type="button" (click)="changePage(page-1)" [disabled]="page<=1">Previous</button>
+      <span aria-live="polite">Page {{page}} of {{pages}}</span>
+      <button type="button" (click)="changePage(page+1)" [disabled]="page>=pages">Next</button>
+    </nav>
+  </section>
+</ng-container>
+</main>
+

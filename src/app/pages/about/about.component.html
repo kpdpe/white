@@ -1,0 +1,134 @@
+<main class="organization-about">
+<section class="about-banner">
+<div class="about-container banner-inner">
+<div>
+<h1>About Us</h1>
+<p>Our purpose. Our community. Our commitment.</p>
+</div>
+<div class="organization-link">{{orgAboutUs?.name || 'Our organization'}}<span>
+<i class="bi bi-people-fill" aria-hidden="true">
+</i> Get to know the people behind the purpose.</span>
+</div>
+</div>
+</section>
+<div class="about-container about-content">
+<p *ngIf="loading" role="status">Loading organization information...</p>
+<section *ngIf="loadError" class="about-card" role="alert">
+<h2>Organization information is unavailable</h2>
+<p>Please try again shortly.</p>
+<button type="button" (click)="getAboutUs()">Try again</button>
+</section>
+<ng-container *ngIf="orgAboutUs && !loading && !loadError">
+<section class="about-feature">
+<div class="identity-panel">
+<div class="organization-logo">
+<img *ngIf="logo && failedLogo !== logo; else identityIcon" [src]="logo" [alt]="orgAboutUs.name + ' logo'" (error)="failedLogo = logo">
+</div>
+<ng-template #identityIcon>
+<i class="bi bi-people-fill" aria-hidden="true">
+</i>
+</ng-template>
+<span>OUR ORGANIZATION</span>
+<h2>{{orgAboutUs.name}}</h2>
+<p *ngIf="classification" class="classification">{{classification}}</p>
+<a class="website-action" *ngIf="website" [href]="website" aria-label="Visit Website (opens in a new tab)" target="_blank" rel="noopener noreferrer">Visit Website <i class="bi bi-arrow-up-right" aria-hidden="true">
+</i>
+</a>
+</div>
+<div class="mission-panel">
+<span class="eyebrow">GET TO KNOW US</span>
+<h2>Our story &amp; purpose</h2>
+<p class="organization-description">{{text(orgAboutUs.description) ? orgAboutUs.description : 'The organization has not provided a description yet.'}}</p>
+</div>
+</section>
+<div class="about-detail-grid">
+<section class="about-card">
+<h2>Organization details</h2>
+<p class="source-note">Information provided by the organization.</p>
+<dl>
+<div>
+<dt>Organization name</dt>
+<dd>{{orgAboutUs.name}}</dd>
+</div>
+<div *ngIf="text(orgAboutUs.ein)">
+<dt>EIN / tax ID</dt>
+<dd>{{orgAboutUs.ein || 'Not provided'}}</dd>
+</div>
+<div *ngIf="text(orgAboutUs.address)">
+<dt>Address</dt>
+<dd>{{orgAboutUs.address || 'Not provided'}}</dd>
+</div>
+<div *ngIf="text(orgAboutUs.email)">
+<dt>Email</dt>
+<dd>
+<a *ngIf="orgAboutUs.email; else noEmail" [href]="'mailto:' + orgAboutUs.email">{{orgAboutUs.email}}</a>
+<ng-template #noEmail>Not provided</ng-template>
+</dd>
+</div>
+<div *ngIf="incorporationDate">
+<dt>Incorporation date</dt>
+<dd>{{incorporationDate ? (incorporationDate | date:'MMMM d, y':'UTC') : 'Not provided'}}</dd>
+</div>
+<div *ngIf="incorporationDate">
+<dt>Years incorporated</dt>
+<dd>{{yearsIncorporated === 0 ? 'Less than one year' : yearsIncorporated + (yearsIncorporated === 1 ? ' year' : ' years')}}</dd>
+</div>
+<div *ngIf="registrationType">
+<dt>Registration type</dt>
+<dd>{{registrationType || 'Not provided'}}</dd>
+</div>
+<div *ngIf="phone">
+<dt>Phone</dt>
+<dd>{{phone}}</dd>
+</div>
+<div *ngIf="website">
+<dt>Website</dt>
+<dd>
+<a [href]="website" target="_blank" rel="noopener noreferrer" aria-label="Organization website (opens in a new tab)">{{website}}</a>
+</dd>
+</div>
+</dl>
+<p class="source-note">Incorporation and registration details are provided by the organization and have not been independently verified. An IRS exemption date is not an incorporation date.</p>
+</section>
+<section class="about-card">
+<h2>Transparency &amp; independent information</h2>
+<p>No verified third-party rating or certification is currently displayed on this profile. This does not mean the organization is untrustworthy.</p>
+<article class="trust-resource">
+<i class="bi bi-building" aria-hidden="true">
+</i>
+<div>
+<h3>IRS nonprofit records</h3>
+<p>Look up tax-exempt status, available Form 990 filings, and determination letters using the organization’s name or EIN.</p>
+<a href="https://www.irs.gov/charities-non-profits/tax-exempt-organization-search" target="_blank" rel="noopener noreferrer" aria-label="Search IRS records (opens in a new tab)">Search IRS records <i class="bi bi-arrow-up-right" aria-hidden="true">
+</i>
+</a>
+</div>
+</article>
+<article class="trust-resource">
+<i class="bi bi-star" aria-hidden="true">
+</i>
+<div>
+<h3>Charity Navigator</h3>
+<p>Independent nonprofit ratings. Search for the organization to see whether a rating is available.</p>
+<a href="https://www.charitynavigator.org/" target="_blank" rel="noopener noreferrer" aria-label="Find a nonprofit rating (opens in a new tab)">Find a nonprofit rating <i class="bi bi-arrow-up-right" aria-hidden="true">
+</i>
+</a>
+</div>
+</article>
+<article class="trust-resource">
+<i class="bi bi-file-earmark-text" aria-hidden="true">
+</i>
+<div>
+<h3>Candid transparency profiles</h3>
+<p>Seals recognize information shared by nonprofits; they are not a rating or guarantee of effectiveness.</p>
+<a href="https://www.guidestar.org/" target="_blank" rel="noopener noreferrer" aria-label="Find a Candid profile (opens in a new tab)">Find a Candid profile <i class="bi bi-arrow-up-right" aria-hidden="true">
+</i>
+</a>
+</div>
+</article>
+<p class="source-note">These are independent lookup resources, not endorsements or certifications of this organization.</p>
+</section>
+</div>
+</ng-container>
+</div>
+</main>

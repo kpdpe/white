@@ -1,0 +1,33 @@
+<div class="bid-page">
+  <a class="back-link" [routerLink]="['/auction/auctionitems',auctionId]" [queryParams]="params">← Back to auction items</a>
+  <p *ngIf="loading" role="status">Updating auction information…</p>
+  <div class="notice" *ngIf="failed" role="alert">We couldn't load this item. <button type="button" (click)="refresh()" [disabled]="loading||submitting">Try again</button></div>
+  <div class="bid-layout" *ngIf="item">
+    <article class="item-intro card">
+      <div class="item-image"><img *ngIf="image&&!imageFailed;else noImage" [src]="image" [alt]="item.name" (error)="imageFailed=true"><ng-template #noImage><span>Item image unavailable</span></ng-template></div>
+      <div class="intro-copy"><p class="eyebrow" *ngIf="item.category">{{item.category}}</p><h2>{{item.name}}</h2><p class="auction-name">{{auction?.name}}</p><p class="description">{{item.description}}</p></div>
+    </article>
+    <section class="bid-panel card" aria-labelledby="bid-heading">
+      <span class="status">{{status}}</span><h2 id="bid-heading">Place a bid</h2>
+      <div class="metrics" *ngIf="item.silent!==true"><div><span>{{item.current_price > 0 ? 'Current bid' : 'Starting bid'}}</span><strong *ngIf="item.current_price > 0 || item.start_price != null">{{(item.current_price > 0 ? item.current_price : item.start_price) | currency:'USD'}}</strong><small *ngIf="!item.current_price">No active bid shown</small></div><div><span>Minimum next bid</span><strong *ngIf="minimum!==null;else unavailable">{{minimum | currency:'USD'}}</strong><ng-template #unavailable>Unavailable</ng-template></div></div>
+      <p *ngIf="closes" class="closing">Auction closes <strong>{{closes}}</strong></p>
+      <p class="notice" *ngIf="message" role="alert">{{message}}</p>
+      <form [formGroup]="bidForm" (ngSubmit)="submit()" *ngIf="open&&!locked" novalidate>
+        <label for="bid-amount">Your bid amount (USD)</label><input id="bid-amount" type="number" inputmode="decimal" min="0.01" step="0.01" formControlName="bid_price" aria-describedby="amount-help amount-error" [attr.aria-invalid]="bidForm.get('bid_price')?.touched&&invalidAmount">
+        <p id="amount-help" class="hint">Submit a specific amount. <ng-container *ngIf="item.increment_price>0">Use multiples of {{item.increment_price | currency:'USD'}}.</ng-container> Placing a bid does not charge your card.</p>
+        <p id="amount-error" class="error" *ngIf="bidForm.get('bid_price')?.touched&&invalidAmount">Enter an eligible amount at or above the minimum, with no more than two decimal places.</p>
+        <h3>Your information</h3><div class="fields">
+          <div><label for="bid-first">First name (optional)</label><input id="bid-first" placeholder="Enter first name" autocomplete="given-name" formControlName="first_name"></div>
+          <div><label for="bid-last">Last name (optional)</label><input id="bid-last" placeholder="Enter last name" autocomplete="family-name" formControlName="last_name"></div>
+          <div class="full"><label for="bid-email">Email address (required)</label><input id="bid-email" placeholder="you@example.com" type="email" autocomplete="email" formControlName="email" [attr.aria-invalid]="error('email')" aria-describedby="email-error"><p id="email-error" class="error" *ngIf="error('email')">Enter a valid email address.</p></div>
+          <div class="full"><label for="bid-phone">Phone number (optional)</label><input id="bid-phone" placeholder="Enter phone number" type="tel" autocomplete="tel" formControlName="phone" [attr.aria-invalid]="error('phone')" aria-describedby="phone-error"><p id="phone-error" class="error" *ngIf="error('phone')">Enter a valid phone number, including country code where needed.</p></div>
+        </div>
+        <p class="review" *ngIf="!invalidAmount">You are placing a bid of <strong>{{bidForm.value.bid_price | currency:'USD'}}</strong>.</p>
+        <button class="primary" type="submit" [disabled]="submitting||loading">{{submitting ? 'Submitting bid…' : 'Place Bid'}}</button>
+      </form>
+      <p *ngIf="!open&&!loading">Bidding is not currently available for this item.</p>
+      <a *ngIf="locked" class="secondary" [routerLink]="['/auction/success',auctionId]" [queryParams]="{organizationid:organizationid,qrcode_id:params.qrcode_id,itemid:itemId}">View bid request</a>
+    </section>
+    <section class="item-details card" *ngIf="item.terms||item.condition"><details *ngIf="item.terms"><summary>Terms &amp; restrictions</summary><p>{{item.terms}}</p></details><details *ngIf="item.condition"><summary>Item condition</summary><p>{{item.condition}}</p></details></section>
+  </div>
+</div>

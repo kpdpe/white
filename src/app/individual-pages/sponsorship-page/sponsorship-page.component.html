@@ -1,0 +1,333 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="inside-body-content" *ngIf="sponsorData">
+<!-- terms Section -->
+  <section class="data-section data-section-bg-color">
+    <!-- <section class="data-section lightWihteLabel" *ngIf="sponsorData && openCampaignsData.length > 0"> -->
+    <article class="container-new">
+      <div class="row w-100 m-0">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12 px-0">
+          <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+            <section class="wl-tabs-box">
+
+              <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist"
+                  style="width: 108%;" *ngIf="!isEmbedded">
+
+                <li role="presentation">
+                  <button class="nav-link nav-tab-button w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3"
+                  [class.active]="isActive === 1" (click)="isActive = 1"
+                  id="addSponsorBox-tab" data-bs-toggle="tab" data-bs-target="#addSponsorBox"
+                          type="button" role="tab" aria-controls="addSponsorBox" aria-selected="true">
+                    About Sponsor
+                  </button>
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button class="nav-link nav-tab-button w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3"
+                  [class.active]="isActive === 2" (click)="isActive = 2"
+                  id="sponsorActivityBox-tab" data-bs-toggle="tab"
+                          data-bs-target="#sponsorActivityBox" type="button" role="tab" aria-controls="sponsorActivityBox"
+                          aria-selected="false">
+                    Sponsor Activity
+                  </button>
+                </li>
+                <!--<li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button class="nav-link nav-tab-button w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3"
+                  [class.active]="isActive === 3" (click)="isActive = 3"
+                  id="sponsorNonprofitBox-tab" data-bs-toggle="tab"
+                          data-bs-target="#sponsorNonprofitBox" type="button" role="tab" aria-controls="sponsorNonprofitBox"
+                          aria-selected="false">
+                    Sponsor Nonprofit
+                  </button>
+                </li> -->
+              </ul>
+
+              <!-- Default Raw Layout -->
+              <div class="row w-100 m-0 AllTbasContentRow p-0">
+
+                <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1 px-lg-3 px-md-3 px-sm-0 px-0">
+
+                  <div class="lefthandBoardContent py-3 row w-100 m-0">
+                    <!-- Name Contents Description -->
+                    <!-- <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0">
+
+                      <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                        <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{ getDisplayName() }}</h3>
+                        <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto"
+                            id="mvLTabsUpdate" role="tablist">
+
+                          <ng-container *ngIf="sponsorData?.video_url?.trim()">
+                            <li (click)="showVideo(sponsorData?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                              <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                                <a class="playyoutubebtn">
+                                  <i class="bi bi-youtube d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                              <span *ngIf="showVideoFlag">
+                                <a class="imagebtn">
+                                  <i class="bi bi-image d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </div>
+                    </div> -->
+
+                    <!-- Social Links Buttons -->
+                    <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                      <div class="position-relative mb-3">
+                        <!-- <iframe id="iframe" [src]="faceBookLikeUrl | safe" width="80" height="30"
+                          style="position: absolute; top: 0; left: 0; border: none; overflow: hidden;" scrolling="no"
+                          frameborder="0" allowTransparency="true"
+                          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe> -->
+                        <!-- <div *ngIf="this.status !== 'connected'" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent;"
+                        (click)="likeButton()"></div> -->
+                        <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                style="border: none; overflow: hidden;display: none;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        </iframe>
+                      </div>
+                      <a (click)="openShareDialogue()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-facebook"></i>
+                      </a>
+                      <a (click)="instagramUrlShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-instagram"></i>
+                      </a>
+                      <a (click)="threadShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-threads"></i>
+                      </a>
+                      <a (click)="twitterShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-twitter-x"></i>
+                      </a>
+                      <a (click)="whatsappShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-whatsapp"></i>
+                      </a>
+                      <a (click)="emailUrl()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-envelope-fill"></i>
+                      </a>
+                      <a (click)="tiktokShare()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                      </a>
+                      <a (click)="nextdoorShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" class="social-media-icon-bg-color"
+                                d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                fill-rule="evenodd" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- Tabs Sections -->
+                    <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2"
+                         id="mvTabsContent">
+                      <div class="tab-pane fade show active addCampView" id="addSponsorBox" role="tabpanel"
+                           aria-labelledby="addSponsorBox-tab">
+                        <div class="campBoxContent">
+
+                          <div class="row m-0 w-100 py-2">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <p class="sub-para pb-0 pt-2 mb-0">
+                                {{ (sponsoredCampaignsData?.message.length>firstCount) ? (sponsoredCampaignsData?.message | slice:0:counter)+'..':(sponsoredCampaignsData?.message) }}
+                                <span class="readTxt" *ngIf="(sponsoredCampaignsData?.message.length>firstCount)" (click)="toggleSkil()">
+                                  {{showTxt}}
+                                </span>
+
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tab-pane fade campaignDetailsView my-2" id="sponsorActivityBox" role="tabpanel"
+                           aria-labelledby="sponsorActivityBox-tab">
+                          <div class="tablebox-part mb-3">
+                            <div class="tabel-data p-2 table-preview-box">
+                              <div class="table-responsive table-shield-box">
+                                <h6 class="text-center mb-0 p-2 voilet-bg">Recent <span class="light-text">Sponsored Donations</span></h6>
+                                <table class="table table-form-datalist table-borderless table-row mb-0">
+                                  <thead class="main-table-header">
+                                    <tr>
+                                      <th>Profile</th>
+                                      <th>Date</th>
+                                      <th>Name</th>
+                                      <th>Amount</th>
+                                      <th>Channel</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody class="main-table-body" *ngIf="!donataionData || donataionData.length == 0">
+                                    <tr>
+                                      <td colspan="5">{{isRecentSponsorLoading ? 'Loading recent sponsored donations...' : 'No Recent sponsored donations'}}</td>
+                                    </tr>
+                                  </tbody>
+                                  <tbody class="main-table-body" *ngFor="let donor of donataionData"
+                                         style="margin-bottom: 0;border-radius: 0;">
+                                    <tr>
+                                      <td><img  class="profile_cirle profileIcontable" [src]="donor.profileImage" ></td>
+                                      <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                      <td>{{donor.donorName}}</td>
+                                      <td>{{donor?.amount | currency:'USD' }}</td>
+                                      <td class="text-capitalize">{{donor.channel}}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+
+                            </div>
+                          </div>
+                      </div>
+                      <div class="tab-pane fade campaignDetailsView my-2" id="sponsorNonprofitBox" role="tabpanel"
+                           aria-labelledby="sponsorNonprofitBox-tab">
+                        <h5>Sponsor Nonprofit</h5>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                  <div class="image-content-right-sides position-relative">
+                    <div class="row w-100 m-0">
+                      <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                        <!-- <div class="iframeVideoMW position-relative" *ngIf="showVideoFlag && campaign.video_url != ''">
+                          <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                        </div> -->
+                        <div class="iframeVideoMW position-relative">
+                          <img  class="defaultViewBigTileImg--box img-bg" [src]="sponsorData?.bio_image_url">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Default Raw Layout End -->
+
+            </section>
+          </div>
+        </div>
+        <!-- Top View Clip -->
+
+      </div>
+    </article>
+  </section>
+  <!-- /terms Section -->
+
+  <!-- Video and Images -->
+  <section class="data-section list-title-bg-color" *ngIf="sponsorships?.length > 0 && !isEmbedded">
+    <article class="container-new psm-0">
+      <div class="row w-100 m-0">
+        <div class="col-12 psm-0" *ngIf="sponsorships?.length > 0">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span class="list-header-txt-color">My Sponsorships</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <article class="container px-0">
+                <div class="gridonecard" #slickModa>
+
+                  <div class="cadone h-100" *ngFor="let item of sponsorships; let i = index; trackBy: trackByIndex">
+                    <div class="cardspotlite h-100">
+
+                      <div class="splt-box h-100">
+
+                        <div class="image-vd-box position-relative">
+                          <!-- Toggle Icon -->
+                          <div *ngIf="item?.campaign_video_url?.trim()" (click)="toggleSponsorshipMedia(i)">
+                            <ng-container *ngIf="!item?.isVideo">
+                                <i class="bi bi-youtube youtubeIconSpotl"></i>
+                            </ng-container>
+                            <ng-container *ngIf="item?.isVideo">
+                                <i class="bi bi-image youtubeIconSpotl"></i>
+                            </ng-container>
+                          </div>
+
+                          <!-- Image -->
+                          <ng-container *ngIf="!item?.isVideo">
+                            <img [src]="item?.campaign_image_url" [attr.data-index]="i" class="img-fluid overlayerspltImage" loading="lazy" decoding="async" />
+                          </ng-container>
+
+                          <!-- Video -->
+                          <ng-container *ngIf="item?.isVideo && item?.trustedVideoUrl != ''">
+                            <iframe [src]="item?.trustedVideoUrl" width="100%" height="100%" class="iframespotlight" allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+
+                        <div class="cardspltcontent">
+
+                          <h5 class="orgname-splt halfcut" *ngIf="item?.reason?.trim()">
+                            {{ item?.reason }}
+                          </h5>
+
+                          <h3 class="nameevent-splt">
+                            {{ item?.campaign_name }}
+                          </h3>
+
+                          <!-- <p class="paraSpt" *ngIf="item?.organization?.trim()">
+                            {{ item?.organization }}
+                          </p> -->
+
+                          <div class="actionsptl">
+                            <a *ngIf="item?.givenow_url?.trim()" [href]="item?.givenow_url" target="_blank" class="btn custom-btn donateSplt ms-0 py-2 px-1">
+                              Donate Now
+                            </a>
+
+                            <a *ngIf="item?.learnmore_url?.trim()" [href]="item?.learnmore_url" target="_blank" class="learnMoreSplt">
+                              Learn More
+                            </a>
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+              <!-- <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" >
+                <div ngxSlickItem
+                     *ngFor="let item of sponsorships; let i = index"
+                     class="slide">
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+                        [ngClass]="{'selected-card': sponsorData?.account_id === item.sponsored_campaign_id}"
+                        (click)="onRowSelected(item)">
+                    <div class="wl-card-content">
+                      <h5 class="card-name">{{ item?.campaign_name }}</h5>
+                    </div>
+                    <div class="view-img-progressbar position-relative">
+                      <div class="wl-img-card">
+                        <img  [src]="item?.campaign_image_url" class="img-fluid wlImg" alt="{{item?.campaign_name}} Image" />
+                      </div>
+                    </div>
+
+                    <div class="wl-card-content d-flex align-items-center justify-content-between">
+                      <p class="light-subpara mb-2" *ngIf="item.reason">
+                        <strong>Reason:</strong>
+                        {{item.reason}}
+                      </p>
+                      <p class="light-subpara mb-2" *ngIf="item.ein">
+                        <strong>EIN:</strong>
+                        {{item.ein}}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </ngx-slick-carousel> -->
+            </div>
+
+            <!--Custom Slider End -->
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- /Video and Images -->
+</main>

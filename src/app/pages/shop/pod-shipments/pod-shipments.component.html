@@ -1,0 +1,9 @@
+<section *ngIf="shipments.length" class="mt-3" aria-label="Made-to-order delivery">
+  <h3>Made-to-order delivery</h3>
+  <article *ngFor="let shipment of shipments; let i = index" class="mb-3">
+    <p>Shipment {{ i + 1 }}: {{ shipment.status }}</p>
+    <p *ngFor="let url of shipment.tracking; let j = index">
+      <a [href]="url" target="_blank" rel="noopener noreferrer">Track package {{ j + 1 }}</a>
+    </p>
+  </article>
+</section>

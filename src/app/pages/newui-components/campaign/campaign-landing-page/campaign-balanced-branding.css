@@ -1,0 +1,198 @@
+/* Public Campaign and General Fund presentation. Organization header branding is preserved; campaign accents and donor buttons use the approved palette.
+   Kept after public-featured.css so other channels and embedded layouts are untouched. */
+.campaign-public {
+  --ga-brand-primary: #6132a6;
+  --ga-heading-color: #111b45;
+  --ga-donation-primary: var(--personal-active-button-background-color, #08765d);
+  --ga-donation-text: var(--personal-active-button-text-color, #fff);
+  --ga-surface-primary: #fff;
+  --ga-surface-secondary: #fafbfc;
+  --ga-surface-accent: #f5f1fa;
+  --ga-border-subtle: #e5e7eb;
+  --ga-text-primary: #334155;
+  --ga-text-secondary: #64748b;
+  --ga-qr-surface: #eff8f4;
+  --ga-button-brand: #6132a6;
+  --ga-button-primary: #08765d;
+  --ga-button-text: #fff;
+  --ga-button-hover: #f5f1fa;
+  /* Consumed by the shell's shared featured-card adapter. */
+  --public-featured-background: var(--ga-surface-primary);
+  --public-donation-primary: var(--ga-donation-primary);
+  color: var(--ga-text-primary);
+}
+:host .campaign-feature.public-featured {
+  background: var(--ga-surface-primary);
+  border-color: var(--ga-border-subtle);
+  box-shadow: none;
+}
+.campaign-public .campaign-feature-body { background: var(--ga-surface-primary); }
+.campaign-public .campaign-heading-text > h2 { color: var(--ga-heading-color); font-size: clamp(26px, 2.5vw, 36px); }
+.campaign-public .campaign-eyebrow,
+.campaign-public .campaign-breadcrumb a,
+.campaign-public .featured-description-toggle { color: var(--ga-brand-primary); }
+.campaign-public .campaign-badge { background: var(--ga-brand-primary); color: var(--ga-button-text); }
+.campaign-public .campaign-tabs { flex-wrap: nowrap; gap: 0; border-bottom: 1px solid var(--ga-border-subtle); }
+:host .campaign-public .campaign-tabs button,
+:host .campaign-public .campaign-tabs button:not(.active),
+:host .campaign-public #campaign-details-tab:not(.active) {
+  flex: 1 1 0; min-width: 0; min-height: 48px; padding: 10px 6px;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0 !important;
+  background: var(--ga-surface-primary); color: var(--ga-text-primary); font-weight: 400;
+}
+:host .campaign-public .campaign-tabs button:hover { background: var(--ga-surface-secondary); }
+:host .campaign-public .campaign-tabs button.active,
+:host .campaign-public .campaign-tabs button.active:hover {
+  background: var(--ga-surface-primary); color: var(--ga-brand-primary);
+  border-bottom-color: var(--ga-brand-primary); font-weight: 700;
+}
+.campaign-public .campaign-tag {
+  background: var(--ga-surface-accent); border-left-color: var(--ga-brand-primary);
+  border-radius: 4px; padding: 16px; color: var(--ga-heading-color); line-height: 1.6;
+}
+.campaign-public .campaign-description,
+.campaign-public .campaign-updates { color: var(--ga-text-primary); line-height: 1.65; }
+.campaign-public .featured-description-text { line-height: 1.65; }
+.campaign-public .campaign-details { border-color: var(--ga-border-subtle); color: var(--ga-text-primary); }
+.campaign-public .campaign-updates h3,
+.campaign-public .campaign-section > h2 { color: var(--ga-heading-color); }
+.campaign-public .campaign-qr-strip { background: var(--ga-qr-surface); border-color: var(--ga-border-subtle); }
+.campaign-public .campaign-qr-copy { border-color: var(--ga-border-subtle); }
+.campaign-public .campaign-qr-copy h3 { color: var(--ga-heading-color); }
+.campaign-public .campaign-qr-copy p,
+.campaign-public .campaign-qr-copy span { color: var(--ga-text-primary); }
+.campaign-public .campaign-qr-copy i { color: var(--ga-donation-primary); }
+.campaign-public .campaign-qr-link {
+  padding: 4px 0; margin-top: 4px; border: 0; background: transparent;
+  color: var(--ga-brand-primary); text-decoration: underline; font-size: 13px;
+}
+.campaign-public .campaign-share { border: 0; gap: 8px; }
+.campaign-public .campaign-share > span { color: var(--ga-heading-color); }
+.campaign-public .campaign-share button {
+  background: var(--ga-surface-primary);
+  color: var(--ga-button-brand); border: 1px solid var(--ga-border-subtle); border-radius: 6px;
+}
+.campaign-public .campaign-share button:hover { background: var(--ga-button-hover); border-color: var(--ga-button-brand); }
+.campaign-public .campaign-actions button {
+  background: var(--ga-surface-primary); color: var(--ga-button-brand);
+  border-color: var(--ga-button-brand); min-height: 48px; font-size: 14px;
+}
+.campaign-public button.primary,
+:host .campaign-public .campaign-actions button.primary { background: var(--ga-button-primary); color: var(--ga-button-text); border-color: var(--ga-button-primary); }
+.campaign-public button.primary:hover { filter: brightness(.9); }
+.campaign-public .campaign-actions button:not(.primary):hover { background: var(--ga-button-hover); }
+.campaign-public .campaign-giving { margin-bottom: 12px; }
+.campaign-secure-message { display: flex; align-items: center; gap: 8px; color: var(--ga-text-primary); font-size: 12px; margin: 0; }
+.campaign-public .campaign-impact-strip { background: var(--ga-surface-primary); border: 1px solid var(--ga-border-subtle); }
+.campaign-public .campaign-impact-item + .campaign-impact-item { border-color: var(--ga-border-subtle); }
+.campaign-public .campaign-impact-item > i { color: var(--ga-brand-primary); }
+.campaign-public .campaign-impact-item h3 { color: var(--ga-heading-color); }
+.campaign-public .campaign-impact-item p { color: var(--ga-text-primary); }
+.campaign-public .campaign-channel-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.campaign-public .campaign-channel-links a {
+  background: var(--ga-surface-primary); border-color: var(--ga-border-subtle);
+  color: var(--ga-heading-color); min-width: 0; overflow-wrap: anywhere; min-height: 96px;
+}
+.campaign-public .campaign-channel-links a:hover { border-color: var(--ga-brand-primary); background: var(--ga-surface-secondary); }
+.campaign-public .campaign-channel-links i { color: var(--ga-brand-primary); }
+.campaign-public .campaign-channel-links a > i:first-child { font-size: 28px; }
+.campaign-public .campaign-channel-links strong { display: block; font-weight: 700; }
+.campaign-public .campaign-channel-links small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ga-text-primary); }
+.campaign-public button:focus-visible,
+.campaign-public a:focus-visible { outline: 3px solid var(--ga-brand-primary); outline-offset: 3px; }
+@media (max-width: 991px) { .campaign-public .campaign-channel-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) {
+  .campaign-public .campaign-channel-links { grid-template-columns: minmax(0, 1fr); }
+  .campaign-public .campaign-tabs button { font-size: 12px; padding-inline: 3px; }
+  .campaign-public .campaign-actions button { flex-basis: 100%; }
+}
+
+.campaign-public .campaign-actions button:focus-visible,
+.campaign-public .campaign-share button:focus-visible { outline-color: var(--ga-button-brand); }
+
+/* Campaign detail layout: a single card, with aligned giving and sharing cards. */
+:host .campaign-feature.public-featured {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto;
+  gap: 16px 24px;
+  padding: 16px;
+  align-items: start;
+}
+.campaign-public .campaign-visual { grid-column: 1; grid-row: 1; min-width: 0; }
+:host .campaign-feature.public-featured .public-featured-media {
+  min-height: 0; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px 0 0 0; overflow: hidden;
+}
+.campaign-public .campaign-feature-media > img { object-position: center top; }
+:host .campaign-feature.public-featured > .public-featured-body {
+  grid-column: 2; grid-row: 1; padding: 0;
+}
+:host .campaign-feature.public-featured > .public-featured-share {
+  grid-column: 1; grid-row: 2; padding: 16px; align-self: stretch;
+}
+.campaign-public .campaign-support-subcard {
+  min-width: 0; border: 1px solid var(--ga-border-subtle); border-radius: 16px;
+  padding: 16px; background: var(--ga-surface-primary);
+}
+.campaign-public .campaign-support {
+  grid-column: 2; grid-row: 2; align-self: stretch;
+}
+.campaign-public .public-featured-share { background: var(--ga-qr-surface); }
+.campaign-public .campaign-support header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.campaign-public .campaign-support h3,
+.campaign-public .campaign-impact h3 { font-size: 24px; font-weight: 700; color: var(--ga-heading-color); margin: 0 0 12px; }
+.campaign-public .secure-giving { color: var(--ga-button-primary); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.campaign-public .campaign-support > p { margin: 0 0 16px; }
+.campaign-public .campaign-action-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.campaign-public .campaign-action-grid > button:only-child { grid-column: 1 / -1; }
+.campaign-public .campaign-action-grid button { display: flex; align-items: center; text-align: left; gap: 10px; min-width: 0; padding: 16px 12px; border-radius: 12px; background: var(--ga-surface-accent); color: var(--ga-button-brand); border-color: var(--ga-border-subtle); }
+.campaign-public .campaign-action-grid button.primary { background: var(--ga-button-primary); color: var(--ga-button-text); }
+.campaign-public .campaign-action-grid button > i:first-child { font-size: 28px; }
+.campaign-public .campaign-action-grid button > i:last-child { margin-left: auto; }
+.campaign-public .campaign-action-grid button span { min-width: 0; overflow-wrap: anywhere; }
+.campaign-public .campaign-action-grid strong { display: block; font-size: 16px; }
+.campaign-public .campaign-action-grid small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; }
+.campaign-public .campaign-support h4 { display: flex; align-items: center; gap: 12px; color: var(--ga-heading-color); font-size: 18px; font-weight: 700; text-align: center; margin: 22px 0 16px; }
+.campaign-public .campaign-support h4::before,.campaign-public .campaign-support h4::after { content: ''; height: 1px; flex: 1; background: var(--ga-border-subtle); }
+.campaign-public .campaign-qr-strip { padding: 0; border: 0; background: transparent; margin-bottom: 20px; }
+.campaign-public .campaign-qr-copy { padding: 0; border: 0; }
+.campaign-public .campaign-share { border-top: 1px solid var(--ga-border-subtle); padding-top: 16px; }
+:host .campaign-public .campaign-share > span { font-size: 20px; }
+.campaign-public .campaign-copy-status:empty { display: none; }
+.campaign-public .campaign-impact { margin-top: 12px; padding: 20px 16px; border-radius: 12px; background: var(--ga-surface-accent); min-width: 0; }
+.campaign-public .campaign-impact ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.campaign-public .campaign-impact li { flex: 1; min-width: 0; text-align: center; padding: 0 8px; overflow-wrap: anywhere; }
+.campaign-public .campaign-impact li + li { border-left: 1px solid var(--ga-border-subtle); }
+.campaign-public .campaign-impact i { display: block; font-size: 28px; margin-bottom: 8px; color: var(--ga-brand-primary); }
+.campaign-public .featured-description-text { white-space: pre-line; height: auto; max-height: none; overflow: visible; }
+@media (min-width: 768px) and (max-width: 991px) {
+  .campaign-public .campaign-action-grid { grid-template-columns: minmax(0,1fr); }
+  .campaign-public .campaign-qr-strip { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  :host .campaign-feature.public-featured { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; gap: 16px; padding: 12px; }
+  .campaign-public .campaign-visual { display: contents; }
+  :host .campaign-feature.public-featured .public-featured-media { grid-column: 1; grid-row: 1; }
+  :host .campaign-feature.public-featured > .public-featured-body { grid-column: 1; grid-row: 2; }
+  .campaign-public .campaign-support { grid-column: 1; grid-row: 3; }
+  .campaign-public .campaign-impact { grid-column: 1; grid-row: 4; }
+  :host .campaign-feature.public-featured > .public-featured-share { grid-column: 1; grid-row: 5; }
+  .campaign-public .campaign-impact ul { flex-wrap: wrap; gap: 16px 0; }
+  .campaign-public .campaign-impact li { flex: 1 1 50%; }
+}
+@media (max-width: 575px) {
+  .campaign-public .campaign-action-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Donation actions use the green supplied in the GiveAnywhere logo. */
+:host .campaign-public.campaign-public .support-content > button.primary {
+  background: #39b04d !important;
+  border-color: #39b04d !important;
+  color: #171127 !important;
+}
+
+/* Keep campaign impact directly beneath its image on narrow screens too. */
+@media (max-width: 767px) {
+  :host .campaign-feature.unified-detail .campaign-impact-panel { grid-row: 2; }
+  :host .campaign-feature.unified-detail > .public-featured-body { grid-row: 3; }
+  :host .campaign-feature.unified-detail > .detail-actions { grid-row: 4; }
+}

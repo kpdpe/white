@@ -1,0 +1,7 @@
+/* Fill the auction artwork frame without letterboxing. */
+:host .checkoutselectedListsItems .shopping_expreience_cart_img .storeListedImageView {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}

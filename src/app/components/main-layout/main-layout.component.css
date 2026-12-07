@@ -1,0 +1,63 @@
+
+/* Only public Events receives the Web2.0 visual adapter; tenant navigation is reused. */
+:host.events-public-shell { display: block; background: white; }
+:host.events-public-shell ::ng-deep app-new-ui-header .top-navbar { background: #fffdf8; border-bottom: 1px solid #dfe5ee; }
+:host.events-public-shell ::ng-deep app-new-ui-header .container-new { max-width: 1240px !important; padding-inline: clamp(16px, 4vw, 40px); }
+:host.events-public-shell ::ng-deep app-new-ui-header .sm-sub-menu-list { right: 0; max-width: min(250px, calc(100vw - 32px)) !important; }
+:host.events-public-shell ::ng-deep app-new-ui-header .top-navbar .primary-menu .primary-menu-list .list-group-item a.list-group-link { color: #101936; }
+:host.events-public-shell ::ng-deep app-new-ui-header .top-navbar .primary-menu .primary-menu-list .list-group-item a.list-group-link.active { color: #5b2ca0; box-shadow: inset 0 -3px #5b2ca0; }
+:host.events-public-shell ::ng-deep app-new-ui-header a:focus-visible,
+:host.events-public-shell ::ng-deep app-new-ui-header button:focus-visible { outline: 3px solid #1667d9; outline-offset: 3px; }
+:host.events-public-shell ::ng-deep app-new-ui-header .have-child:focus-within .sub-child-menu { visibility: visible; opacity: 1; top: 100%; }
+:host.events-public-shell ::ng-deep app-new-ui-header .moreiconsParentmenu:focus-within .moreiconsSubMenu { visibility: visible; opacity: 1; top: 100%; }
+
+/* Page choices retain current banner typography, spacing and identity artwork. */
+:host([data-page-layout="Center Board"]) ::ng-deep .hero-row,
+:host([data-page-layout="Center Board"]) ::ng-deep .channel-banner-inner,
+:host([data-page-layout="Center Board"]) ::ng-deep .events-hero-inner { flex-direction: column; text-align: center; justify-content: center; }
+:host([data-page-layout="Single Board"]) ::ng-deep .hero-row,
+:host([data-page-layout="Single Board"]) ::ng-deep .channel-banner-inner,
+:host([data-page-layout="Single Board"]) ::ng-deep .events-hero-inner { border-radius: 16px; border: 1px solid currentColor; padding-block: 24px; }
+@media(min-width:768px) {
+  :host([data-page-layout="Right Board"]) ::ng-deep .hero-row,
+  :host([data-page-layout="Right Board"]) ::ng-deep .channel-banner-inner,
+:host([data-page-layout="Right Board"]) ::ng-deep .events-hero-inner { flex-direction: row-reverse; }
+}
+
+:host.events-public-shell ::ng-deep .public-featured.public-featured { background:var(--public-featured-background,var(--personal-accent-background-color,#f7f3fc)); }
+:host.events-public-shell[data-brand-theme] ::ng-deep .campaign-hero,
+:host.events-public-shell[data-brand-theme] ::ng-deep .channel-banner,
+:host.events-public-shell[data-brand-theme] ::ng-deep .events-hero { background:var(--personal-header-background-color,linear-gradient(115deg,#5b2ca0,#7041ab)); color:var(--personal-header-text-color,#fff); }
+:host.events-public-shell[data-brand-theme] ::ng-deep .campaign-hero h1,
+:host.events-public-shell[data-brand-theme] ::ng-deep .campaign-hero p,
+:host.events-public-shell[data-brand-theme] ::ng-deep .events-hero h1,
+:host.events-public-shell[data-brand-theme] ::ng-deep .channel-banner h1,
+:host.events-public-shell[data-brand-theme] ::ng-deep .channel-banner p,
+:host.events-public-shell[data-brand-theme] ::ng-deep .events-hero p { color:inherit; }
+:host.events-public-shell ::ng-deep .public-featured.public-featured .primary,
+:host.events-public-shell ::ng-deep .public-featured.public-featured .btn-primary { background:var(--personal-active-button-background-color,var(--public-donation-primary,#5b2ca0)); color:var(--personal-active-button-text-color,#fff); border-color:var(--personal-active-button-background-color,var(--public-donation-primary,#5b2ca0)); }
+:host.events-public-shell ::ng-deep .site-footer { background:var(--public-footer-background,var(--personal-footer-background-color,#17102c)); color:var(--public-footer-text,var(--personal-footer-text-color,#c0bdc6)); }
+:host.events-public-shell ::ng-deep .site-footer a,
+:host.events-public-shell ::ng-deep .site-footer h2 { color:var(--public-footer-text,var(--personal-footer-text-color)); }
+
+/* Apply each saved board layout consistently to every public channel banner. */
+:host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner.public-channel-banner .public-channel-banner-inner {
+  flex-direction: row; flex-wrap: nowrap; align-items: center; text-align: left; justify-content: space-between;
+}
+:host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner-inner > div,
+:host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner-inner > h1 { flex: 1; text-align: center; }
+:host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner app-channel-banner-identity { flex: 0 1 auto; margin-inline-start: auto; text-align: left; }
+:host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner .identity-message { justify-content: flex-start; }
+@media (max-width: 767px) {
+  :host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner.public-channel-banner .public-channel-banner-inner { flex-direction: row; align-items: center; }
+  :host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner-inner > div,
+:host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner-inner > h1 { width: auto; min-width: 0; overflow-wrap: anywhere; }
+  :host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner app-channel-banner-identity { flex: 0 1 44%; }
+  :host([data-page-layout="Center Board"]) ::ng-deep .public-channel-banner .identity-message { flex-wrap: wrap; gap: 8px; }
+}
+:host([data-page-layout="Single Board"]) ::ng-deep .public-channel-banner.public-channel-banner .public-channel-banner-inner {
+  border-radius: 16px; border: 1px solid currentColor; padding-block: 24px;
+}
+@media (min-width: 768px) {
+  :host([data-page-layout="Right Board"]) ::ng-deep .public-channel-banner.public-channel-banner .public-channel-banner-inner { flex-direction: row-reverse; }
+}

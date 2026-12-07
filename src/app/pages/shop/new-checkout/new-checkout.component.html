@@ -1,0 +1,503 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+<section class="data-section lightWihteLabel store-cart-page">
+  <div class="cart-toolbar">
+    <button type="button" class="cart-back" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Continue shopping</button>
+    <a [routerLink]="['/shop/store/order']" [queryParams]="fetchedParams"><i class="bi bi-search" aria-hidden="true"></i> Find an order</a>
+  </div>
+
+
+  <section class="shopping_expreience_main">
+    <div class="container-new formqrtCardboard">
+      <div class="shopping_expreience_row" *ngIf="getProductControls().controls?.length">
+        <div class="shopping_expreience_cart_header">
+          <span class="cart-eyebrow">SHOP WITH PURPOSE</span><h2><i class="bi bi-cart3 me-2" aria-hidden="true"></i>Your cart</h2>
+          <p *ngIf="getSelectedItemsCheckoutCount() > 0">
+            {{getSelectedItemsCheckoutCount()}} {{getSelectedItemsCheckoutCount() === 1 ? 'item' : 'items'}} selected for checkout
+          </p>
+
+        </div>
+        <div class="row w-100 m-0 cart-layout">
+          <div class="cart-items">
+            <div class="shopping_expreience_cart_item">
+              <div class="shopping_expreience_cart_item_block">
+                <div class="product-details-checkoutSection checkoutselectedListsItems eventCardCheckoutBoxes row m-0 w-100">
+                  <div [formGroup]="product"
+                       *ngFor="let product of getProductControls().controls; let i=index" class=" col-lg-12 col-md-12 col-sm-12 col-12 px-0 mb-2">
+                    <div class="cardProductViewSingle_item row w-100 mx-auto mb-0">
+                      <div class="shopping_expreience_cart_img col-lg-2 col-md-2 col-sm-4 col-12" *ngIf="product.value.image_url">
+                        <img  [src]="product.value.image_url" [alt]="product.value.name"
+                             class="storeListedImageView w-100 h-100">
+                      </div>
+                      <div class="nameCartandQuantity col-lg-6 col-md-6 col-sm-8 col-12">
+                        <h2>{{product.value.name}}</h2>
+                      </div>
+                      <div class="shopping_expreience_cart_info col-lg-4 col-md-4 col-sm-12 col-12">
+                        <div class="shopping_expreience_cart_title mt-lg-0 mt-md-0 mt-sm-4 mt-4">
+
+                          <div class="AttrbuteItemextraAll mt-0">
+                            <div class="extraAttributeList d-flex flex-row justify-content"
+                                 *ngFor="let attribute of product.value.storefront_item_attribute_fields">
+                              <span>{{attribute.name}} </span><b class="ms-auto">{{attribute.selectedData.label}}</b>
+                            </div>
+
+
+                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content">
+                              <span>Price</span> <b class="ms-auto"> {{product.value.price | currency:'USD' }}</b>
+                            </div>
+                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content" *ngIf="discountAmount && isDiscountApplicable(product.value)">
+                              <ng-container *ngIf="promoCodeType == 'percent_discount'">
+                                <span>Discount</span> <span class="mindisctext green-txt ms-auto">&#8722;{{getPercentage()}}&#37;</span>
+                              </ng-container>
+                              <ng-container *ngIf="promoCodeType == 'fixed_amount_discount'">
+                                <span>$Off</span> <span class="mindisctext green-txt ms-auto">&#8722;&#36;{{getDiscountAmount(product.value)}}</span>
+                              </ng-container>
+                            </div>
+                            <div class="shopping_expreience_cart_total d-flex flex-row justify-content">
+                              <span>Total </span>
+                              <b class="  ms-auto grossAmount">
+                                <ng-container *ngIf="product.controls['quantity'].valid && !isDiscountApplicable(product.value) || !promoCodeForm.value.promo_code?.trim()">
+                                  {{(product.value.price * (product.value.quantity))| currency:'USD'}}
+                                </ng-container>
+                                <ng-container *ngIf="product.controls['quantity'].valid && isDiscountApplicable(product.value) && promoCodeForm.value.promo_code?.trim()">
+                                  <span class="mindisctext">
+                                    {{ ((product.value.price * product.value.quantity) - getDiscountAmount(product.value)) | currency:'USD' }}
+                                  </span>
+                                  <span class="min-cut-off-text">{{(product.value.price * (product.value.quantity))| currency:'USD'}}</span>
+                                </ng-container>
+                                <ng-container *ngIf="product.controls['quantity'].invalid">
+                                  -
+                                </ng-container>
+                              </b>
+                            </div>
+                            <!-- Total End -->
+                          </div>
+
+                          <div class="shopping_expreience_cart_qty_block mt-4 d-flex justify-content-between align-items-center">
+                            <div class="shopping_expreience_cart_qty d-flex align-items-center">
+                              <ejs-tooltip target='.form-switch'>
+                                <div class="form-check form-switch d-inline-flex py-1 "
+                                     title="Select to checkout">
+                                  <input class="form-check-input" type="checkbox"
+                                         [id]="'cart-selected-' + i" [attr.aria-label]="'Include ' + product.value.name + ' in checkout'" formControlName="isSelected"
+                                         (change)="onSelectedChange(product)" />
+                                </div>
+
+                              </ejs-tooltip>
+                              <div class="quantityboxCounting">
+                                <span class="d-flex">
+                                  <button class="general_fund_for_info_btn general_fund_for_info_btn_1 btn d-flex"
+                                          type="button" [attr.aria-label]="'Increase quantity for ' + product.value.name" (click)="addOne(i)">
+                                    <i class="bi bi-plus-lg"></i>
+                                  </button>
+
+                                  <input class="form-control" type="number" autocomplete="off" name="cart-item-{{i+1}}" min="1" step="1" [attr.aria-label]="'Quantity for ' + product.value.name"
+                                         [(ngModel)]="product.value.quantity" formControlName="quantity"
+                                         style="width: auto; max-width: 50px; text-align: center; border: 1px solid #dfdfdf; border-radius: 0;">
+                                  <button class="general_fund_for_info_btn general_fund_for_info_btn_1 btn d-flex"
+                                          type="button" [disabled]="product.value.quantity <= 1" [attr.aria-label]="'Decrease quantity for ' + product.value.name" (click)="removeOne(i)">
+                                    <i class="bi bi-dash-lg"></i>
+                                  </button>
+                                </span>
+                              </div>
+
+                            </div>
+
+                            <ejs-tooltip target='.deletebtn'>
+                              <button type="button" class="shopping_expreience_cart_remove"
+                                      title="Remove product" [attr.aria-label]="'Remove ' + product.value.name" (click)="deleteProduct(product.value, i)">
+                                <i class="bi bi-trash3-fill"></i>
+                              </button>
+                            </ejs-tooltip>
+                          </div>
+                          <!-- Counter Number Qyt End-->
+
+                        </div>
+                      </div>
+                    </div>
+                    <!-- All Error-->
+
+                    <ng-container *ngIf="getProductControls().controls?.length && form.get('products') != null && form.get('products').touched && form.get('products').errors && form.get('products').errors.atLeastOneRequiredBool">
+                      <p class="text-danger" style="line-height: unset !important;">
+                        Please select at least one item to checkout
+                      </p>
+                    </ng-container>
+                    <div *ngIf="product.controls['quantity'].invalid &&
+                              (product.controls['quantity'].touched || product.controls['quantity'].dirty ) && product.controls['quantity'].errors">
+                      <small class="text-danger" *ngIf="product.controls['quantity'].errors.required || product.controls['quantity'].errors.whitespace ">
+                        Quantity is required
+                      </small>
+                      <small class="text-danger" *ngIf="product.controls['quantity'].errors.min">
+                        <ng-container *ngIf="!product.value.quantity || product.value.quantity < 1 ">
+                          Please enter valid quantity
+                        </ng-container>
+                        <ng-container *ngIf="product.value.quantity && product.value.quantity > 1 ">
+                          Quantity should be {{product.controls['quantity'].errors.min?.min }} or greater than {{product.controls['quantity'].errors.min?.min }}
+                        </ng-container>
+                      </small>
+                      <small class="text-danger" *ngIf="product.controls['quantity'].errors.max">
+                        Quantity should be {{product.controls['quantity'].errors.max?.max }} or less than {{product.controls['quantity'].errors.max?.max }}
+                      </small>
+                    </div>
+                    <!-- All Error End-->
+                  </div>
+                  <!-- Col List End -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cart-summary"><h3><i class="bi bi-receipt me-2" aria-hidden="true"></i>Order summary</h3><p class="cart-summary-note">Review your selected items before continuing.</p>
+
+            <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="discountAmount">
+              <strong class="ms-auto">Selected total</strong>
+              <span class="priceshowingTotal ms-2">
+                <strong class="last-amount-current">{{getTotalWithPromocodes() | currency:'USD'}}</strong>
+                <span class="last-amount text-innerline ms-1 min-cut-off-text">{{getTotal() | currency:'USD'}}</span>
+              </span>
+            </p>
+            <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="!discountAmount">
+              <strong class="ms-auto">Selected total</strong>
+              <span class="priceshowingTotal ms-2">
+                <strong class="last-amount-current">{{getTotal() | currency:'USD'}}</strong>
+              </span>
+            </p>
+          <div class="shippingLoginBox">
+
+            <div class="shopping_expreience_login"
+                 *ngIf="!allowedToCheckout">
+              
+              <div class="d-flex flex-wrap align-items-center justify-content-end">
+                <a role="button" tabindex="0" (keydown.enter)="onLogin()" class=" actionslightBtnLinks buttons"
+                   (click)="onLogin()">
+                  Sign in & checkout
+                </a>
+                <a role="button" tabindex="0" (keydown.enter)="onGuestCheckout()" class=" actionslightBtnLinks" (click)="onGuestCheckout()"
+                   style="margin-left: 10px;">
+                  Continue as guest
+                </a>
+              </div>
+              <div class="shopping_expreience_login_block">
+                <div class="createAnAccountBtn d-flex align-items-center justify-content-end">
+
+                  <a role="button" tabindex="0" (keydown.enter)="onCreateAccount()" class="shopping_expreience_login_title text-decoration-none" (click)="onCreateAccount()"
+                     style="cursor: pointer;">
+                    Create an account
+                  </a>
+                  <i class="bi bi-info-circle-fill shopping_expreience_login_title infoBtnItemsList ms-2" style="cursor: pointer;" (mouseenter)="toggleList(true)" (mouseleave)="toggleList(false)"></i>
+                </div>
+                <ul class="shopping_expreience_login_list hoverListItems" id="collapseListBenefitItems" [ngClass]="{'show': showList}">
+                  <li>
+                    <p>Track your purchase in your dashboard</p>
+                  </li>
+                  <li>
+                    <p>Add multiple shipping address</p>
+                  </li>
+                  <li>
+                    <p>
+                      Enjoy the benefits of membership <strong>sign up in less than minute - no cost to sign up</strong>
+                    </p>
+                  </li>
+                </ul>
+                <div class="shoping-button for-sm">
+                  <a role="button" tabindex="0" (keydown.enter)="goBack()" class="channel-back-action actionslightBtnLinks" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+                </div>
+
+              </div>
+            </div>
+            <!-- guest checkout -->
+            <div class=" position-relative contact GuestloginShopAuthForm"
+                 *ngIf="countinueAsGuest || authService.isUserLoggedIn()">
+              <div class="shopping_expreience_cart_item_block pt-2">
+                <div class="shopping_expreience_cart_header pb-2">
+                  <h6><i class="bi bi-person me-2" aria-hidden="true"></i>Contact Information</h6>
+                </div>
+                <div class="contact_box pt-2">
+                  <ng-container *ngIf="authService.isUserLoggedIn() && userProfileData">
+                    <div class="pb-3">
+                      <h5 class="d-flex flex-wrap justify-content-space align-items-center"><span>Welcome {{userProfileData?.user_name}} </span> <a role="button" tabindex="0" (keydown.enter)="onLogout()" (click)="onLogout()" class="cursor-pointer ms-auto logoutoptionUser">Logout</a></h5>
+                    </div>
+                    <div class="row w-100 m-0">
+                      <div class="col-sm-12 mb-3">
+                        <ejs-dropdownlist #ddlSelectShippingAddress
+                                          (change)="onShippingProfileChange($event)" [(value)]='selectShippingAddress'
+                                          [fields]='shippingProfileDropDownFields' [dataSource]='userShippingAddress'
+                                          class="form-control custom-form-control"
+                                          placeholder="Select Shipping Profile"></ejs-dropdownlist>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="countinueAsGuest || selectShippingAddress">
+                    <div class="form-content">
+                      <div class="row w-100 m-0" [formGroup]="getContactForm()" *ngIf="getContactForm()"
+                           style="margin: 0;">
+                        <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                          <label for="name" class="form-label d-none"></label>
+                          <ejs-textbox class="form-control " formControlName="name" placeholder="Name"
+                                       [ngClass]="{ 'is-invalid': (getContactForm().controls['name'].touched ) && getContactForm().controls['name'].errors, 'is-valid': getContactForm().controls['name'].valid }"></ejs-textbox>
+
+                          <div *ngIf="getContactForm().controls['name'].invalid &&
+                                                            (getContactForm().controls['name'].touched || getContactForm().controls['name'].dirty )">
+                            <small class="text-danger"
+                                   *ngIf="getContactForm().controls['name'].errors.required || getContactForm().controls['name'].errors.whitespace ">
+                              Name is required
+                            </small>
+                            <small class="text-danger"
+                                   *ngIf="getContactForm().controls['name'].errors.invalidName">
+                              Name is already exists
+                            </small>
+                          </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                          <label for="email" class="form-label d-none"></label>
+                          <ejs-textbox class="form-control " formControlName="email"
+                                       placeholder="Email"
+                                       [ngClass]="{ 'is-invalid': (getContactForm().controls['email'].touched ) && getContactForm().controls['email'].errors, 'is-valid': getContactForm().controls['email'].valid }"></ejs-textbox>
+
+                          <div *ngIf="getContactForm().controls['email'].invalid &&
+                                                        (getContactForm().controls['email'].touched || getContactForm().controls['email'].dirty )">
+                            <small class="text-danger"
+                                   *ngIf="getContactForm().controls['email'].errors.required || getContactForm().controls['email'].errors.whitespace ">
+                              Email is required
+                            </small>
+                            <small class="text-danger"
+                                   *ngIf="getContactForm().controls['email'].errors.invalidEmail ">
+                              Please enter valid email
+                            </small>
+                          </div>
+                        </div>
+                        <ng-container *ngIf="isShippingRequired">
+                          <div *ngIf="hasPodItems()" class="col-12 mb-3">
+                            <label for="pod-country">Shipping country code</label>
+                            <ejs-textbox class="form-control" id="pod-country" formControlName="countryCode" placeholder="US, CA, GB…"
+                              [htmlAttributes]="{'aria-label': 'Shipping country code'}"></ejs-textbox>
+                            <small>Enter the two-letter destination country code.</small>
+                            <p class="text-danger" *ngIf="getContactForm().get('countryCode').invalid && getContactForm().get('countryCode').touched">Enter a valid two-letter country code.</p>
+                          </div>
+                          <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                            <label for="phone_number" class="form-label d-none"></label>
+                            <ejs-textbox *ngIf="hasPodItems()" formControlName="phoneNumber" type="tel" placeholder="Phone with country code (optional)" [htmlAttributes]="{'aria-label': 'Phone with country code'}"></ejs-textbox>
+                            <ejs-maskedtextbox *ngIf="!hasPodItems()" mask='000-000-0000' class="form-control "
+                                              formControlName="phoneNumber" placeholder="Phone number" type="tel"
+                                              [ngClass]="{ 'is-invalid': (getContactForm().controls['phoneNumber'].touched ) && getContactForm().controls['phoneNumber'].errors, 'is-valid': getContactForm().controls['phoneNumber'].valid }"></ejs-maskedtextbox>
+
+
+                            <div *ngIf="getContactForm().controls['phoneNumber'].invalid &&
+                                                          (getContactForm().controls['phoneNumber'].touched || getContactForm().controls['phoneNumber'].dirty )">
+                              <!-- <small class="text-danger"
+                                    *ngIf="getContactForm().controls['phoneNumber'].errors.required || getContactForm().controls['phoneNumber'].errors.whitespace ">
+                                Phone number is required
+                              </small> -->
+                              <small class="text-danger"
+                                    *ngIf="getContactForm().controls['phoneNumber'].errors.minlength ">
+                                Please enter valid phone number
+                              </small>
+                            </div>
+                          </div>
+                          <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                            <label for="address" class="form-label d-none"></label>
+                            <ejs-textbox class="form-control " formControlName="shippingAddress"
+                                        placeholder="Shipping Address"
+                                        [ngClass]="{ 'is-invalid': (getContactForm().controls['shippingAddress'].touched ) && getContactForm().controls['shippingAddress'].errors, 'is-valid': getContactForm().controls['shippingAddress'].valid }"></ejs-textbox>
+
+                            <div *ngIf="getContactForm().controls['shippingAddress'].invalid &&
+                                                          (getContactForm().controls['shippingAddress'].touched || getContactForm().controls['shippingAddress'].dirty )">
+                              <small class="text-danger"
+                                    *ngIf="getContactForm().controls['shippingAddress'].errors.required || getContactForm().controls['shippingAddress'].errors.whitespace ">
+                                Shipping Address is required
+                              </small>
+                            </div>
+                          </div>
+                          <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                            <ejs-textbox class="pod-address-line-2" *ngIf="hasPodItems()" formControlName="shippingAddress2" placeholder="Apartment, suite, etc. (optional)" [htmlAttributes]="{'aria-label': 'Address line 2'}"></ejs-textbox>
+                            <label for="state" class="form-label d-none"></label>
+                            <ejs-textbox class="form-control " formControlName="state"
+                                        placeholder="State / province (code for US / CA)"
+                                        [ngClass]="{ 'is-invalid': (getContactForm().controls['state'].touched ) && getContactForm().controls['state'].errors, 'is-valid': getContactForm().controls['state'].valid }"></ejs-textbox>
+
+                            <div *ngIf="getContactForm().controls['state'].invalid &&
+                                                          (getContactForm().controls['state'].touched || getContactForm().controls['state'].dirty )">
+                              <small class="text-danger"
+                                    *ngIf="getContactForm().controls['state'].errors.required || getContactForm().controls['state'].errors.whitespace ">
+                                State is required
+                              </small>
+                            </div>
+                          </div>
+                          <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                            <label for="city" class="form-label d-none"></label>
+                            <ejs-textbox class="form-control " formControlName="city"
+                                        placeholder="City"
+                                        [ngClass]="{ 'is-invalid': (getContactForm().controls['city'].touched ) && getContactForm().controls['city'].errors, 'is-valid': getContactForm().controls['city'].valid }"></ejs-textbox>
+
+                            <div *ngIf="getContactForm().controls['city'].invalid &&
+                                                          (getContactForm().controls['city'].touched || getContactForm().controls['city'].dirty )">
+                              <small class="text-danger"
+                                    *ngIf="getContactForm().controls['city'].errors.required || getContactForm().controls['city'].errors.whitespace ">
+                                City is required
+                              </small>
+                            </div>
+                          </div>
+                          <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                            <label for="zipCode" class="form-label d-none"></label>
+                            <ejs-textbox class="form-control " formControlName="zipCode"
+                                        placeholder="Postal / ZIP code"
+                                        [ngClass]="{ 'is-invalid': (getContactForm().controls['zipCode'].touched ) && getContactForm().controls['zipCode'].errors, 'is-valid': getContactForm().controls['zipCode'].valid }"></ejs-textbox>
+
+                            <div *ngIf="getContactForm().controls['zipCode'].invalid &&
+                                                          (getContactForm().controls['zipCode'].touched || getContactForm().controls['zipCode'].dirty )">
+                              <small class="text-danger"
+                                    *ngIf="getContactForm().controls['zipCode'].errors.required || getContactForm().controls['zipCode'].errors.whitespace ">
+                                Postal / ZIP code is required
+                              </small>
+                              <small class="text-danger"
+                                    *ngIf="getContactForm().controls['zipCode'].errors.pattern  ">
+                                Please enter a valid US ZIP code
+                              </small>
+                            </div>
+                          </div>
+                        </ng-container>
+                        
+                        <div class="col-lg-6 col-md-6 col-sm-12 col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                          <label for="notes" class="form-label d-none"></label>
+                          <ejs-textbox class="form-control " type="text" id="textarea" #default placeholder="Add Notes" [multiline]="true" formControlName="notes"
+                            name="notes" class="e-control"></ejs-textbox>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div *ngIf="allowedToCheckout || authService.isUserLoggedIn()" class="form-group mb-3 pl-10">
+                      <div class="total-n-code justify-content-between" *ngIf="!promoCodeForm.value.promo_code?.trim() || promoCodeForm.invalid">
+                        <!-- <div *ngIf="allowedToCheckout || authService.isUserLoggedIn()">
+                            <div class="totalPayment ng-star-inserted totalpaymentBoxes" *ngIf="!discountAmount">
+                                <p class="shopping_expreience_cart_price ng-star-inserted"> Pay <strong> {{getTotal() | currency:'USD'}} </strong></p>
+                            </div>
+                        </div> -->
+                        <a role="button" tabindex="0" (keydown.enter)="openPromoCodeModal(addPromoCodeModal)" (click)="openPromoCodeModal(addPromoCodeModal)" *ngIf="!promoCodeForm.value.promo_code?.trim() || promoCodeForm.invalid" class="form-group cursor-pointer voilet-txt promo-code-link text-end mt-3" onmouseover="this.style.color = '#C70039';">
+                          <span>
+                            <b>Have Promo Code(s)?</b>
+                          </span>
+                        </a>
+                      </div>
+                      <div class="total-n-code" *ngIf="promoCodeForm.value.promo_code?.trim() && promoCodeForm.valid">
+                        <!-- <div *ngIf="allowedToCheckout || authService.isUserLoggedIn()">
+                        <div class="totalPayment ng-star-inserted" *ngIf="discountAmount">
+                            <p class="shopping_expreience_cart_price ng-star-inserted"> Pay <strong> {{getTotalWithPromocodes() | currency:'USD'}} </strong></p>
+                        </div> -->
+                        <!-- <div class="totalPayment ng-star-inserted" *ngIf="!discountAmount">
+                            <p class="shopping_expreience_cart_price ng-star-inserted"> Pay <strong> {{getTotal() | currency:'USD'}} </strong></p>
+                        </div> -->
+                        <!-- </div> -->
+                        <div class="loadPromoValid" *ngIf="promoCodeForm.valid && discountAmount > 0">
+                          <i class="bi bi-ticket-perforated promocodevisibleIcon"></i>
+                          <div class="promocontent">
+                            <h3 class="promomApplied">"{{promoCodeForm.value.promo_code?.trim()}}"</h3>
+                          </div>
+
+                          <div class="percent-and-remove">
+
+                            <a role="button" tabindex="0" (keydown.enter)="removePromoCode()" title="Delete Promocode" (click)="removePromoCode()" class="removePromoCode">Remove</a>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="discountAmount">
+                        <strong>Selected total</strong>
+                        <span class="ms-auto priceshowingTotal">
+                          <span class="discountWords">{{getTotalWithPromocodes() | currency:'USD'}}</span>
+                          <span class="last-amount text-innerline min-cut-off-text">{{getTotal() | currency:'USD'}}</span>
+                        </span>
+                      </p>
+                      <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="!discountAmount">
+                        <strong>Selected total</strong>
+                        <span class="ms-auto priceshowingTotal">
+                          <span class="last-amount-current">{{getTotal() | currency:'USD'}}</span>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- End Promocode -->
+                    <!-- </div> -->
+                  </ng-container>
+                  <div class="mt-3">
+                    <section *ngIf="hasPodItems()" class="pod-delivery-status" aria-live="polite">
+                      <h3>Made-to-order delivery</h3>
+                      <p>{{ podMessage }}</p>
+                      <ul *ngIf="podAvailableItems.length"><li *ngFor="let item of podAvailableItems">{{ item }}: Delivery available</li></ul>
+                      <button type="button" class="btn btn-outline-secondary" *ngIf="podAvailability === 'error'" (click)="refreshPodAvailability(true)">Retry availability check</button>
+                    </section>
+                    <button type="button" [disabled]="checkoutSubmitting || podCheckoutBlocked()" class="shopping_expreience_cart_pay_btn b-block actionslightBtnLinks submitPay mt-4 mb-2 w-100" (click)="onCheckout();" *ngIf="allowedToCheckout || authService.isUserLoggedIn()">
+                      <span>
+                        {{ checkoutSubmitting ? 'Continuing…' : 'Pay & Check out' }}
+                      </span>
+                    </button>
+                  </div>
+                  <div *ngIf="countinueAsGuest" class="guest-checkout-secondary">
+
+                    <button type="button" class="guest-checkout-cancel"
+                       (click)="onGuestCheckoutCancel()">Cancel guest checkout</button>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mt-20 mb-10" *ngIf="getProductControls().controls?.length == 0 && cartProducts?.length == 0">
+        <div class="card-body">
+          <div class="row w-100 m-0">
+            <div class="col-sm-12 text-center">
+              <h1><i class="bi bi-cart-fill text-primary"></i></h1>
+              <h2>Your cart is empty!</h2>
+              <a role="button" tabindex="0" (keydown.enter)="goBack()" class="channel-back-action actionslightBtnLinks for-sm mt-3 text-center" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shoping-button for-lg justify-content-end">
+        <a role="button" tabindex="0" (keydown.enter)="goBack()" class="channel-back-action actionslightBtnLinks" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+
+
+<!-- Pop up module -->
+<ng-template class="modal fade" #addPromoCodeModal tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Enter Promo Code</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="closePromoCodeModal()"></button>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="promoCodeForm" (ngSubmit)="applyPromoCode()">
+      <div class="form-group mb-2">
+        <input type="text" class="form-control custom-field" placeholder="Enter Promo Code"
+               formControlName="promo_code" maxlength="24"
+               [ngClass]="{ 'is-invalid': promoCodeForm.controls['promo_code'].touched && promoCodeForm.controls['promo_code'].errors, 'is-valid': promoCodeForm.controls['promo_code'].valid }"
+               required />
+        <div class="notvalid text-danger"
+             *ngIf="promoCodeForm.controls['promo_code'].invalid && (promoCodeForm.controls['promo_code'].touched || promoCodeForm.controls['promo_code'].dirty )">
+          <small class="e-error"
+                 *ngIf="promoCodeForm.controls['promo_code'].errors.required || promoCodeForm.controls['promo_code'].errors.whitespace">
+            Promo Code is required
+          </small>
+          <small class="e-error">
+            {{ promoCodeForm.controls['promo_code'].errors.invalidPromoCode }}
+          </small>
+        </div>
+      </div>
+
+      <div class="table-top-btns d-flex justify-content-end flex-lg-nowrap flex-wrap mt-4">
+        <button type="submit" class="btn custom-btn greenBtn py-2 me-lg-3 me-md-0 me-sm-0 me-0 mb-3 w-lg-auto w-md-auto w-100">
+          Apply
+        </button>
+        <button type="button" class="btn custom-btn pinkBtn py-2 mb-3 w-lg-auto w-md-auto w-100"
+                data-bs-dismiss="modal" aria-label="Close" (click)="closePromoCodeModal()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<!--   Old   -->

@@ -1,0 +1,35 @@
+<!--here you can add Raffle header if you want or you can keep in app componeent-->
+<main class="inside-body-content">
+  <section class="features-hero-section hero-section-bg-color singleHeader public-channel-banner" *ngIf="campaignsData">
+    <article class="container-new topheader-feature-relative">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+          <div class="features-content position-relative  channel-banner-row public-channel-banner-inner">
+
+              <h1 class="banner-title banner-txt-color mb-0" data-aos="fade-up" data-aos-offset="0" data-aos-anchor=".features-hero-section">Teams</h1><app-channel-banner-identity class="banner-txt-color" glyph="bi-people-fill"></app-channel-banner-identity>
+            <!--<div class="text-white">
+              <h3>Team Name</h3>
+            </div>-->
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- /Hero Section -->
+  <section class="scan-QR-code-section ribbon-bg-color">
+    <article class="container-new">
+      <div class="row">
+        <div class="col-12">
+          <div class="scan-QR-boxes">
+            <div class="QRBox-content ribbon-txt-color d-flex align-items-center position-relative">
+              <!--<p class="para">Raffles</p>
+              <img  src="../../../../assets/images/Newui-image/raffle.webp" class="img-fuild scanQRImageShow topFeatures-icon-images p-2 scanQrcodeImage" alt="Scan QR" />-->
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,314 @@
+<!-- <main class="inside-body-content"> -->
+<!-- Hero Section -->
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<section class="data-section lightWihteLabel" *ngIf="class && !noClassFounds && classList.length > 0">
+  <article class="container-new">
+    <div class="row w-100 m-0">
+
+      <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+          <section class="wl-tabs-box">
+            <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist"
+              style="width: 100%;">
+
+            </ul>
+
+            <div class="row w-100 m-0 AllTbasContentRow">
+
+              <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+
+                <div class="lefthandBoardContent py-3 row w-100 m-0">
+
+                  <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0">
+                    <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                      <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{class?.name}}</h3>
+                      <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto" id="mvLTabsUpdate"
+                        role="tablist">
+
+                        <ng-container *ngIf="class?.video_url?.trim()">
+                          <li (click)="showVideo(class?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                            <span *ngIf="!showVideoFlag && class?.video_url != ''">
+                              <a class="playyoutubebtn">
+                                <i class="bi bi-youtube d-flex align-items-center"></i>
+                              </a>
+                            </span>
+                            <span *ngIf="showVideoFlag">
+                              <a class="imagebtn">
+                                <i class="bi bi-image d-flex align-items-center"></i>
+                              </a>
+                            </span>
+                          </li>
+                        </ng-container>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Social Links Buttons -->
+                  <div
+                    class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                    <div class="position-relative mb-3 ">
+                      <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe"
+                        onclick="loginWithFacebook()" style="border: none; overflow: hidden;" scrolling="no"
+                        frameborder="0" allowfullscreen="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                      </iframe>
+                    </div>
+                    <a (click)="openShareDialogue()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                    <a (click)="instagramUrlShare()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                    <a (click)="threadShare()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-threads"></i>
+                    </a>
+                    <a (click)="twitterShare()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a (click)="whatsappShare()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a (click)="emailUrl()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                    <a (click)="tiktokShare()"
+                        class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                      </a>
+                    <a (click)="nextdoorShare()"
+                      class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"
+                        class="socialBtnsLinks ">
+                        <path clip-rule="evenodd"
+                          d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                          fill="black" fill-rule="evenodd" />
+                      </svg>
+                    </a>
+
+                  </div>
+
+                  <!-- Tabs Sections -->
+                  <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2"
+                    id="mvTabsContent">
+                    <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                      aria-labelledby="addCampBox-tab">
+                      <div class="campBoxContent">
+                        <div class="row m-0 w-100 py-2">
+                          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                            <p class="blogTags mb-1 blue-txt"><span class="me-1">Proceeds from class funds
+                                {{class?.campaign_name}}.</span></p>
+                            <p class="sub-para pb-0 pt-2 mb-0">
+                              <span class="d-flex gap-2" *ngIf="class?.schedule && class?.schedule.frequency == 'daily'">
+                                <b>{{class.schedule.frequency | titlecase}}</b>
+                                <span *ngFor="let day of class.schedule.by_day">
+                                  {{ day[0] }}
+                                </span>
+                              </span>
+                              <span class="d-flex gap-2" *ngIf="class?.schedule && class?.schedule.frequency == 'weekly'">
+                                <b>{{class.schedule.frequency | titlecase}}</b> {{class.schedule.by_day }}
+                              </span>
+                              <span class="d-flex gap-2" *ngIf="class?.schedule && class?.schedule.frequency == 'monthly'">
+                                <b>{{class.schedule.frequency | titlecase}}</b> {{class.schedule.by_day[0] }}
+                              </span>
+                              <span *ngIf="class?.start_date">
+                                <b>Date:</b>
+                                {{class?.start_date | date:'MMMM d yyyy'}} <ng-container *ngIf="class?.end_date !== null">- {{class?.end_date | date:'MMMM d yyyy'}}</ng-container>
+                                <ng-container *ngIf="class?.end_date == null && class?.schedule.frequency !== 'onetime'">- No End Date</ng-container>
+                              </span>
+                              <span *ngIf="class?.class_start_time">
+                                <b>Time:</b>
+                                {{class?.class_start_time | date : 'hh:mma'}}
+                                <label *ngIf="class?.recurring_settings?.recurring_end_date != null">
+                                  - {{class?.recurring_settings?.recurring_end_date | date : 'hh:mma'}}
+                                </label>
+                                <label *ngIf="class?.class_end_time != null">
+                                  - {{class?.class_end_time | date : 'hh:mma'}}
+                                </label>
+                              </span>
+                              <span *ngIf="class?.instructor">
+                                <b>Instructor:</b>
+                                {{class?.instructor}}
+                              </span>
+                              <span
+                                *ngIf="class?.recurring_settings?.recurring_end_date == null && class?.class_end_time == null">
+                              </span>
+                              <span>
+                                <b>Venue:</b>
+                                {{class?.location_name}}
+                              </span>
+                              <span><b>Address:</b> {{class?.locationAddress}}</span>
+                              <ng-container *ngIf="isReadMoreRefresh">
+                                <span>
+                                  <b>Description: </b>
+                                  <app-read-more *ngIf="class?.description" [content]="class?.description" [limit]="600"
+                                    [completeWords]="true"> </app-read-more>
+                                </span>
+
+                              </ng-container>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Slide Action Button -->
+                  <!-- <div
+                    class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center for-sm order-3 extra_order-sm-btn p-0">
+                    <a [routerLink]="['/class/classdetail', class.class_id]" [queryParams]="fetchedParams"
+                      class="btn custom-btn">
+                      <i class="bi bi-ticket me-2"></i> <span>Purchase Ticket Now</span>
+                    </a>
+
+                  </div> -->
+                  <!-- slider action button end -->
+                </div>
+
+              </div>
+
+
+              <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                <div class="image-content-right-sides position-relative">
+                  <div class="row w-100 m-0">
+                    <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <div class="iframeVideoMW position-relative" *ngIf="showVideoFlag && class.video_url != ''">
+                        <iframe [src]="youtubeVideoUrl" width="100%" height="350" id="iframevideocontent"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowfullscreen class="video"></iframe>
+                      </div>
+                      <div class="iframeVideoMW position-relative" *ngIf="!showVideoFlag">
+                        <img  class="defaultViewBigTileImg--box img-bg" [src]="class?.image_url">
+                      </div>
+                    </div>
+                    <div class="col-12 p-0 order-lg-1 order-md-1 order-sm-0 order-0">
+                      <!-- Slide Action Button -->
+                      <div
+                        class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center for-lg">
+                        <a [routerLink]="['/class/classdetail', class.class_id]" [queryParams]="fetchedParams"
+                          class="btn custom-btn">
+                          <i class="bi bi-ticket me-2"></i> <span>Sign Up Now</span>
+                        </a>
+
+                      </div>
+                      <!-- slider action button end -->
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+
+            </div>
+
+
+
+
+          </section>
+        </div>
+      </div>
+      <!-- Top View Clip -->
+
+
+
+    </div>
+  </article>
+</section>
+<!-- /terms Section -->
+
+<section class="data-section videoImage-sliderImage" *ngIf="classList?.length > 0">
+  <article class="container-new">
+    <div class="row">
+      <div class="col-12">
+        <div class="slider-imagesandVideo mt-4">
+          <h5 class="sub-title text-white lineText mb-4"><span>Class</span></h5>
+
+          <!-- Customer Slider Start -->
+          <div class=" custom-slider-horizontal classConatinerField">
+            <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="slideConfig">
+              <div ngxSlickItem *ngFor="let classDataGrid of classList; let i = index" class="slide">
+                <ng-container>
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+                    [ngClass]="{'selected-card': class.class_id == classDataGrid.class_id  }"
+                    (click)="onRowSelected(classDataGrid)">
+                    <div class="wl-card-content" [attr.data-index]="i">
+                      <h5 class="card-name">{{classDataGrid.name}}</h5>
+                    </div>
+                    <div class="wl-img-card">
+                      <img  *ngIf="classDataGrid?.image_url != ' '" [src]="classDataGrid.image_url"
+                        class="img-fluid wlImg" alt="card image" />
+                    </div>
+                    <div class="wl-card-content d-block">
+                      <p class="light-subpara my-2">
+                        <i class="bi bi-calendar me-1"></i>
+                        <span>{{classDataGrid?.start_date | date : 'mediumDate'}}</span>
+                        <ng-container *ngIf="classDataGrid?.schedule.frequency !== 'onetime'">
+                          <span>
+                            <b class="mx-1"> </b><ng-container *ngIf="classDataGrid?.end_date">- {{classDataGrid?.end_date | date : 'mediumDate'}}</ng-container>
+                            <ng-container *ngIf="classDataGrid?.end_date == null">- No End Date</ng-container>
+                          </span>
+                        </ng-container>
+                      </p>
+                      <p class="light-subpara">
+                        <b></b><i class="bi bi-clock me-1"></i>
+                        <span *ngIf="classDataGrid?.class_start_time">{{classDataGrid?.class_start_time | date :
+                          'hh:mma'}}</span>
+                        <span *ngIf="classDataGrid?.class_end_time"> - {{classDataGrid?.class_end_time | date :
+                          'hh:mma'}}</span><span *ngIf="classDataGrid?.recurring_settings?.recurring_end_date"> -
+                          {{classDataGrid?.recurring_settings?.recurring_end_date | date : 'hh:mma'}}</span>
+                      </p>
+                      <div class="recurrence" *ngIf="classDataGrid?.schedule.frequency == 'daily'">
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        <span>
+                          <b>{{ classDataGrid.schedule.frequency | titlecase}}</b>
+                          <span *ngFor="let day of classDataGrid.schedule.by_day; let i = index">
+                            {{ day[0] }}&nbsp;
+                          </span>
+                        </span>
+                      </div>
+                      <div class="recurrence" *ngIf="classDataGrid?.schedule.frequency == 'weekly'">
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        <span>
+                          <b class="titleBold">{{ classDataGrid.schedule.frequency | titlecase}}</b>
+                          <span class="gridWeeklyMonthly">
+                            {{classDataGrid.schedule.by_day }}
+                          </span>
+                        </span>
+                      </div>
+                      <div class="recurrence" *ngIf="classDataGrid?.schedule.frequency == 'monthly'">
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        <span>
+                          <b class="titleBold">{{ classDataGrid.schedule.frequency | titlecase}}</b>
+                          <span class="gridWeeklyMonthly">
+                            {{classDataGrid.schedule.by_day[0] }}
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </ngx-slick-carousel>
+          </div>
+
+
+          <!--Custom Slider End -->
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+
+<div class="container py-5" *ngIf="noClassFounds">
+  <div class="card">
+    <div class="card-body">
+      <h1 class="text-center voilet-txt">No Active Class available</h1>
+    </div>
+  </div>
+</div>
+<!-- </main> -->

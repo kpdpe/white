@@ -1,0 +1,298 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="inside-body-content" *ngIf="campaignsData">
+  <section class="data-section lightWihteLabel">
+    <article class="container-new">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+          <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+            <section class="wl-tabs-box">
+              <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist" style="width: 108%;">
+
+                <li role="presentation">
+                  <button class="nav-link active w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="aboutCommunity-tab" data-bs-toggle="tab"
+                          data-bs-target="#aboutCommunity" type="button" role="tab" aria-controls="aboutCommunity" aria-selected="true">
+                    About
+                  </button>
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button class="nav-link w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="membersLocations-tab" data-bs-toggle="tab"
+                          data-bs-target="#membersLocations" type="button" role="tab" aria-controls="membersLocations" aria-selected="false">
+                    Locations
+                  </button>
+                </li>
+              </ul>
+              <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2 p-0 mb-0" id="mvTabsContent">
+                <div class="tab-pane fade show active my-2 mvLTabsUpdate" id="aboutCommunity" role="tabpanel" aria-labelledby="aboutCommunity-tab"  role="tablist">
+                  <div class="row w-100 m-0 AllTbasContentRow">
+                    <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <div class="lefthandBoardContent py-3 row w-100 m-0">
+                        <div class="firtNameList order-lg-0 order-md-0 order-sm-0 order-0 col-12 p-0">
+                          <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                            <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{ community?.name }}</h3>
+                            <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto" >
+                              <ng-container *ngIf="community?.video_url?.trim()">
+                                <li (click)="showVideo(community?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                                  <span *ngIf="!showVideoFlag && community.video_url != ''">
+                                    <a class="playyoutubebtn">
+                                      <i class="bi bi-youtube d-flex align-items-center"></i>
+                                    </a>
+                                  </span>
+                                  <span *ngIf="showVideoFlag">
+                                    <a class="imagebtn">
+                                      <i class="bi bi-image d-flex align-items-center"></i>
+                                    </a>
+                                  </span>
+                                </li>
+                              </ng-container>
+                            </ul>
+                          </div>
+                        </div>
+
+                        <!-- Tabs Sections -->
+
+                        <div class="tab-pane-fade addCampView p-0" >
+                          <div class="campBoxContent">
+                            <div class="row m-0 w-100 py-2">
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                                <p class="blogTags mb-1 blue-txt">
+                                  <span class="me-1">
+                                    {{community?.tagline}}
+                                  </span>
+                                </p>
+                                <p class="sub-para pb-0 pt-2 mb-0" style="max-height: 263px;overflow: auto;">
+                                  <ng-container *ngIf="isCommunityReadMoreRefresh">
+                                    <app-read-more *ngIf="community?.description" [content]="community?.description" [limit]="1000" [completeWords]="true"> </app-read-more>
+                                  </ng-container>
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                      <div class="image-content-right-sides position-relative d-flex h-100">
+                        <div class="row w-100 m-0">
+                          <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                            <div class="iframeVideoMW position-relative" *ngIf="showVideoFlag && community.video_url != ''">
+                              <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                      allowfullscreen class="video"></iframe>
+                            </div>
+                            <div class="iframeVideoMW position-relative d-flex h-100" *ngIf="!showVideoFlag">
+                              <img  class="defaultViewBigTileImg--box img-bg" [src]="community?.image_url">
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- No data or loading case -->
+                <div class="tab-pane fade my-2 mvLTabsUpdate" id="membersLocations" role="tabpanel" aria-labelledby="membersLocations-tab" role="tablist">
+                  <div *ngIf="communityMembers.length === 0" class="col-lg-12 col-md-12 col-sm-12 col-12 row h-100 w-100 m-0 AllTbasContentRow">
+                    <div class="container-new">
+                      <div class="card noMemberLocations">
+                        <div class="card-body mt-5 mb-5">
+                          <h5 class="text-center noMemberLocations">{{ isCommunityMembersLoading ? 'Loading locations...' : 'No Community members locations found.' }}</h5>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="communityMembers && communityMembers.length > 0" class="row w-100 m-0 AllTbasContentRow">
+                    <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <div class="lefthandBoardContent py-3 row w-100 m-0">
+                        <div class="firtNameList order-lg-0 order-md-0 order-sm-0 order-0 col-12 p-0">
+                          <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                            <h3 class="sub-title mb-lg-2 mb-md-2 mb-sm-2 mb-2 light-text ">{{ community?.name }}</h3>
+                          </div>
+                        </div>
+
+                        <div class="tab-fade-in">
+                          <div class="tab-content map-viewlists mt-2" style="max-height: 300px; overflow: auto;">
+                            <!-- Community Members List -->
+                            <div class="campBoxContent" *ngFor="let item of communityMembers">
+                              <div class="row m-0 w-100 py-0">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                                  <div class="map-card-vw d-flex align-items-center justify-content-between ">
+                                    <div class="mp-name-tag">
+                                      <h5 class="m-0 locationname">
+                                        <i class="bi bi-cursor-fill me-2"></i>{{ item?.location?.city}}
+                                      </h5>
+                                      <p class="h6 fw-normal blue-txt taglinemap blue-txt">
+                                        {{ item?.tagline }}
+                                      </p>
+                                    </div>
+                                    <div class="link-map-point">
+                                      <button class="viewsitebtn btn" id="aboutCommunity-tab" data-bs-toggle="tab" data-bs-target="#aboutCommunity"
+                                        type="button" role="tab" aria-controls="aboutCommunity" aria-selected="true" (click)="goToMembersWebPage(item)">
+                                          View <i class="bi bi-geo-fill ms-1"></i>
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                      <div class="image-content-right-sides position-relative d-flex h-100">
+                        <div class="row w-100 m-0">
+                          <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                            <div class="iframeVideoMW position-relative d-flex h-100">
+                              <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d203133.5468930347!2d-121.98057907054284!3d37.29604224402803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fcae48af93ff5%3A0xb99d8c0aca9f717b!2sSan%20Jose%2C%20CA%2C%20USA!5e0!3m2!1sen!2sin!4v1757086765465!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+                              <div class="map-container" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                <div id="map"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </section>
+          </div>
+        </div>
+        <!-- Top View Clip -->
+      </div>
+    </article>
+  </section>
+  <!-- /terms Section -->
+  <!-- Video and Images -->
+  <section class="data-section videoImage-sliderImage">
+    <article class="container-new">
+      <div class="row">
+        <div class="col-12" *ngIf="campaignSpotlights && campaignSpotlights.length > 0">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span>Campaigns</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="communityconfig">
+                <div ngxSlickItem *ngFor="let item of campaignSpotlights; let i = index" class="slide">
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+                        [ngClass]="{'selected-card': community?.community_id === item.community_id}"
+                        (click)="onRowSelected(item)">
+                    <div class="wl-card-content">
+                      <h5 class="card-name">{{ item?.campaign_name }}</h5>
+                    </div>
+                    <div class="view-img-progressbar position-relative">
+                      <div class="wl-img-card">
+                        <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+                      </div>
+                    </div>
+
+                    <div class="wl-card-content d-flex align-items-center justify-content-between">
+                      <p class="light-subpara mb-2" *ngIf="item.organization_name">
+                        {{ item.organization_name }}
+                      </p>
+                    </div>
+
+                    <div class="wl-card-content" *ngIf="item.headline_message">
+                      <h3 class="card-name">{{ item?.headline_message }}</h3>
+                    </div>
+
+                    <div class="wl-card-content d-flex align-items-center justify-content-between">
+                      <p class="light-subpara">
+                        <b class="wl-status-active">
+                          {{item.status_state === "running" ? "Open" : "Closed"}}
+                        </b>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </ngx-slick-carousel>
+            </div>
+
+            <!--Custom Slider End -->
+          </div>
+        </div>
+<!-- Videos Section -->
+<div class="col-12" *ngIf="bulletinVideosData && bulletinVideosData.length > 0">
+  <div class="slider-imagesandVideo mt-4">
+    <h5 class="sub-title text-white lineText"><span>Videos</span></h5>
+    <div class="hr-slider-form">
+      <div class="slider-container-video position-relative">
+        <button class="arrow video-prev" (click)="slideVideos('prev')">
+          <i class="bi bi-caret-left-fill"></i>
+        </button>
+        <div class="video-slider">
+          <div class="video-card" *ngFor="let items of bulletinVideosData; let i = index" [attr.data-index]="i">
+            <p>{{items.artifact_name}}</p>
+            <iframe [src]="items?.video_url_safe" frameborder="0"></iframe>
+          </div>
+        </div>
+        <button class="arrow video-next" (click)="slideVideos('next')">
+          <i class="bi bi-caret-right-fill"></i>
+        </button>
+      </div>
+
+      <!-- Video Popup -->
+      <div id="video-popup" class="video-popup">
+        <div class="video-content">
+          <span class="close-video-popup">&times;</span>
+          <iframe id="popup-iframe" frameborder="0" allowfullscreen></iframe>
+          <div id="next-videos" class="next-videos">
+            <!-- Thumbnails videos -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Images Section -->
+<div class="col-12" *ngIf="bulletinImageData && bulletinImageData.length > 0">
+  <div class="slider-imagesandVideo mt-5">
+    <h5 class="sub-title text-white lineText"><span>Images</span></h5>
+    <div class="hr-slider-form">
+      <div class="slider-container-images position-relative">
+        <button class="arrow images-prev" (click)="slideImages('prev')">
+          <i class="bi bi-caret-left-fill"></i>
+        </button>
+        <div class="image-slider">
+          <ng-container *ngFor="let items of bulletinImageData; let i = index">
+            <div class="image-card" [attr.data-index]="i" style="border: none;">
+              <img  [src]="items?.artifact_url" alt="Image{{i}}">
+            </div>
+          </ng-container>
+        </div>
+        <button class="arrow images-nxt" (click)="slideImages('next')">
+          <i class="bi bi-caret-right-fill"></i>
+        </button>
+      </div>
+
+      <!-- Image Popup -->
+      <div id="image-popup" class="image-popup">
+        <div class="image-content">
+          <span class="close-video-popupImage">&times;</span>
+          <img  id="popup-image" src="" alt="Popup Image">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+    </article>
+  </section>
+  <!-- /Video and Images -->
+
+  <div class="container-new mt-5" *ngIf="noCommunityFound">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="text-center">No Active Community available</h1>
+      </div>
+    </div>
+  </div>
+</main>

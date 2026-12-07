@@ -1,0 +1,44 @@
+<main class="inside-body-content events-public-content" *ngIf="campaignsData || isPublicEventsPage || isPurchasePage">
+  <section class="events-hero public-channel-banner" *ngIf="!isEmbedded && isPublicEventsPage && !isPurchasePage" aria-labelledby="events-title">
+    <div class="events-hero-inner public-channel-banner-inner">
+      <div>
+
+              <h1 id="events-title">Events</h1>
+        <p>Join us for meaningful events that make a difference.</p>
+      </div>
+      <app-channel-banner-identity class="banner-txt-color" [icon]="banner_url || '/assets/images/Newui-image/events.webp'"><span>Live events. Stronger communities.<br>Brighter tomorrows.</span></app-channel-banner-identity>
+    </div>
+  </section>
+  <ng-container *ngIf="!isPublicEventsPage && !isPurchasePage">
+    <section class="features-hero-section hero-section-bg-color singleHeader public-channel-banner" *ngIf="common.campaignData && !isEmbedded">
+      <article class="container-new topheader-feature-relative">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+            <div class="features-content position-relative  channel-banner-row public-channel-banner-inner">
+
+              <h1 class="banner-title banner-txt-color mb-0" data-aos="fade-up" data-aos-offset="0" data-aos-anchor=".features-hero-section">Events</h1><app-channel-banner-identity class="banner-txt-color" icon="/assets/images/Newui-image/events.webp"></app-channel-banner-identity>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+    <!-- /Hero Section -->
+    <section class="scan-QR-code-section ribbon-bg-color" *ngIf="!isEmbedded">
+      <article class="container-new">
+        <div class="row">
+          <div class="col-12">
+            <div class="scan-QR-boxes">
+              <div class="QRBox-content ribbon-txt-color d-flex align-items-center position-relative">
+                <p class="para">Events</p>
+                <img  src="../../../../assets/images/Newui-image/events.webp" class="img-fuild scanQRImageShow topFeatures-icon-images p-2 scanQrcodeImage" alt="Scan QR" />
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </ng-container>
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,560 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="inside-body-content">
+
+
+
+  <!-- terms Section -->
+  <section class="data-section lightWihteLabel" *ngIf="teamInfo">
+    <article class="container-new">
+      <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+          <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+            <section class="wl-tabs-box">
+
+              <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist"
+                  style="width: 108%;">
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+
+                  <button (click)="onTabClick('addTeamCampaignBox-tab', false)" class="nav-link active w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="addTeamCampaignBox-tab" data-bs-toggle="tab" data-bs-target="#addTeamCampaignBox"
+                          type="button" role="tab" aria-controls="addTeamCampaignBox" aria-selected="true">
+                    About Campaign
+                  </button>
+
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button (click)="onTabClick('addTeamCampaignDeatilsBox-tab', false)" class="nav-link  w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="addTeamCampaignDeatilsBox-tab" data-bs-toggle="tab" data-bs-target="#addTeamCampaignDeatilsBox"
+                          type="button" role="tab" aria-controls="addTeamCampaignDeatilsBox" aria-selected="true">
+                    Campaign Details
+                  </button>
+                </li>
+                <li role="presentation">
+                  <button (click)="onTabClick('aboutTeamBox-tab', true)" class="nav-link w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="aboutTeamBox-tab" data-bs-toggle="tab" data-bs-target="#aboutTeamBox"
+                          type="button" role="tab" aria-controls="aboutTeamBox" aria-selected="true">
+                    About Team
+                  </button>
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button (click)="onTabClick('teamBoardBox-tab', true)" class="nav-link  w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="teamBoardBox-tab" data-bs-toggle="tab" data-bs-target="#teamBoardBox"
+                          type="button" role="tab" aria-controls="teamBoardBox" aria-selected="true">
+                    Team Board
+                  </button>
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button (click)="onTabClick('teamRankBox-tab', true)" class="nav-link  w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="teamRankBox-tab" data-bs-toggle="tab" data-bs-target="#teamRankBox"
+                          type="button" role="tab" aria-controls="teamRankBox" aria-selected="true">
+                    Team Rank
+                  </button>
+                </li>
+
+
+
+
+
+              </ul>
+              <div class="row w-100 m-0 AllTbasContentRow">
+
+                <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+
+                  <div class="lefthandBoardContent py-3 row w-100 m-0">
+
+                    <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0" *ngIf="selectedTab != 'teamRankBox-tab'">
+
+                      <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                        <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">
+                          {{ isTeamBox ?  teamInfo?.team?.name : campaign?.campaign}}
+                        </h3>
+                        <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto" *ngIf="!isTeamBox"
+                            id="mvLTabsUpdate" role="tablist">
+
+                          <ng-container *ngIf="campaign?.video_url?.trim()">
+                            <li (click)="showVideo(campaign?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                              <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                                <a class="playyoutubebtn">
+                                  <i class="bi bi-youtube d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                              <span *ngIf="showVideoFlag">
+                                <a class="imagebtn">
+                                  <i class="bi bi-image d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Social Links Buttons -->
+                    <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                      <div class="position-relative mb-3">
+
+                        <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                style="border: none; overflow: hidden;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        </iframe>
+                      </div>
+                      <a (click)="openShareDialogue()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-facebook"></i>
+                      </a>
+                      <a (click)="instagramUrlShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-instagram"></i>
+                      </a>
+                      <a (click)="threadShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-threads"></i>
+                      </a>
+                      <a (click)="twitterShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-twitter-x"></i>
+                      </a>
+                      <a (click)="whatsappShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-whatsapp"></i>
+                      </a>
+                      <a (click)="emailUrl()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-envelope-fill"></i>
+                      </a>
+                      <a (click)="nextdoorShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"
+                             class="socialBtnsLinks ">
+                          <path clip-rule="evenodd"
+                                d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                fill="black" fill-rule="evenodd" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- Tabs Sections -->
+                    <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2 px-0"
+                         id="mvTabsContent">
+                      <div class="tab-pane fade show active addCampView" id="addTeamCampaignBox" role="tabpanel"
+                           aria-labelledby="addTeamCampaignBox-tab">
+                        <div class="campBoxContent">
+                          <!--<h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{ campaign?.campaign}}</h3>-->
+                          <div class="row m-0 w-100 py-2">
+                            <!--<div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{ campaign?.campaign}}</h3>
+
+                            </div>-->
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <p class="blogTags mb-1 blue-txt" *ngIf="campaign?.tagline?.trim()">
+                                <span class="me-1">
+                                  {{campaign?.tagline}}
+                                </span>
+                              </p>
+                              <p class="sub-para pb-0 pt-2 mb-0" *ngIf="campaign?.description?.trim()">
+
+                                <ng-container *ngIf="isCampaignReadMoreRefresh">
+                                  <app-read-more *ngIf="campaign?.description" [content]="campaign?.description" [limit]="1000" [completeWords]="true"> </app-read-more>
+                                </ng-container>
+
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tab-pane fade  campaignDetailsView" id="addTeamCampaignDeatilsBox" role="tabpanel"
+                           aria-labelledby="addTeamCampaignDeatilsBox-tab">
+                        <div class="campBoxContent">
+                          <div class="row m-0 w-100 py-2">
+                            <!-- <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{ campaign?.campaign}}</h3>
+
+                            </div>-->
+                          </div>
+                        </div>
+
+                        <ul class="nav nav-tabs WlDetailsTabsButns pb-0" id="WlDetailsTabs" role="tablist">
+
+                          <li role="presentation">
+                            <button class="nav-link active" id="gifts-tab" data-bs-toggle="tab"
+                                    data-bs-target="#WLgifts" type="button" role="tab" aria-controls="WLgifts"
+                                    aria-selected="true">
+                              Recent Gifts
+                            </button>
+                          </li>
+                          <li role="presentation">
+                            <button class="nav-link" id="WLfundraiser-tab" data-bs-toggle="tab"
+                                    data-bs-target="#WLfundraiser" type="button" role="tab" aria-controls="WLfundraiser"
+                                    aria-selected="false">
+                              Fundraiser Update
+                            </button>
+                          </li>
+                        </ul>
+                        <div class="tab-content WlDetailsTabsContnt" id="WlDetailsTabsContent">
+                          <!-- General Information Tab -->
+                          <!-- Recent Gifts Tab -->
+                          <div class="tab-pane fade show active" id="WLgifts" role="tabpanel"
+                               aria-labelledby="WLgifts-tab">
+                            <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                              <h6 class="text-center mb-0 p-2 voilet-bg">
+                                Recent <span class="light-text">Gifts</span>
+                              </h6>
+                              <div class="table-responsive table-shield-box">
+                                <table class="table table-form-datalist table-borderless table-row mb-0">
+                                  <thead class="main-table-header">
+                                    <tr>
+                                      <th>Profile</th>
+                                      <th>Date</th>
+                                      <th>Name</th>
+                                      <th>Amount</th>
+                                      <th>Channel</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody class="main-table-body" *ngIf="!donataionData || donataionData.length == 0">
+                                    <tr>
+                                      <td colspan="5">{{isRecentGiftsLoading ? 'Loading recent gifts...' : 'No Recent gifts'}}</td>
+                                    </tr>
+                                  </tbody>
+                                  <tbody class="main-table-body" *ngFor="let donor of donataionData"
+                                         style="margin-bottom: 0;border-radius: 0;">
+                                    <tr>
+                                      <td><img  class="profile_cirle" [src]="donor.profileImage" width="32" class="profile_cirle"></td>
+                                      <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                      <td>{{donor.donorName}}</td>
+                                      <td>{{donor?.amount | currency:'USD' }}</td>
+                                      <td class="text-capitalize">{{donor.donationType}}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Fundraiser Update Tab -->
+                          <div class="tab-pane fade" id="WLfundraiser" role="tabpanel"
+                               aria-labelledby="WLfundraiser-tab">
+                            <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                              <h6 class="text-center mb-0 p-2 voilet-bg">
+                                Fundraiser <span class="light-text">Update</span>
+                              </h6>
+                              <div class="table-responsive">
+                                <table class="table table-form-datalist table-borderless table-row mb-0">
+                                  <thead class="main-table-header">
+                                    <tr>
+                                      <th>Date</th>
+                                      <th>Name</th>
+                                      <th>Description</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody class="main-table-body"
+                                         *ngIf="!campaignUpdatesData || campaignUpdatesData.length == 0">
+                                    <tr>
+                                      <td colspan="3">
+                                        {{isCampaignUpdateLoading ? 'Loading campaign updates...' : 'No campaign updates available'}}
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                  <tbody class="main-table-body wordWrapBody" *ngFor="let update of campaignUpdatesData">
+                                    <tr>
+                                      <td>{{update?.create_date | date: 'MM/dd/yyyy'}}</td>
+                                      <td>{{update.name}}</td>
+                                      <td>
+                                        <app-read-more [content]="update.description" [limit]="30"
+                                                       [completeWords]="true">
+                                        </app-read-more>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade  addCampView" id="aboutTeamBox" role="tabpanel"
+                           aria-labelledby="aboutTeamBox-tab">
+                        <div class="campBoxContent">
+
+                          <div class="row m-0 w-100 py-2">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <p class="blogTags mb-1 blue-txt" *ngIf="teamInfo?.team?.tagline?.trim()">
+                                <span class="me-1">
+                                  {{teamInfo?.team?.tagline}}
+                                </span>
+                              </p>
+                              <p class="sub-para pb-0 pt-2 mb-0" *ngIf="teamInfo?.team?.message?.trim()">
+
+
+                                <ng-container *ngIf="isTeamReadMoreRefresh">
+                                  <app-read-more *ngIf="teamInfo?.team?.message" [content]="teamInfo?.team?.message" [limit]="1000" [completeWords]="true"> </app-read-more>
+                                </ng-container>
+
+                              </p>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tab-pane fade  addCampView" id="teamBoardBox" role="tabpanel"
+                           aria-labelledby="teamBoardBox-tab">
+                        <div class="campBoxContent">
+
+                          <div class="row m-0 w-100 py-2">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <p class="blogTags mb-1 blue-txt" *ngIf="teamMemberListRank?.length > 0">
+                                <span class="me-1">
+                                  Leader Board
+                                </span>
+                              </p>
+                            </div>
+
+                            <div class="col-lg-7 col-md-12 col-sm-12 col-12  p-0 order-lg-0 order-md-1 order-sm-1 order-1" *ngIf="teamMemberListRank?.length > 0">
+                              <div class="leaderBoardCards">
+                                <div class="LBcardBox" *ngFor="let item of teamMemberListRank; let i = index">
+                                  <div class="LBcardBox_user_info d-flex align-items-center">
+                                    <img  [src]="item?.profile_image_url?.trim() || defaultProfileImage" class="img-fluid lbcardAvtar" alt="card image" />
+                                    <h4 class="nameofuserLBCard">{{item.name}}</h4>
+                                    <span class="hashIdNumberUser" *ngIf="teamInfo?.team?.collection_result?.amount > 0">#{{i + 1}}</span>
+                                  </div>
+
+                                  <div class="userProgessPoint" *ngIf="selectedTab == 'teamBoardBox-tab' && item?.collection_result?.amount > 0 && teamInfo?.team?.collection_result?.amount > 0">
+                                    <ejs-progressbar [id]="item.team_member_id"
+                                                     type="Linear"
+                                                     [value]="item?.collection_result?.amount"
+                                                     [maximum]="teamInfo?.team?.collection_result?.amount"
+                                                     class="sideprogressLB"
+                                                     height='30' width='100%' trackThickness=24 progressThickness=24
+                                                     [animation]="{ enable: true, duration: 2000, delay: 0 }"
+                                                     [showProgressValue]="true"
+                                                     [labelStyle]="{ color: '#FFFFFF' }"
+                                                     (textRender)="teamMemberRankProgressBarLabel($event,item?.collection_result?.amount)">
+                                    </ejs-progressbar>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                            <div class="col-lg-5 col-md-12 col-sm-12 col-12  p-0 order-lg-1 order-md-0 order-sm-0 order-0">
+                              <div class="box-infotextLB">
+                                <h6 class="lbCardinfo">Team Total</h6>
+                                <div>
+                                  {{teamInfo.team.collection_result?.amount | currency:'USD' }}
+                                </div>
+                              </div>
+                              <div class="box-infotextLB">
+                                <h6 class="lbCardinfo"># Contributions </h6>
+                                <div>
+                                  {{teamInfo.team.collection_result.gift_count}}
+                                </div>
+                              </div>
+                              <div class="box-infotextLB" *ngIf="teamInfo.team.has_target_goal ">
+                                <h6 class="lbCardinfo">Goal</h6>
+                                <div class="mb-2">
+                                  {{teamInfo.team.goal_amount | currency:'USD' }}
+                                </div>
+                                <div class="m-auto text-center chartgrphsLB">
+                                  <ejs-circulargauge id="teamRankGuage" [className]="'chartLBFlow'" [width]="'150px'" [height]="'150px'">
+                                    <e-axes>
+                                      <e-axis [minimum]="0" [maximum]="teamInfo.team.goal_amount"
+                                              [startAngle]="0" [endAngle]="360"
+                                              [lineStyle]="{ width: 0 }" [pointers]="[]">
+
+
+
+                                        <e-ranges>
+                                          <e-range [start]="0" [end]="teamInfo.team.collection_result?.amount"
+                                                   [startWidth]="15" [endWidth]="15" color="#1C4BA1">
+                                          </e-range>
+                                          <e-range [start]="teamInfo.team.collection_result?.amount"
+                                                   [end]="teamInfo.team.goal_amount"
+                                                   [startWidth]="15" [endWidth]="15"
+                                                   color="#E6E6E6">
+                                          </e-range>
+                                        </e-ranges>
+                                        <e-annotations>
+                                          <e-annotation zIndex='1' [angle]="0" radius="20%">
+                                            <ng-template #content>
+                                              <div style="font-size:18px;font-weight:bold;color:#1C4BA1;">
+                                                {{ (teamInfo.team.collection_result?.amount / teamInfo.team.goal_amount * 100) | number:'1.0-0' }}%
+                                              </div>
+                                            </ng-template>
+                                          </e-annotation>
+                                        </e-annotations>
+
+                                      </e-axis>
+                                    </e-axes>
+                                  </ejs-circulargauge>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tab-pane fade  addCampView" id="teamRankBox" role="tabpanel"
+                           aria-labelledby="teamRankBox-tab">
+                        <div class="campBoxContent">
+
+                          <div class="row m-0 w-100 py-2" *ngIf="teamInfo?.available_teams?.length > 0">
+
+
+                            <div class="col-lg-7 col-md-12 col-sm-12 col-12  p-0 order-lg-0 order-md-1 order-sm-1 order-1" *ngIf="teamMemberListRank?.length > 0">
+                              <div class="leaderBoardCards">
+                                <div class="LBcardBox" *ngFor="let item of teamInfo?.available_teams; let i = index">
+                                  <div class="LBcardBox_user_info d-flex align-items-center">
+                                    <h4 class="nameofuserLBCard">{{item.name}}</h4>
+                                  </div>
+
+                                  <div class="userProgessPoint" *ngIf="selectedTab == 'teamRankBox-tab' && item?.collection_result?.amount > 0 && allTeamCollectionResult?.amount > 0 ">
+                                    <ejs-progressbar [id]="item.team_id"
+                                                     type="Linear"
+                                                     [value]="item?.collection_result?.amount"
+                                                     [maximum]="allTeamCollectionResult?.amount"
+                                                     class="sideprogressLB"
+                                                     height='30' width='100%' trackThickness=24 progressThickness=24
+                                                     [animation]="{ enable: true, duration: 2000, delay: 0 }"
+                                                     [showProgressValue]="true"
+                                                     [labelStyle]="{ color: '#FFFFFF' }"
+                                                     (textRender)="teamMemberRankProgressBarLabel($event,item?.collection_result?.amount)">
+                                    </ejs-progressbar>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                            <div class="col-lg-5 col-md-12 col-sm-12 col-12  p-0 order-lg-1 order-md-0 order-sm-0 order-0">
+                              <div class="box-infotextLB">
+                                <h6 class="lbCardinfo">Teams Total</h6>
+                                <div>
+                                  {{allTeamCollectionResult?.amount | currency:'USD' }}
+                                </div>
+                              </div>
+                              <div class="box-infotextLB">
+                                <h6 class="lbCardinfo"># Contributions </h6>
+                                <div>
+                                  {{allTeamCollectionResult.gift_count}}
+                                </div>
+                              </div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+
+
+
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                  <div class="image-content-right-sides position-relative LBRowRightImage">
+                    <div class="row w-100 m-0 LBRow">
+                      <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                        <div class="iframeVideoMW position-relative" *ngIf="showVideoFlag && campaign.video_url != ''">
+                          <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                        </div>
+                        <div class="iframeVideoMW position-relative" *ngIf="!showVideoFlag">
+                          <img  class="defaultViewBigTileImg--box img-bg largeLBImage" [src]="campaign?.image_url">
+                        </div>
+                      </div>
+                      <div class="col-12 p-0 order-lg-1 order-md-1 order-sm-0 order-0">
+                        <!-- Slide Action Button -->
+                        <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center">
+                          <a (click)="getQRCodeURL(campaign)" class="btn custom-btn" *ngIf="showCampaignBtn('Give Now')">
+                            <i class="bi bi-heart-half me-2"></i> <span>Give Now</span>
+                          </a>
+                          <a (click)="redirectToRecuringsetup(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="showCampaignBtn('Recurring Donation')">
+                            <span>Recurring Donation</span>
+                          </a>
+                          <a (click)="redirectToFutureDonation(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="showCampaignBtn('Pledge Future Donation')">
+                            <span>Pledge Future Donation</span>
+                          </a>
+                          <a (click)="redirectToSponsor(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="showCampaignBtn('Sponsor')">
+                            <span>Sponsor</span>
+                          </a>
+                        </div>
+                        <!-- slider action button end -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </section>
+          </div>
+        </div>
+        <!-- Top View Clip -->
+
+      </div>
+    </article>
+  </section>
+
+  <section class="data-section videoImage-sliderImage" *ngIf="membersList?.length > 0">
+    <article class="container-new">
+      <div class="row">
+        <div class="col-12">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span>Team Members</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="campaignconfig">
+                <div ngxSlickItem
+                     *ngFor="let item of membersList; let i = index"
+                     class="slide cardTeamMembersOne">
+                  <!-- In this Div add active class which ID want to show active "activeOne"-->
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3 activeOne" [attr.data-index]="i"
+                       [ngClass]="{'selected-card': memberInfo?.team_member_id === item.team_member_id}"
+                       style="min-height: unset !important;">
+                    <div class="tm-content">
+                      <div class="row w-100 m-0">
+                        <div class="col-lg-12 col-12">
+                          <div class="nameTM">
+                            <h5 class="card-name">{{ item?.name }}</h5>
+                          </div>
+                        </div>
+                        <!-- Col End -->
+                        <div class="col-lg-5 col-md-5 col-sm-12 col-12">
+                          <div class="imgTM_avatar">
+                            <img  [src]="item?.profile_image_url?.trim() || defaultProfileImage" class="img-fluid TMAvatar" alt="card image" />
+                          </div>
+                        </div>
+                        <!-- Col End -->
+                        <div class="col-lg-7 col-md-7 col-sm-12 col-12">
+                          <div class="rightSide_content">
+                            <p class="light-subpara mb-2 taglineEllipes" style="line-height: normal !important;">
+                              <strong>Tagline :</strong>
+                              <em class="d-block">{{item.message }}</em>
+                            </p>
+                            <p class="light-subpara mb-2" style="line-height: normal !important;">
+                              <strong>Amount Raised:</strong>
+                              {{item?.collection_result?.amount | currency:'USD'}}
+                            </p>
+                            <p class="light-subpara mb-2" style="line-height: normal !important;">
+                              <strong># of Contributions:</strong>
+                              {{item?.collection_result?.gift_count}}
+                            </p>
+
+                            <!--<p class="light-subpara position-relative sponsorShipActive" style="line-height: normal !important;"><b class="wl-status-active_boxs">See My Sponsorships</b></p>-->
+                          </div>
+                          <!-- Right Side Content -->
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </ngx-slick-carousel>
+            </div>
+
+            <!--Custom Slider End -->
+          </div>
+        </div>
+
+
+      </div>
+    </article>
+  </section>
+
+</main>

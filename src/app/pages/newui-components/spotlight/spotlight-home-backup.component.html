@@ -1,0 +1,373 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="inside-body-content">
+  <!-- terms Section -->
+  <section class="data-section lightWihteLabel">
+    <article class="container-new">
+      <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+          <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+            <section class="wl-tabs-box">
+
+              <!-- <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist"
+                  style="width: 108%;">
+
+                <li role="presentation">
+                  <button class="nav-link active w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="addCampBox-tab" data-bs-toggle="tab"
+                          data-bs-target="#addCampBox" type="button" role="tab" aria-controls="addCampBox" aria-selected="true">
+                    About Causes
+                  </button>
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button class="nav-link  w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3" id="campaignDetailsBox-tab" data-bs-toggle="tab"
+                          data-bs-target="#campaignDetailsBox" type="button" role="tab" aria-controls="campaignDetailsBox"
+                          aria-selected="false">
+                    Causes Details
+                  </button>
+                </li>
+              </ul> -->
+              <div class="row w-100 m-0 AllTbasContentRow">
+                <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1">
+                  <div class="lefthandBoardContent py-3 row w-100 m-0">
+                    <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0">
+
+                      <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                        <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text">{{cause?.campaign_name?.trim()}}</h3>
+                        <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto"
+                            id="mvLTabsUpdate" role="tablist">
+
+                          <ng-container *ngIf="cause?.video_url?.trim()">
+                            <li (click)="showVideo(cause?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                              <span *ngIf="!showVideoFlag && cause.video_url != ''">
+                                <a class="playyoutubebtn">
+                                  <i class="bi bi-youtube d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                              <span *ngIf="showVideoFlag">
+                                <a class="imagebtn">
+                                  <i class="bi bi-image-fill d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Social Links Buttons -->
+                    <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                      <div class="position-relative mb-3">
+                        <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                style="border: none; overflow: hidden;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        </iframe>
+                      </div>
+                      <a (click)="openShareDialogue()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-facebook"></i>
+                      </a>
+                      <a (click)="instagramUrlShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-instagram"></i>
+                      </a>
+                      <a (click)="threadShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-threads"></i>
+                      </a>
+                      <a (click)="twitterShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-twitter-x"></i>
+                      </a>
+                      <a (click)="whatsappShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-whatsapp"></i>
+                      </a>
+                      <a (click)="emailUrl()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-envelope-fill"></i>
+                      </a>
+                      <a (click)="nextdoorShare()"
+                         class="btn socialBtnsLinks custom-btn bg-transparent py-1 px-2 voilet-txt me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"
+                             class="socialBtnsLinks ">
+                          <path clip-rule="evenodd"
+                                d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                fill="black" fill-rule="evenodd" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- Tabs Sections -->
+                    <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2"
+                         id="mvTabsContent">
+                      <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                           aria-labelledby="addCampBox-tab">
+                        <div class="campBoxContent">
+
+                          <div class="row m-0 w-100 py-2">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <p class="blogTags mb-1 blue-txt">
+                                <span class="me-1">
+                                  {{cause?.tagline}}
+                                </span>
+                              </p>
+                              <p class="sub-para pb-0 pt-2 mb-0">
+                                <ng-container *ngIf="isReadMoreRefresh">
+                                  <app-read-more *ngIf="cause?.description" [content]="cause?.description" [limit]="1000" [completeWords]="true"> </app-read-more>
+                                </ng-container>
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <div class="tab-pane fade campaignDetailsView my-2" id="campaignDetailsBox" role="tabpanel"
+                      aria-labelledby="campaignDetailsBox-tab">
+                      <ul class="nav nav-tabs WlDetailsTabsButns pb-0" id="WlDetailsTabs" role="tablist">
+                        <li role="presentation">
+                          <button class="nav-link active" id="gifts-tab" data-bs-toggle="tab" data-bs-target="#WLgifts" type="button"
+                            role="tab" aria-controls="WLgifts" aria-selected="true">
+                            Recent Gifts
+                          </button>
+                        </li>
+                        <li role="presentation">
+                          <button class="nav-link" id="WLfundraiser-tab" data-bs-toggle="tab" data-bs-target="#WLfundraiser" type="button"
+                            role="tab" aria-controls="WLfundraiser" aria-selected="false">
+                            Fundraiser Update
+                          </button>
+                        </li>
+                      </ul>
+
+                      <div class="tab-content WlDetailsTabsContnt" id="WlDetailsTabsContent">
+                        <!-- General Information Tab -->
+                        <!-- <div class="tab-pane fade show active" id="WLgeneral" role="tabpanel" aria-labelledby="WLgeneral-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                    <h6 class="text-center mb-0 p-2 voilet-bg">General <span class="light-text">Information</span></h6>
+                                    <div class="table-responsive table-shield-box">
+                                        <table class="table table-form-datalist table-borderless table-row mb-0">
+                                            <thead class="main-table-header">
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Start Date</th>
+                                                    <th>Status</th>
+                                                    <th>End Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="main-table-body">
+                                                <tr>
+                                                    <td>{{campaign?.campaign.trim() == ''?
+                                                        campaign?.owner_display_name : campaign?.campaign}}</td>
+                                                    <td>{{campaign?.start_date == "01/01/0001" ? "None" :
+                                                        campaign?.start_date | date:'MM/dd/yyyy'}}</td>
+                                                    <td>{{campaign?.status | titlecase}}</td>
+                                                    <td>{{campaign?.end_date == "01/01/0001" ? "None" :
+                                                        campaign?.end_date | date:'MM/dd/yyyy'}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div> -->
+                        <!-- Recent Gifts Tab --
+                        <div class="tab-pane fade show active" id="WLgifts" role="tabpanel" aria-labelledby="WLgifts-tab">
+                          <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                            <h6 class="text-center mb-0 p-2 voilet-bg">
+                              Recent <span class="light-text">Gifts</span>
+                            </h6>
+                            <div class="table-responsive table-shield-box">
+                              <table class="table table-form-datalist table-borderless table-row mb-0">
+                                <thead class="main-table-header">
+                                  <tr>
+                                    <th>Profile</th>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Amount</th>
+                                    <th>Channel</th>
+                                  </tr>
+                                </thead>
+                                <tbody class="main-table-body" *ngIf="!donataionData || donataionData.length == 0">
+                                  <tr>
+                                    <td colspan="5">{{isRecentGiftsLoading ? 'Loading recent gifts...' : 'No Recent gifts'}}</td>
+                                  </tr>
+                                </tbody>
+                                <tbody class="main-table-body" *ngFor="let donor of donataionData"
+                                  style="margin-bottom: 0;border-radius: 0;">
+                                  <tr>
+                                    <td><img  class="profile_cirle" [src]="donor.profileImage" width="32" class="profile_cirle"></td>
+                                    <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                    <td>{{donor.donorName}}</td>
+                                    <td>{{donor?.amount | currency:'USD' }}</td>
+                                    <td class="text-capitalize">{{donor.donationType}}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Fundraiser Update Tab --
+                        <div class="tab-pane fade" id="WLfundraiser" role="tabpanel" aria-labelledby="WLfundraiser-tab">
+                          <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                            <h6 class="text-center mb-0 p-2 voilet-bg">
+                              Fundraiser <span class="light-text">Update</span>
+                            </h6>
+                            <div class="table-responsive">
+                              <table class="table table-form-datalist table-borderless table-row mb-0">
+                                <thead class="main-table-header">
+                                  <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                  </tr>
+                                </thead>
+                                <tbody class="main-table-body" *ngIf="!campaignUpdatesData || campaignUpdatesData.length == 0">
+                                  <tr>
+                                    <td colspan="3">
+                                      {{isCampaignUpdateLoading ? 'Loading campaign updates...' : 'No campaign updates available'}}
+                                    </td>
+                                  </tr>
+                                </tbody>
+                                <tbody class="main-table-body wordWrapBody" *ngFor="let update of campaignUpdatesData">
+                                  <tr>
+                                    <td>{{update?.create_date | date: 'MM/dd/yyyy'}}</td>
+                                    <td>{{update.name}}</td>
+                                    <td>
+                                      <app-read-more [content]="update.description" [limit]="30" [completeWords]="true">
+                                      </app-read-more>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+
+                <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                  <div class="image-content-right-sides position-relative">
+                    <div class="row w-100 m-0">
+                      <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                        <div class="iframeVideoMW position-relative" *ngIf="showVideoFlag && cause.video_url != ''">
+                          <iframe [src]="youtubeVideoUrl" width="100%" height="350" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                        </div>
+                        <div class="iframeVideoMW position-relative" *ngIf="!showVideoFlag">
+                          <img  class="defaultViewBigTileImg--box img-bg" [src]="cause?.image_url">
+                        </div>
+                      </div>
+                      <div class="col-12 p-0 order-lg-1 order-md-1 order-sm-0 order-0">
+                        <!-- Slide Action Button -->
+                        <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center">
+                          <a href="{{ cause?.donate_now_url }}" class="btn custom-btn">
+                            <i class="bi bi-heart-half me-2"></i> <span>Give Now</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </section>
+          </div>
+        </div>
+        <!-- Top View Clip -->
+
+      </div>
+    </article>
+  </section>
+  <!-- /terms Section -->
+  <!-- Causes/Headline/Organization Section -->
+  <section *ngIf="spotlightCauses?.length > 0 || spotlightHeadlines?.length > 0 || spotlightOrganizations?.length > 0"
+    class="data-section videoImage-sliderImage">
+    <article class="container-new">
+      <div class="row">
+        <div *ngIf="spotlightCauses?.length > 0" class="col-12">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span>Causes</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="causeconfig">
+                <div ngxSlickItem *ngFor="let item of spotlightCauses; let i = index" class="slide">
+
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+                    [ngClass]="{'selected-card': cause?.campaign_id === item?.campaign_id}" (click)="onRowSelected(item)">
+                    <div class="wl-card-content">
+                      <h5 class="card-name">{{ item?.campaign_name?.trim() }}</h5>
+                    </div>
+                    <div class="view-img-progressbar position-relative">
+                      <div class="wl-img-card">
+                        <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ngx-slick-carousel>
+            </div>
+            <!--Custom Slider End -->
+          </div>
+        </div>
+        <div *ngIf="spotlightHeadlines?.length > 0" class="col-12">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span>Headlines</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="causeconfig">
+                <div ngxSlickItem *ngFor="let item of spotlightHeadlines; let i = index" class="slide">
+
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3">
+                    <div class="wl-card-content">
+                      <h5 class="card-name">{{ item?.headline_message?.trim() }}</h5>
+                    </div>
+                    <div class="view-img-progressbar position-relative">
+                      <div class="wl-img-card">
+                        <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ngx-slick-carousel>
+            </div>
+            <!--Custom Slider End -->
+          </div>
+        </div>
+        <div *ngIf="spotlightOrganizations?.length > 0" class="col-12">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span>Organizations</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="causeconfig">
+                <div ngxSlickItem *ngFor="let item of spotlightOrganizations; let i = index" class="slide">
+
+                  <div class="ar-wl-card cardBlogsTile bg-white p-3">
+                    <div class="wl-card-content">
+                      <h5 class="card-name">{{ item?.headline_message?.trim() }}</h5>
+                    </div>
+                    <div class="view-img-progressbar position-relative">
+                      <div class="wl-img-card">
+                        <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+                      </div>
+                    </div>
+
+                    <!-- <div class="wl-card-content d-flex align-items-center justify-content-between">
+                      <p class="light-subpara"><b class="wl-status-active">{{item.status_state == "running" ? "Open" :
+                          "Closed"}}</b></p>
+                    </div> -->
+                  </div>
+                </div>
+              </ngx-slick-carousel>
+            </div>
+            <!--Custom Slider End -->
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>

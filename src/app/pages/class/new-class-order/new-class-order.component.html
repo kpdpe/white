@@ -1,0 +1,10 @@
+<app-channel-order-detail channel="Classes" [loaded]="!!orderDetails" [status]="orderDetails?.status_state" [orderNumber]="orderDetails?.order_number" [email]="orderDetails?.email" [total]="orderDetails?.total_amount" [bid]="false">
+  <ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+  <p *ngIf="loadError" role="alert">We couldn’t load your registration. Please refresh the page or contact support with your order number.</p>
+  <section *ngIf="orderDetails" class="class-confirmation-card">
+    <h2><i class="bi bi-calendar-event" aria-hidden="true"></i> Your class sessions</h2>
+    <app-order-summary channel="class" [details]="orderResponse" [amount]="orderDetails.total_amount"></app-order-summary>
+    <p *ngIf="orderDetails.notes?.trim()"><strong>Notes:</strong> {{orderDetails.notes}}</p>
+    <a class="channel-back-action class-return" [routerLink]="common.classNavigationData?.routerLink" [queryParams]="fetchedParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to classes</a>
+  </section>
+</app-channel-order-detail>

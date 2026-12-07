@@ -1,0 +1,81 @@
+<div class="channel-content stores-page">
+  <div class="state" *ngIf="loading" role="status">Loading stores…</div>
+  <div class="state" *ngIf="error" role="alert"><h2>Unable to load stores</h2><p>{{error}}</p><button type="button" (click)="load()">Try again</button></div>
+  <div class="state" *ngIf="!loading && !error && !storeList.length"><h2>No published stores right now</h2><p>Please check back for more ways to support this organization.</p></div>
+
+  <ng-container *ngIf="store && !loading && !error">
+    <article appChannelDetailLayout class="featured public-featured" aria-labelledby="featured-store-title">
+   <div class="detail-visual">
+      <div class="feature-media public-featured-media">
+        <img *ngIf="image(store); else noFeaturedImage" [src]="image(store)" [alt]="store.name" (error)="imageFailed(store)">
+        <ng-template #noFeaturedImage><div class="image-placeholder" role="img" aria-label="Store image unavailable"><i class="bi bi-shop" aria-hidden="true"></i></div></ng-template>
+        <span class="feature-badge">Featured Store</span>
+      </div>
+<div class="detail-impact-share"><app-channel-highlights class="campaign-impact-panel" *ngIf="highlights.length" heading="Store Highlights" [items]="highlights" [compact]="true"></app-channel-highlights><app-channel-share class="public-featured-share" channel="store" [storePresentation]="true" [featured]="true" [event]="store" [queryParams]="query"></app-channel-share></div></div>
+      <div class="feature-body public-featured-body">
+
+        <h2 id="featured-store-title">{{store.name}}</h2>
+        <nav class="showcase-detail-tabs" aria-label="Store information"><button type="button" [class.active]="!details" (click)="details=false">Overview</button><a *ngIf="canBrowse(store)" [routerLink]="['/shop/products',store.storefront_id]" [queryParams]="query">Products</a><a [class.active]="details" [routerLink]="['/shop',store.storefront_id]" [queryParams]="query" fragment="store-details" (click)="details=true" [attr.aria-expanded]="details" aria-controls="store-details">Details</a></nav>
+        <p class="supporting" *ngIf="text(store.campaign)"><i class="bi bi-heart" aria-hidden="true"></i> Supporting {{store.campaign}}</p><app-balanced-description class="description" [content]="text(store.description)"></app-balanced-description>
+
+        <ng-container *ngTemplateOutlet="catalogState; context: { $implicit: store }"></ng-container>
+        <section class="detail-panel" id="store-details" *ngIf="details" aria-labelledby="store-details-title"><div class="section-heading"><h2 id="store-details-title">About {{store.name}}</h2><button class="channel-details-action text-button" type="button" (click)="details = false">Hide Details</button></div><p class="full-description">{{text(store.description)}}</p><p *ngIf="text(store.campaign)"><strong>Supporting:</strong> {{store.campaign}}</p></section>
+
+
+      </div>
+
+<app-channel-action-panel class="detail-actions" heading="Support Through Our Store"><p>Every purchase helps support our mission.</p><p *ngIf="!canShop(store)" role="status">{{catalogMessage(store)}}</p><div class="actions"><a class="primary showcase-action-tile" aria-label="Shop Now" *ngIf="canShop(store)" [routerLink]="['/shop/products',store.storefront_id]" [queryParams]="query"><i class="bi bi-bag-heart" aria-hidden="true"></i><span><strong>Shop Now</strong><small>Explore available merchandise</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a><a class="showcase-action-tile" aria-label="Browse Products" *ngIf="!canShop(store) && canBrowse(store)" [routerLink]="['/shop/products',store.storefront_id]" [queryParams]="query"><i class="bi bi-bag-heart" aria-hidden="true"></i><span><strong>Browse Products</strong><small>Check product options and availability</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a></div></app-channel-action-panel>
+  </article>
+
+
+    <section class="featured-products" *ngIf="featuredProducts.length" aria-labelledby="featured-products-title">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE STORE</p><h2 id="featured-products-title">Featured Products</h2></div><a class="shop-all" [routerLink]="['/shop/products',store.storefront_id]" [queryParams]="query">Shop All Products <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="channel-grid product-grid">
+        <article class="channel-card product-card" *ngFor="let product of featuredProducts; trackBy: trackProduct">
+          <img *ngIf="image(product.item); else noProductImage" loading="lazy" [src]="image(product.item)" [alt]="product.item.name" (error)="imageFailed(product.item)">
+          <ng-template #noProductImage><div class="card-placeholder" role="img" aria-label="Product image unavailable"><i class="bi bi-bag-heart" aria-hidden="true"></i></div></ng-template>
+          <div class="card-body">
+            <h3>{{product.item.name}}</h3><p class="card-description" *ngIf="text(product.item.description)">{{text(product.item.description)}}</p>
+            <p class="product-price" *ngIf="product.price !== null">{{product.price | currency:'USD'}} <small>each</small></p>
+            <p class="product-status" [class.stock-empty]="product.status === 'Out of stock' || product.status === 'Unavailable'"><i class="bi bi-info-circle" aria-hidden="true"></i> {{product.status}}</p>
+            <p class="fulfillment" *ngIf="product.fulfillment"><i class="bi bi-box-seam" aria-hidden="true"></i> {{product.fulfillment}}</p>
+            <div class="actions"><a [routerLink]="['/shop/products',store.storefront_id,'detail',product.item.storefront_item_id]" [queryParams]="query" [attr.aria-label]="'View Product: ' + product.item.name">View Product <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="browse" *ngIf="!embedded" aria-labelledby="more-stores-title">
+      <h2 id="more-stores-title">More Stores</h2>
+      <div class="filters" *ngIf="storeList.length > 1">
+        <label>Search stores<input type="search" placeholder="Search by name or description" [(ngModel)]="search" (ngModelChange)="filterChanged()"></label>
+        <label *ngIf="campaigns.length > 1">Supporting<select [(ngModel)]="campaign" (ngModelChange)="filterChanged()"><option value="">All causes</option><option *ngFor="let value of campaigns" [value]="value">{{value}}</option></select></label>
+        <button type="button" class="clear-filters" (click)="clearFilters()">Clear filters</button>
+      </div>
+      <p class="results" aria-live="polite" *ngIf="storeList.length > 1">Showing {{firstResult}}–{{lastResult}} of {{results.length}} stores</p>
+      <div class="state" *ngIf="!results.length"><h3>{{storeList.length === 1 ? 'Explore the featured store' : 'No stores match your search'}}</h3><p>{{storeList.length === 1 ? 'This is the organization’s only published store right now.' : 'Try another search or clear your filters.'}}</p></div>
+      <div class="channel-grid store-grid">
+        <article class="channel-card store-card" *ngFor="let record of cards; trackBy: trackStore">
+          <a class="channel-image-select" [routerLink]="['/shop',record.storefront_id]" [queryParams]="query" [attr.aria-label]="'Feature store: ' + record.name"><img *ngIf="image(record); else noStoreImage" loading="lazy" [src]="image(record)" [alt]="record.name" (error)="imageFailed(record)">
+          <ng-template #noStoreImage><div class="card-placeholder" role="img" aria-label="Store image unavailable"><i class="bi bi-shop" aria-hidden="true"></i></div></ng-template></a>
+          <div class="card-body">
+            <div class="tile-content-header"><h3><a [routerLink]="['/shop',record.storefront_id]" [queryParams]="query">{{record.name}}</a></h3><app-channel-share [tile]="true" channel="store" [storePresentation]="true" [event]="record" [queryParams]="query"></app-channel-share></div>
+            <p class="card-description">{{text(record.description)}}</p>
+            <p class="supporting" *ngIf="text(record.campaign)"><i class="bi bi-heart" aria-hidden="true"></i> {{record.campaign}}</p>
+            <ng-container *ngTemplateOutlet="catalogState; context: { $implicit: record }"></ng-container>
+            <div class="actions">
+              <a class="primary" *ngIf="canShop(record)" [routerLink]="['/shop/products',record.storefront_id]" [queryParams]="query">Shop Now</a>
+              <a *ngIf="!canShop(record) && canBrowse(record)" [routerLink]="['/shop/products',record.storefront_id]" [queryParams]="query">Browse Products</a>
+              <a [routerLink]="['/shop',record.storefront_id]" [queryParams]="query" fragment="store-details">View Store</a>
+            </div>
+
+          </div>
+        </article>
+      </div>
+      <nav class="pagination" *ngIf="pages > 1" aria-label="Stores pagination"><button type="button" (click)="changePage(page - 1)" [disabled]="page === 1">Previous</button><span>Page {{page}} of {{pages}}</span><button type="button" (click)="changePage(page + 1)" [disabled]="page === pages">Next</button></nav>
+    </section>
+  </ng-container>
+</div>
+<ng-template #catalogState let-record>
+  <p class="catalog-status" role="status" *ngIf="catalogMessage(record)">{{catalogMessage(record)}} <button class="text-button" type="button" *ngIf="catalogs[record.storefront_id]?.state === 'error'" (click)="retryProducts(record)">Retry products</button></p>
+</ng-template>

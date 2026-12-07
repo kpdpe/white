@@ -1,0 +1,1486 @@
+<ng-container *ngIf="!isEmbedded; else embeddedCampaign">
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="campaign-public">
+  <section class="campaign-hero public-channel-banner"><div class="campaign-width hero-row public-channel-banner-inner"><div><h1>Campaigns</h1><p>Your generosity makes a difference.</p></div><app-channel-banner-identity icon="/assets/images/Newui-image/wallet.webp"><span>Small gifts.<br>Big change.</span></app-channel-banner-identity></div></section>
+  <div class="campaign-width campaign-body">
+    <p *ngIf="!campaignsData && !campaignLoadError" role="status">Loading campaigns…</p>
+    <section *ngIf="campaignLoadError" role="alert"><h2>We couldn’t load the campaigns.</h2><button type="button" (click)="retryCampaigns()">Try again</button></section>
+    <section *ngIf="campaignsData && !campaign"><h2>No campaigns available</h2><p>Please check back for more ways to support this organization.</p></section>
+    <nav class="campaign-breadcrumb" aria-label="Breadcrumb" *ngIf="campaign"><a [routerLink]="['/campaign']" [queryParams]="{organizationid: campaign.owner_id}">Campaigns</a><span aria-hidden="true">/</span><span aria-current="page">{{campaign.campaign}}</span></nav>
+    <article appChannelDetailLayout class="campaign-feature public-featured" *ngIf="campaign" id="mvLTabs">
+      <div class="campaign-visual detail-visual">
+      <div class="campaign-feature-media public-featured-media"><img *ngIf="campaign.image_url; else noCampaignImage" [src]="campaign.image_url" [alt]="campaign.campaign"><ng-template #noCampaignImage><div class="campaign-media-fallback"><i class="bi bi-heart" aria-hidden="true"></i><span>{{campaign.campaign}}</span></div></ng-template><span class="campaign-badge">Featured Campaign</span><button class="watch-story" type="button" aria-label="Watch campaign video" title="Watch campaign video" *ngIf="campaign.video_url" (click)="openCampaignMedia(campaign.video_url, campaign.campaign)"><span class="campaign-video-play" aria-hidden="true"></span></button></div>
+      <div class="detail-impact-share"><app-channel-highlights class="campaign-impact-panel" *ngIf="campaignImpactItems.length" heading="Your Support Makes an Impact" [items]="campaignHighlights"></app-channel-highlights><div class="public-featured-share campaign-support-subcard">
+        <div class="campaign-qr-strip" *ngIf="campaign.qrcode_url">
+          <button class="campaign-qr" type="button" (click)="openCampaignPhoto(campaign.qrcode_url, 'Scan to give')" aria-label="Enlarge campaign QR code"><img [src]="campaign.qrcode_url" alt="Campaign donation QR code" width="128" height="128"></button>
+          <div class="campaign-qr-copy"><h3>Scan to Donate</h3><p>Open the secure donation page on your phone.</p><span><i class="bi bi-shield-check" aria-hidden="true"></i> Secure giving with GiveAnywhere.</span><button class="campaign-qr-link" type="button" *ngIf="campaign.call_to_action_buttons?.give_now" (click)="getQRCodeURL(campaign)">Open donation page</button></div>
+        </div>
+        <div class="campaign-share"><span>Share this campaign</span><button type="button" aria-label="Share on Facebook" (click)="openShareDialogue()"><i class="bi bi-facebook"></i></button><button type="button" aria-label="Share on Instagram" (click)="instagramUrlShare()"><i class="bi bi-instagram"></i></button><button type="button" aria-label="Share on Threads" (click)="threadShare()"><i class="bi bi-threads"></i></button><button type="button" aria-label="Share on X" (click)="twitterShare()"><i class="bi bi-twitter-x"></i></button><button type="button" aria-label="Share on WhatsApp" (click)="whatsappShare()"><i class="bi bi-whatsapp"></i></button><button type="button" aria-label="Share by email" (click)="emailUrl()"><i class="bi bi-envelope-fill"></i></button><button type="button" aria-label="Share on TikTok" (click)="tiktokShare()"><i class="bi bi-tiktok"></i></button><button type="button" aria-label="Share on Nextdoor" (click)="nextdoorShare()">n</button><button type="button" aria-label="Copy campaign link" (click)="copyCampaignLink()"><i class="bi bi-link-45deg"></i></button></div><p class="campaign-copy-status" role="status">{{campaignCopyMessage}}</p><input *ngIf="campaignCopyFallback" aria-label="Campaign link to copy" readonly [value]="publicCampaignUrl" (focus)="$any($event.target).select()">
+      </div></div>
+      </div>
+      <div class="campaign-feature-body public-featured-body">
+<div class="campaign-feature-heading"><div class="campaign-heading-text"><h2>{{campaign.campaign}}</h2></div></div>
+        <div class="campaign-tabs" role="tablist" aria-label="Campaign information" (keydown)="navigateCampaignTabs($event)">
+          <button id="campaign-mission-tab" role="tab" type="button" [class.active]="campaignPanel === 'about'" [attr.aria-selected]="campaignPanel === 'about'" [attr.tabindex]="campaignPanel === 'about' ? 0 : -1" aria-controls="campaign-mission" (click)="campaignPanel = 'about'">Our Mission</button>
+          <button id="campaign-details-tab" role="tab" type="button" [class.active]="campaignPanel === 'details'" [attr.aria-selected]="campaignPanel === 'details'" [attr.tabindex]="campaignPanel === 'details' ? 0 : -1" aria-controls="campaign-details" (click)="campaignPanel = 'details'">Fundraising Details</button>
+          <button id="campaign-updates-tab" role="tab" type="button" [class.active]="campaignPanel === 'updates'" [attr.aria-selected]="campaignPanel === 'updates'" [attr.tabindex]="campaignPanel === 'updates' ? 0 : -1" aria-controls="campaign-updates" (click)="campaignPanel = 'updates'">Updates</button>
+        </div>
+        <div class="campaign-information">
+        <div id="campaign-mission" role="tabpanel" aria-labelledby="campaign-mission-tab" class="campaign-description" [hidden]="campaignPanel !== 'about'"><p class="campaign-tag" *ngIf="campaignTagline">{{campaignTagline}}</p><app-balanced-description *ngIf="campaign.description" [content]="campaign.description"></app-balanced-description></div>
+        <section id="campaign-details" class="campaign-details" role="tabpanel" aria-labelledby="campaign-details-tab" [hidden]="campaignPanel !== 'details'">
+          <p *ngIf="!hasFundraisingDetails">No fundraising details are available yet.</p>
+          <dl class="campaign-facts">
+            <ng-container *ngIf="campaignDate(campaign.start_date) as start"><dt><i class="bi bi-calendar-event" aria-hidden="true"></i> Starts</dt><dd>{{start}}<span class="campaign-fact-time" *ngIf="campaignTime(campaign.start_date) as time"><i class="bi bi-clock" aria-hidden="true"></i> {{time}}</span></dd></ng-container>
+            <ng-container *ngIf="campaignLocation as location"><dt><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Location</dt><dd class="campaign-location"><span>{{location}}</span><a *ngIf="campaignMapUrl" [href]="campaignMapUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'View ' + location + ' on Google Maps (opens in a new tab)'">View on map <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd></ng-container>
+            <ng-container *ngIf="campaignDate(campaign.end_date) as end"><dt><i class="bi bi-calendar-check" aria-hidden="true"></i> Ends</dt><dd>{{end}}<span class="campaign-fact-time" *ngIf="campaignTime(campaign.end_date) as time"><i class="bi bi-clock" aria-hidden="true"></i> {{time}}</span></dd></ng-container>
+            <ng-container *ngIf="campaignDate(campaign.start_date) || campaignDate(campaign.end_date)"><dt><i class="bi bi-globe" aria-hidden="true"></i> Time zone</dt><dd>{{campaignTimeZone}}</dd></ng-container>
+          </dl>
+          <details *ngIf="campaign.show_details && donataionData?.length"><summary>Recent gifts</summary><div class="campaign-table" tabindex="0" role="region" aria-label="Recent gifts"><table><thead><tr><th>Date</th><th>Name</th><th>Amount</th><th>Channel</th></tr></thead><tbody><tr *ngFor="let donor of donataionData"><td>{{ donor?.transactionDate | date:'MM/dd/yyyy' }}</td><td>{{donor.donorName}}</td><td>{{donor.amount | currency:'USD'}}</td><td>{{donor.donationType}}</td></tr></tbody></table></div></details>
+        </section>
+        <section id="campaign-updates" class="campaign-updates" role="tabpanel" aria-labelledby="campaign-updates-tab" [hidden]="campaignPanel !== 'updates'">
+<p *ngIf="!campaignUpdatesData?.length">No updates have been posted yet.</p>
+<article *ngFor="let update of visibleUpdates; let i = index"><h3>{{update.name}}</h3><time *ngIf="campaignDate(update.create_date) as date">{{date}}</time><p [id]="'campaign-update-text-' + i">{{updateText(update)}}</p><button class="update-read-more" type="button" *ngIf="(update.description || '').length > 200" (click)="toggleUpdate(update)" [attr.aria-expanded]="expandedUpdates.has(update)" [attr.aria-controls]="'campaign-update-text-' + i">{{expandedUpdates.has(update) ? 'Read less' : 'Read more'}}</button></article>
+<nav class="update-pagination" aria-label="Campaign updates pages" *ngIf="updatePageCount > 1"><button type="button" (click)="changeUpdatePage(-1)" [disabled]="updatePage === 1">Previous</button><span role="status" aria-live="polite">{{updatePage}} of {{updatePageCount}}</span><button type="button" (click)="changeUpdatePage(1)" [disabled]="updatePage === updatePageCount">Next</button></nav>
+</section>
+        </div>
+        <app-campaign-fundraising-meter class="featured-meter" *ngIf="campaign.show_details" [campaign]="campaign"></app-campaign-fundraising-meter>
+      </div>
+      <section class="campaign-support-subcard campaign-support detail-actions" aria-labelledby="campaign-support-title">
+        <header><h3 id="campaign-support-title">Support This Campaign</h3><span class="secure-giving"><i class="bi bi-shield-check" aria-hidden="true"></i> Secure Giving</span></header>
+        <p>Your generosity helps make a meaningful difference.</p>
+        <p *ngIf="!campaign.call_to_action_buttons?.give_now" role="status">One-time giving is not available for this campaign.</p><div class="campaign-action-grid"><button class="primary" type="button" *ngIf="campaign.call_to_action_buttons?.give_now" (click)="getQRCodeURL(campaign)"><i class="bi bi-heart" aria-hidden="true"></i><span><strong>One-Time Gift</strong><small>Give today</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button><button class="monthly" type="button" *ngIf="campaign.call_to_action_buttons?.recurring_donation" (click)="redirectToRecuringsetup(campaign.owner_id, campaign.qrcode_id)"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span><strong>Monthly Giving</strong><small>Ongoing, lasting impact</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>
+        <ng-container *ngIf="campaign.call_to_action_buttons?.sponsor || campaign.call_to_action_buttons?.pledge_future_donation">
+          <h4>Other Ways to Support</h4><div class="campaign-action-grid"><button class="sponsor" type="button" *ngIf="campaign.call_to_action_buttons?.sponsor" (click)="redirectToSponsor(campaign.owner_id, campaign.qrcode_id)"><i class="bi bi-people" aria-hidden="true"></i><span><strong>Become a Sponsor</strong><small>Explore sponsorship options</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button><button class="pledge" type="button" *ngIf="campaign.call_to_action_buttons?.pledge_future_donation" (click)="redirectToFutureDonation(campaign.owner_id, campaign.qrcode_id)"><i class="bi bi-calendar-heart" aria-hidden="true"></i><span><strong>Make a Pledge</strong><small>Commit to giving later</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>
+        </ng-container>
+      </section>
+
+    </article>
+    <section class="campaign-section" *ngIf="supportingChannels.length"><h2>Other Ways to Support</h2><div class="campaign-channel-links"><a *ngFor="let channel of supportingChannels" [routerLink]="channel.navigation.routerLink" [queryParams]="channel.navigation.queryParams"><i class="bi" [ngClass]="channel.icon" aria-hidden="true"></i><span><strong>{{channel.label}}</strong><small>{{channel.description}}</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>
+    <section class="campaign-section" *ngIf="otherCampaigns.length"><h2>More Campaigns to Support</h2><div class="campaign-grid"><article class="support-card" *ngFor="let item of otherCampaigns"><button class="support-image" type="button" (click)="onRowSelected(item)" [attr.aria-label]="'View ' + item.campaign"><img *ngIf="item.image_url" [src]="item.image_url" alt="" loading="lazy"><span *ngIf="!item.image_url">{{item.campaign}}</span></button><div class="support-content"><div class="tile-content-header"><h3><button type="button" (click)="onRowSelected(item)">{{item.campaign}}</button></h3><app-channel-share [tile]="true" channel="campaign" shareLabel="Campaign" [event]="{event_id:item.qrcode_id,name:item.campaign,description:item.description,tiny_url_code:item.tiny_url_code}" [queryParams]="{organizationid:item.owner_id,qrcode_id:item.qrcode_id}"></app-channel-share></div><p *ngIf="item.tagline?.trim()">{{item.tagline}}</p><div class="support-description" *ngIf="item.description"><app-read-more [content]="item.description" [limit]="180" [completeWords]="true"></app-read-more></div><app-campaign-fundraising-meter [campaign]="item"></app-campaign-fundraising-meter><button class="primary" type="button" *ngIf="item.call_to_action_buttons?.give_now" (click)="getQRCodeURL(item)">Donate Now</button><button type="button" (click)="onRowSelected(item)">View Campaign</button></div></article></div></section>
+    <section class="campaign-section campaign-community-section" *ngIf="communityMedia.length"><h2>Community in Action</h2><p>Videos and pictures from our community.</p><div class="media-filters" aria-label="Community media filter"><button type="button" *ngFor="let filter of mediaFilters" [class.active]="mediaFilter === filter" [attr.aria-pressed]="mediaFilter === filter" (click)="setMediaFilter(filter)">{{filter}}</button></div><div class="campaign-grid"><article class="community-card" *ngFor="let item of visibleCommunityMedia"><button type="button" (click)="item.kind === 'Video' ? openCampaignMedia(item.url, item.name) : openCampaignPhoto(item.url, item.name)" [attr.aria-label]="(item.kind === 'Video' ? 'Play ' : 'View ') + item.name"><img *ngIf="item.thumbnail" [src]="item.thumbnail" alt="" loading="lazy"><span class="media-placeholder" *ngIf="!item.thumbnail"></span><span class="media-badge">{{item.kind}}</span><i class="bi bi-play-circle-fill" *ngIf="item.kind === 'Video'" aria-hidden="true"></i></button><h3>{{item.name}}</h3></article></div><p *ngIf="!visibleCommunityMedia.length">No {{mediaFilter.toLowerCase()}} available.</p><button class="load-media" type="button" *ngIf="filteredCommunityMedia.length > mediaLimit" (click)="mediaLimit = mediaLimit + 6">Show more</button></section>
+  </div>
+  <dialog #campaignMediaDialog class="campaign-media-dialog" (close)="activeMediaVideo = null; activeMediaPhoto = ''" (click)="closeMediaBackdrop($event)"><button class="media-close" type="button" aria-label="Close media" (click)="campaignMediaDialog.close()">×</button><h2>{{activeMediaTitle}}</h2><iframe *ngIf="activeMediaVideo" [src]="activeMediaVideo" [title]="activeMediaTitle" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><img *ngIf="activeMediaPhoto" [src]="activeMediaPhoto" [alt]="activeMediaTitle"><p *ngIf="mediaError" role="alert">{{mediaError}}</p></dialog>
+</main>
+</ng-container>
+<ng-template #embeddedCampaign>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="inside-body-content" *ngIf="campaignsData">
+
+  <div class="default-header" *ngIf="personalizationSettings?.selected_page_layout === 'Default'">
+    <!-- Hero Section -->
+    <section class="features-hero-section hero-section-bg-color singleHeader py-lg-5 py-md-5 py-sm-5 py-5">
+      <article class="container-new topheader-feature-relative">
+        <div class="row w-100 m-0">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+            <div class="features-content position-relative ">
+              <span class="channel-organization-name banner-txt-color" *ngIf="campaignsData?.organization_display_name?.trim()">{{campaignsData?.organization_display_name}}</span>
+              <h1 class="banner-title banner-txt-color mb-0" data-aos="fade-up" data-aos-offset="0"
+                  data-aos-anchor=".features-hero-section">{{ campaignsData?.account_type == 'user' ? campaign?.campaign : 'Campaigns' }}</h1>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- /Hero Section -->
+    <section class="scan-QR-code-section ribbon-bg-color" *ngIf="!isEmbedded">
+      <article class="container">
+        <div class="row w-100 m-0">
+          <div class="col-12">
+            <div class="scan-QR-boxes">
+              <div class="QRBox-content ribbon-txt-color d-flex align-items-center position-relative">
+                <p class="para">Scan or Click to give</p>
+                <img  [src]="campaign?.qrcode_url" (click)="getQRCodeURL(campaign)"
+                  class="img-fuild scanQRImageShow topFeatures-icon-images p-2 scanQrcodeImage" alt="Scan QR" />
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+  <!-- Default Header -->
+
+  <!-- Single Board Header -->
+  <div class="single-board-header" *ngIf="personalizationSettings?.selected_page_layout === 'Single Board'">
+    <!-- Hero Section -->
+    <section class="features-hero-section hero-section-bg-color singleHeader pt-lg-5 pt-md-5 pt-sm-5 pt-5 pb-lg-5 pb-md-5 pb-sm-5 pb-4">
+      <article class="container-new topheader-feature-relative" data-aos="fade-up" data-aos-offset="0"
+                  data-aos-anchor=".features-hero-section">
+        <div class="row w-100 m-0">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-12 align-self-center">
+            <div class="features-content position-relative ">
+              <span class="channel-organization-name banner-txt-color" *ngIf="campaignsData?.organization_display_name?.trim()">{{campaignsData?.organization_display_name}}</span>
+              <h1 class="banner-title banner-txt-color mb-0" >{{ campaignsData?.account_type == 'user' ? campaign?.campaign : 'Campaigns' }}</h1>
+            </div>
+          </div>
+          <!-- Col End -->
+
+          <div class="col-lg-6 col-md-6 col-sm-12 col-12 align-self-center">
+            <div class="QRBox-content ribbon-txt-color d-flex position-relative justify-content-lg-end justify-content-md-end justify-content-sm-start justify-content-start">
+              <div class="QRCodeBoxNew text-lg-center text-md-center text-sm-start text-start ms-lg-auto ms-md-auto ms-sm-0 ms-0 my-3">
+                <img  [src]="campaign?.qrcode_url" (click)="getQRCodeURL(campaign)"
+                  class="img-fuild rounded-3 p-1 bg-white position-relative" alt="Scan QR" />
+
+                <span class="fw-medium fs-6 mb-0 mt-2 text-white d-block">Scan or Click to give</span>
+              </div>
+
+            </div>
+          </div>
+          <!-- Col End -->
+
+        </div>
+      </article>
+    </section>
+    <!-- /Hero QR Section -->
+
+  </div>
+  <!-- Single Board Header End -->
+
+   <!-- Center Board Header -->
+  <div class="center-board-header" *ngIf="personalizationSettings?.selected_page_layout === 'Center Board'">
+    <!-- Hero Section -->
+    <section class="features-hero-section hero-section-bg-color singleHeader py-lg-5 py-md-5 py-sm-5 py-5">
+      <article class="container-new topheader-feature-relative py-lg-3 py-md-3 py-sm-0 py-0">
+        <div class="row w-100 m-0">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+            <div class="features-content position-relative ">
+              <span class="channel-organization-name banner-txt-color text-center" *ngIf="campaignsData?.organization_display_name?.trim()">{{campaignsData?.organization_display_name}}</span>
+              <h1 class="banner-title text-center banner-txt-color mb-0" data-aos="fade-up" data-aos-offset="0"
+                  data-aos-anchor=".features-hero-section">{{ campaignsData?.account_type == 'user' ? campaign?.campaign : 'Campaigns' }}</h1>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- /Hero QR Section -->
+    <section class="scan-QR-code-section ribbon-bg-color">
+      <article class="container">
+        <div class="row w-100 m-0">
+          <div class="col-12">
+            <div class="scan-QR-boxes">
+              <div class="QRBox-content ribbon-txt-color d-flex align-items-center position-relative mx-auto" style="max-width: 340px;">
+                <p class="para">Scan or Click to give</p>
+                <img  [src]="campaign?.qrcode_url" (click)="getQRCodeURL(campaign)"
+                    class="img-fuild scanQRImageShow topFeatures-icon-images p-2 scanQrcodeImage" alt="Scan QR" />
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </div>
+  <!-- Center Board Header End -->
+
+  <!-- Right split Header -->
+  <div class="right-split-header" *ngIf="personalizationSettings?.selected_page_layout === 'Right Board'">
+    <!-- Hero Section -->
+    <section class="features-hero-section hero-section-bg-color singleHeader pb-0 pt-0 px-0">
+      <article class="container-new topheader-feature-relative" data-aos="fade-up" data-aos-offset="0"
+                  data-aos-anchor=".features-hero-section">
+        <div class="row w-100 m-0">
+          <div class="col-lg-6 col-md-6 col-sm-6 col-6 align-self-center">
+            <div class="features-content position-relative ">
+              <span class="channel-organization-name banner-txt-color" *ngIf="campaignsData?.organization_display_name?.trim()">{{campaignsData?.organization_display_name}}</span>
+              <h1 class="banner-title banner-txt-color mb-0 text-start" >{{ campaignsData?.account_type == 'user' ? campaign?.campaign : 'Campaigns' }}</h1>
+            </div>
+          </div>
+          <!-- Col End -->
+
+          <div class="col-lg-6 col-md-6 col-sm-6 col-6 align-self-center">
+            <div class="QRBox-content d-flex position-relative justify-content-lg-end justify-content-md-end justify-content-sm-center justify-content-center">
+              <div class="QRCodeBoxNew rightsplitheader_qr text-lg-center text-md-center text-sm-start text-start ms-lg-auto ms-md-auto ms-sm-0 ms-0 py-5">
+                <div class="dividerSplit"></div>
+                <div class="divBoxQR_flat bg-white p-2 rounded-2 position-relative">
+                  <img  [src]="campaign?.qrcode_url" (click)="getQRCodeURL(campaign)"
+                  class="img-fuild bg-white position-relative scannerplus" alt="Scan QR" />
+
+                  <span class="fw-medium fs-10 mb-0 mt-1 text-dark d-lg-block d-md-block d-sm-none d-none position-relative">Scan or Click to give</span>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+          <!-- Col End -->
+
+        </div>
+      </article>
+    </section>
+    <!-- /Hero QR Section -->
+
+  </div>
+  <!-- Right split Header End -->
+
+  <!-- terms Section -->
+  <section class="data-section data-section-bg-color" *ngIf="campaignsData && openCampaignsData.length > 0">
+    <!-- <section class="data-section lightWihteLabel" *ngIf="campaignsData && openCampaignsData.length > 0"> -->
+    <article class="container-new">
+      <div class="row w-100 m-0">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12 px-0">
+          <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+            <section class="wl-tabs-box">
+
+              <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist"
+                  style="width: 108%;" *ngIf="!isEmbedded">
+
+                <li role="presentation">
+                  <button class="nav-link nav-tab-button w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3"
+                  [class.active]="isActive === 1" (click)="isActive = 1"
+                  id="addCampBox-tab" data-bs-toggle="tab" data-bs-target="#addCampBox"
+                          type="button" role="tab" aria-controls="addCampBox" aria-selected="true">
+                    About Campaign
+                  </button>
+                </li>
+                <li role="presentation" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                  <button class="nav-link nav-tab-button w-lg-auto w-md-auto w-sm-100 w-100 mb-lg-0 mb-md-0 mb-sm-3 mb-3"
+                  [class.active]="isActive === 2" (click)="isActive = 2"
+                  id="campaignDetailsBox-tab" data-bs-toggle="tab"
+                          data-bs-target="#campaignDetailsBox" type="button" role="tab" aria-controls="campaignDetailsBox"
+                          aria-selected="false">
+                    Campaign Details
+                  </button>
+                </li>
+                <!-- <ng-container *ngIf="campaign?.video_url?.trim()">
+                  <li (click)="showVideo(campaign?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                    <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                      <a class="playyoutubebtn">
+                        <i class="bi bi-youtube d-flex align-items-center"></i>
+                      </a>
+                    </span>
+                    <span *ngIf="showVideoFlag">
+                      <a class="imagebtn">
+                        <i class="bi bi-image d-flex align-items-center"></i>
+                      </a>
+                    </span>
+                  </li>
+                </ng-container> -->
+              </ul>
+
+              <!-- Default Raw Layout -->
+              <div class="row w-100 m-0 AllTbasContentRow p-0" *ngIf="this.campaignsData.personalization_settings.selected_content_layout === 'Default'">
+
+                <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1 px-lg-3 px-md-3 px-sm-0 px-0">
+
+                  <div class="lefthandBoardContent py-3 row w-100 m-0">
+                    <!-- Name Contents Description -->
+                    <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0"
+                         *ngIf="campaignsData?.account_type == 'organization'">
+
+                      <div class="d-flex header-card-title_wh d-flex header-card-title_wh align-items-start">
+                        <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{campaignsData?.account_type == "user" ? campaign?.owner_name : campaign?.campaign}}</h3>
+                        <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto"
+                            id="mvLTabsUpdate" role="tablist">
+
+                          <ng-container *ngIf="campaign?.video_url?.trim()">
+                            <li (click)="showVideo(campaign?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                              <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                                <a class="playyoutubebtn">
+                                  <i class="bi bi-youtube d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                              <span *ngIf="showVideoFlag">
+                                <a class="imagebtn">
+                                  <i class="bi bi-image d-flex align-items-center"></i>
+                                </a>
+                              </span>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Social Links Buttons -->
+                    <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                      <div class="position-relative mb-3">
+                        <!-- <iframe id="iframe" [src]="faceBookLikeUrl | safe" width="80" height="30"
+                          style="position: absolute; top: 0; left: 0; border: none; overflow: hidden;" scrolling="no"
+                          frameborder="0" allowTransparency="true"
+                          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe> -->
+                        <!-- <div *ngIf="this.status !== 'connected'" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent;"
+                        (click)="likeButton()"></div> -->
+                        <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                style="border: none; overflow: hidden;display: none;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        </iframe>
+                      </div>
+                      <a (click)="openShareDialogue()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-facebook"></i>
+                      </a>
+                      <a (click)="instagramUrlShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-instagram"></i>
+                      </a>
+                      <a (click)="threadShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-threads"></i>
+                      </a>
+                      <a (click)="twitterShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-twitter-x"></i>
+                      </a>
+                      <a (click)="whatsappShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-whatsapp"></i>
+                      </a>
+                      <a (click)="emailUrl()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-envelope-fill"></i>
+                      </a>
+                      <a (click)="tiktokShare()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                      </a>
+                      <a (click)="nextdoorShare()"
+                         class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                        <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" class="social-media-icon-bg-color"
+                                d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                fill-rule="evenodd" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- Tabs Sections -->
+                    <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2"
+                         id="mvTabsContent">
+                      <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                           aria-labelledby="addCampBox-tab">
+                        <div class="campBoxContent">
+
+                          <div class="row m-0 w-100 py-2">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                              <p class="blogTags mb-1 blue-txt">
+                                <span class="me-1">
+                                  {{campaign?.tagline}}
+                                </span>
+                              </p>
+                              <p class="sub-para pb-0 pt-2 mb-0">
+                                <!--{{ (campaign?.description.length>firstCount) ? (campaign?.description |
+                                slice:0:counter)+'..':(campaign?.description) }}
+                                <span class="readTxt" *ngIf="(campaign?.description.length>firstCount)" (click)="toggleSkil()">
+                                  {{showTxt}}
+                                </span>-->
+                                <ng-container *ngIf="isCampaignReadMoreRefresh">
+                                  <app-read-more *ngIf="campaign?.description" [content]="campaign?.description" [limit]="1000" [completeWords]="true"> </app-read-more>
+                                </ng-container>
+
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tab-pane fade campaignDetailsView my-2" id="campaignDetailsBox" role="tabpanel"
+                           aria-labelledby="campaignDetailsBox-tab">
+                        <ul class="nav nav-tabs WlDetailsTabsButns pb-0" id="WlDetailsTabs" role="tablist">
+                          <!-- <li role="presentation">
+                              <button class="nav-link active" id="WLgeneral-tab" data-bs-toggle="tab" data-bs-target="#WLgeneral" type="button" role="tab" aria-controls="WLgeneral" aria-selected="true">General Information</button>
+                          </li> -->
+                          <li role="presentation">
+                            <button class="nav-link active" id="gifts-tab" data-bs-toggle="tab"
+                                    data-bs-target="#WLgifts" type="button" role="tab" aria-controls="WLgifts"
+                                    aria-selected="true">
+                              Recent Gifts
+                            </button>
+                          </li>
+                          <li role="presentation">
+                            <button class="nav-link" id="WLfundraiser-tab" data-bs-toggle="tab"
+                                    data-bs-target="#WLfundraiser" type="button" role="tab" aria-controls="WLfundraiser"
+                                    aria-selected="false">
+                              Fundraiser Update
+                            </button>
+                          </li>
+                        </ul>
+
+                        <div class="tab-content WlDetailsTabsContnt" id="WlDetailsTabsContent">
+                          <!-- General Information Tab -->
+                          <!-- <div class="tab-pane fade show active" id="WLgeneral" role="tabpanel" aria-labelledby="WLgeneral-tab">
+                              <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="text-center mb-0 p-2 voilet-bg">General <span class="light-text">Information</span></h6>
+                                  <div class="table-responsive table-shield-box">
+                                      <table class="table table-form-datalist table-borderless table-row mb-0">
+                                          <thead class="main-table-header">
+                                              <tr>
+                                                  <th>Name</th>
+                                                  <th>Start Date</th>
+                                                  <th>Status</th>
+                                                  <th>End Date</th>
+                                              </tr>
+                                          </thead>
+                                          <tbody class="main-table-body">
+                                              <tr>
+                                                  <td>{{campaign?.campaign.trim() == ''?
+                                                      campaign?.owner_display_name : campaign?.campaign}}</td>
+                                                  <td>{{campaign?.start_date == "01/01/0001" ? "None" :
+                                                      campaign?.start_date | date:'MM/dd/yyyy'}}</td>
+                                                  <td>{{campaign?.status | titlecase}}</td>
+                                                  <td>{{campaign?.end_date == "01/01/0001" ? "None" :
+                                                      campaign?.end_date | date:'MM/dd/yyyy'}}</td>
+                                              </tr>
+                                          </tbody>
+                                      </table>
+                                  </div>
+                              </div>
+                          </div> -->
+                          <!-- Recent Gifts Tab -->
+                          <div class="tab-pane fade show active" id="WLgifts" role="tabpanel"
+                               aria-labelledby="WLgifts-tab">
+                            <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                              <h6 class="text-center mb-0 p-2 voilet-bg">
+                                Recent <span class="light-text">Gifts</span>
+                              </h6>
+                              <div class="table-responsive table-shield-box">
+                                <table class="table table-form-datalist table-borderless table-row mb-0">
+                                  <thead class="main-table-header">
+                                    <tr>
+                                      <th>Profile</th>
+                                      <th>Date</th>
+                                      <th>Name</th>
+                                      <th>Amount</th>
+                                      <th>Channel</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody class="main-table-body" *ngIf="!donataionData || donataionData.length == 0">
+                                    <tr>
+                                      <td colspan="5">{{isRecentGiftsLoading ? 'Loading recent gifts...' : 'No Recent gifts'}}</td>
+                                    </tr>
+                                  </tbody>
+                                  <tbody class="main-table-body" *ngFor="let donor of donataionData"
+                                         style="margin-bottom: 0;border-radius: 0;">
+                                    <tr>
+                                      <td><img  class="profile_cirle profileIcontable" [src]="donor.profileImage" ></td>
+                                      <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                      <td>{{donor.donorName}}</td>
+                                      <td>{{donor?.amount | currency:'USD' }}</td>
+                                      <td class="text-capitalize">{{donor.donationType}}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Fundraiser Update Tab -->
+                          <div class="tab-pane fade" id="WLfundraiser" role="tabpanel"
+                               aria-labelledby="WLfundraiser-tab">
+                            <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                              <h6 class="text-center mb-0 p-2 voilet-bg">
+                                Fundraiser <span class="light-text">Update</span>
+                              </h6>
+                              <div class="table-responsive">
+                                <table class="table table-form-datalist table-borderless table-row mb-0">
+                                  <thead class="main-table-header">
+                                    <tr>
+                                      <th>Date</th>
+                                      <th>Name</th>
+                                      <th>Description</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody class="main-table-body"
+                                         *ngIf="!campaignUpdatesData || campaignUpdatesData.length == 0">
+                                    <tr>
+                                      <td colspan="3">
+                                        {{isCampaignUpdateLoading ? 'Loading campaign updates...' : 'No campaign updates available'}}
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                  <tbody class="main-table-body wordWrapBody" *ngFor="let update of campaignUpdatesData">
+                                    <tr>
+                                      <td>{{update?.create_date | date: 'MM/dd/yyyy'}}</td>
+                                      <td>{{update.name}}</td>
+                                      <td>
+                                        <app-read-more [content]="update.description" [limit]="30"
+                                                       [completeWords]="true">
+                                        </app-read-more>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                  <div class="image-content-right-sides position-relative">
+                    <div class="row w-100 m-0">
+                      <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                        <div class="iframeVideoMW position-relative" *ngIf="showVideoFlag && campaign.video_url != ''">
+                          <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                        </div>
+                        <div class="iframeVideoMW position-relative" *ngIf="!showVideoFlag">
+                          <img  class="defaultViewBigTileImg--box img-bg" [src]="campaign?.image_url">
+                        </div>
+                      </div>
+                      <div class="col-12 p-0 order-lg-1 order-md-1 order-sm-0 order-0">
+                        <!-- Slide Action Button -->
+                        <div class="side-action-wl topslideractionBtn d-flex flex-wrap align-items-center justify-content-center">
+
+                          <a (click)="getQRCodeURL(campaign)" class="btn custom-btn"  *ngIf="this.campaign.call_to_action_buttons.give_now">
+                            <i class="bi bi-heart-half me-2"></i> <span>Give Now</span>
+                          </a>
+                          <a (click)="redirectToRecuringsetup(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.recurring_donation">
+                            <span>Recurring Donation</span>
+                          </a>
+                          <a (click)="redirectToFutureDonation(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.pledge_future_donation">
+                            <span>Pledge Future Donation</span>
+                          </a>
+                          <a (click)="redirectToSponsor(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.sponsor">
+                            <span>Sponsor</span>
+                          </a>
+
+                        </div>
+                        <!-- slider action button end -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Default Raw Layout End -->
+
+              <!-- Right-Split Card Layout-->
+              <div class="row m-0 asymLayout right-split-layout py-3" *ngIf="this.campaignsData.personalization_settings.selected_content_layout === 'Right-Split'">
+
+                <div class="col-lg-7 col-md-12 col-sm-12 col-12 leftColBox">
+                    <div class="imgandActionButton position-relative">
+
+                      <div class="imgBox"  *ngIf="!showVideoFlag">
+                        <img  [src]="campaign?.image_url" class="defaultViewBigTileImg--box cutoff_UpdateImage img-bg"/>
+                      </div>
+
+                      <div class="iframeVideo" *ngIf="showVideoFlag && campaign.video_url != ''">
+                        <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                      </div>
+                      <div class="actionBtnSliderOptions">
+                        <span class="blureffectLeft p-0" [ngStyle]="getAccentBackgroundGdentColor()"></span>
+                        <div class="side-action-wl topslideractionBtn nowrapmd d-flex flex-wrap align-items-center mt-2">
+
+                          <a (click)="getQRCodeURL(campaign)" class="btn custom-btn"  *ngIf="this.campaign.call_to_action_buttons.give_now">
+                            <i class="bi bi-heart-half me-2"></i> <span>Give Now</span>
+                          </a>
+                          <a (click)="redirectToRecuringsetup(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.recurring_donation">
+                            <span>Recurring Donation</span>
+                          </a>
+                          <a (click)="redirectToFutureDonation(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.pledge_future_donation">
+                            <span>Pledge Future Donation</span>
+                          </a>
+                          <a (click)="redirectToSponsor(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.sponsor">
+                            <span>Sponsor</span>
+                          </a>
+
+                        </div>
+                        <span class="blureffectRight p-0" [ngStyle]="getAccentBackgroundGdentColor()"></span>
+                      </div>
+
+                    </div>
+                    <!-- Left All Items End -->
+                </div>
+                <!--/Left Img Box side -->
+
+                <div class="col-lg-5 col-md-12 col-sm-12 col-12 RightColBox">
+                  <div class="asymTextBox position-relative">
+                      <div class="allTextShowContent p-3" *ngIf="campaignsData?.account_type == 'organization'">
+                        <div class="cardTitleAndPlayButton">
+                            <h2 class="biggerCardTitle_heading">{{campaignsData?.account_type == "user" ? campaign?.owner_name : campaign?.campaign}}</h2>
+                            <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto"
+                            id="mvLTabsUpdate" role="tablist">
+
+                            <ng-container *ngIf="campaign?.video_url?.trim()">
+                              <li (click)="showVideo(campaign?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                                <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                                  <a class="playyoutubebtn">
+                                    <i class="bi bi-youtube d-flex align-items-center"></i>
+                                  </a>
+                                </span>
+                                <span *ngIf="showVideoFlag">
+                                  <a class="imagebtn">
+                                    <i class="bi bi-image-fill d-flex align-items-center"></i>
+                                  </a>
+                                </span>
+                              </li>
+                            </ng-container>
+                          </ul>
+                        </div>
+                        <div class="tab-content">
+                          <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                           aria-labelledby="addCampBox-tab">
+                            <h3 class="asymtagline quoteform my-2" [ngStyle]="getQuortBackgroundColor()">{{campaign?.tagline}}</h3>
+                            <div class="sub-para asympara pb-0 pt-2 mb-0">
+                              <ng-container *ngIf="isCampaignReadMoreRefresh">
+                                <app-read-more *ngIf="campaign?.description" [content]="campaign?.description" [limit]="500" [completeWords]="true"> </app-read-more>
+                              </ng-container>
+                            </div>
+                          </div>
+                          <!-- About Camp Tab View -->
+                          <div class="tab-pane fade my-2" id="campaignDetailsBox" role="tabpanel"
+                           aria-labelledby="campaignDetailsBox-tab">
+                              <ul class="nav nav-tabs asyundertabs pb-0" id="WlDetailsTabs" role="tablist">
+
+                              <li role="presentation">
+                                <button class="nav-link active" id="gifts-tab" data-bs-toggle="tab"
+                                        data-bs-target="#WLgifts" type="button" role="tab" aria-controls="WLgifts"
+                                        aria-selected="true">
+                                  Recent Gifts
+                                </button>
+                              </li>
+                              <li role="presentation">
+                                <button class="nav-link" id="WLfundraiser-tab" data-bs-toggle="tab"
+                                        data-bs-target="#WLfundraiser" type="button" role="tab" aria-controls="WLfundraiser"
+                                        aria-selected="false">
+                                  Fundraiser Update
+                                </button>
+                              </li>
+                            </ul>
+
+                            <div class="tab-content WlDetailsTabsContnt" id="WlDetailsTabsContent">
+                              <!-- General Information Tab -->
+
+                              <!-- Recent Gifts Tab -->
+                              <div class="tab-pane fade show active" id="WLgifts" role="tabpanel"
+                                  aria-labelledby="WLgifts-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="underTabTitle">
+                                    Recent Gifts
+                                  </h6>
+                                  <div class="table-responsive table-shield-box asymtable-shield-box">
+                                    <table class="table table-form-datalist table-borderless table-row mb-0">
+                                      <thead class="main-table-header">
+                                        <tr>
+                                          <th>Profile</th>
+                                          <th>Date</th>
+                                          <th>Name</th>
+                                          <th>Amount</th>
+                                          <th>Channel</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody class="main-table-body">
+                                        <tr *ngIf="!donataionData || donataionData.length == 0">
+                                          <td colspan="5">{{isRecentGiftsLoading ? 'Loading recent gifts...' : 'No Recent gifts'}}</td>
+                                        </tr>
+
+                                        <tr *ngFor="let donor of donataionData">
+                                          <td><img  class="profile_cirle profileIcontable" [src]="donor.profileImage"></td>
+                                          <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                          <td>{{donor.donorName}}</td>
+                                          <td>{{donor?.amount | currency:'USD' }}</td>
+                                          <td class="text-capitalize">{{donor.donationType}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Fundraiser Update Tab -->
+                              <div class="tab-pane fade" id="WLfundraiser" role="tabpanel"
+                                  aria-labelledby="WLfundraiser-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="underTabTitle">
+                                    Fundraiser Update
+                                  </h6>
+                                  <div class="table-responsive">
+                                    <table class="table table-form-datalist table-borderless table-row mb-0">
+                                      <thead class="main-table-header">
+                                        <tr>
+                                          <th>Date</th>
+                                          <th>Name</th>
+                                          <th>Description</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody class="main-table-body"
+                                            *ngIf="!campaignUpdatesData || campaignUpdatesData.length == 0">
+                                        <tr>
+                                          <td colspan="3">
+                                            {{isCampaignUpdateLoading ? 'Loading campaign updates...' : 'No campaign updates available'}}
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                      <tbody class="main-table-body wordWrapBody" *ngFor="let update of campaignUpdatesData">
+                                        <tr>
+                                          <td>{{update?.create_date | date: 'MM/dd/yyyy'}}</td>
+                                          <td>{{update.name}}</td>
+                                          <td>
+                                            <app-read-more [content]="update.description" [limit]="30"
+                                                          [completeWords]="true">
+                                            </app-read-more>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <div class="Asy_socialIconsBottom">
+                        <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                          <div class="position-relative mb-3">
+
+                            <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                    style="border: none; overflow: hidden;display: none;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                            </iframe>
+                          </div>
+                          <a (click)="openShareDialogue()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-facebook"></i>
+                          </a>
+                          <a (click)="instagramUrlShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-instagram"></i>
+                          </a>
+                          <a (click)="threadShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-threads"></i>
+                          </a>
+                          <a (click)="twitterShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-twitter-x"></i>
+                          </a>
+                          <a (click)="whatsappShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-whatsapp"></i>
+                          </a>
+                          <a (click)="emailUrl()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-envelope-fill"></i>
+                          </a>
+                          <a (click)="tiktokShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-tiktok"></i>
+                          </a>
+                          <a (click)="nextdoorShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"
+                                class=" ">
+                              <path clip-rule="evenodd"
+                                    d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                    [ngStyle]="getSocialMediaIconBackgroundColor()" fill-rule="evenodd" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+                <!--/Right Text Box side -->
+
+              </div>
+              <!-- Right-Split Card Layout End -->
+
+              <!-- Left-Split Card Layout-->
+              <div class="row m-0 asymLayout left-split-layout py-3" *ngIf="this.campaignsData.personalization_settings.selected_content_layout === 'Left-Split'">
+
+                <div class="col-lg-7 col-md-12 col-sm-12 col-12 leftColBox order-lg-1 order-md-0 order-sm-0 order-0">
+                    <div class="imgandActionButton position-relative">
+                      <div class="Asy_socialIconsBottom abs_social_links" [ngClass]="isSocialOpen ? 'openoneSlide' : ''">
+                        <!-- Close Button -->
+                        <button class="hideSocialbtns"  (click)="toggleSocial()">
+                          <i [ngClass]="isSocialOpen ? 'bi-x-octagon-fill' : 'bi-share-fill'"></i>
+                        </button>
+                        <div *ngIf="isSocialOpen" class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                          <div class="position-relative mb-3">
+
+                            <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                    style="border: none; overflow: hidden;display: none;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                            </iframe>
+                          </div>
+                          <a (click)="openShareDialogue()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-facebook"></i>
+                          </a>
+                          <a (click)="instagramUrlShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-instagram"></i>
+                          </a>
+                          <a (click)="threadShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-threads"></i>
+                          </a>
+                          <a (click)="twitterShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-twitter-x"></i>
+                          </a>
+                          <a (click)="whatsappShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-whatsapp"></i>
+                          </a>
+                          <a (click)="emailUrl()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-envelope-fill"></i>
+                          </a>
+                          <a (click)="tiktokShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-tiktok"></i>
+                          </a>
+                          <a (click)="nextdoorShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"
+                                class=" ">
+                              <path clip-rule="evenodd"
+                                    d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                    [ngStyle]="getSocialMediaIconBackgroundColor()" fill-rule="evenodd" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                      <ng-container *ngIf="campaign?.video_url?.trim()">
+                      <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto abs_icon_youtube_rsl"
+                            id="mvLTabsUpdate" role="tablist">
+
+
+                              <li (click)="showVideo(campaign?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                                <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                                  <a class="playyoutubebtn">
+                                    <i class="bi bi-youtube d-flex align-items-center"></i>
+                                  </a>
+                                </span>
+                                <span *ngIf="showVideoFlag">
+                                  <a class="imagebtn">
+                                    <i class="bi bi-image-fill d-flex align-items-center"></i>
+                                  </a>
+                                </span>
+                              </li>
+
+                            </ul>
+                            </ng-container>
+                      <div class="imgBox"  *ngIf="!showVideoFlag">
+                        <img  [src]="campaign?.image_url" class="defaultViewBigTileImg--box cutoff_UpdateImage img-bg"/>
+                      </div>
+
+                      <div class="iframeVideo" *ngIf="showVideoFlag && campaign.video_url != ''">
+                        <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                      </div>
+                      <div class="actionBtnSliderOptions">
+                        <span class="blureffectLeft p-0" [ngStyle]="getAccentBackgroundGdentColor()"></span>
+                        <div class="side-action-wl topslideractionBtn leftAutoButton nowrapmd d-flex flex-wrap align-items-center mt-lg-0 mt-md-0 mt-sm-2 mt-2">
+
+                          <a (click)="getQRCodeURL(campaign)" class="btn custom-btn"  *ngIf="this.campaign.call_to_action_buttons.give_now">
+                            <i class="bi bi-heart-half me-2"></i> <span>Give Now</span>
+                          </a>
+                          <a (click)="redirectToRecuringsetup(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.recurring_donation">
+                            <span>Recurring Donation</span>
+                          </a>
+                          <a (click)="redirectToFutureDonation(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.pledge_future_donation">
+                            <span>Pledge Future Donation</span>
+                          </a>
+                          <a (click)="redirectToSponsor(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.sponsor">
+                            <span>Sponsor</span>
+                          </a>
+
+                        </div>
+                        <span class="blureffectRight p-0" [ngStyle]="getAccentBackgroundGdentColor()"></span>
+                      </div>
+
+                    </div>
+                    <!-- Left All Items End -->
+                </div>
+                <!--/Left Img Box side -->
+
+                <div class="col-lg-5 col-md-12 col-sm-12 col-12 RightColBox order-lg-0 order-md-1 order-sm-1 order-1">
+                  <div class="asymTextBox position-relative leftSplitBox">
+                      <div class="allTextShowContent p-3" *ngIf="campaignsData?.account_type == 'organization'">
+                        <div class="cardTitleAndPlayButton">
+                            <h2 class="biggerCardTitle_heading">{{campaignsData?.account_type == "user" ? campaign?.owner_name : campaign?.campaign}}</h2>
+
+                        </div>
+                        <div class="tab-content">
+                          <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                           aria-labelledby="addCampBox-tab">
+                            <h3 class="h4 asymtagline quoteform my-2" [ngStyle]="getTaglineStyleColor()">{{campaign?.tagline}}</h3>
+                            <div class="sub-para asympara pb-0 pt-2 mb-0">
+                              <ng-container *ngIf="isCampaignReadMoreRefresh">
+                                <app-read-more *ngIf="campaign?.description" [content]="campaign?.description" [limit]="800" [completeWords]="true"> </app-read-more>
+                              </ng-container>
+                            </div>
+                          </div>
+                          <!-- About Camp Tab View -->
+                          <div class="tab-pane fade my-2 leftSplitBoxDetails" id="campaignDetailsBox" role="tabpanel"
+                           aria-labelledby="campaignDetailsBox-tab">
+                              <ul class="nav nav-tabs asyundertabs pb-0" id="WlDetailsTabs" role="tablist">
+
+                              <li role="presentation">
+                                <button class="nav-link active" id="gifts-tab" data-bs-toggle="tab"
+                                        data-bs-target="#WLgifts" type="button" role="tab" aria-controls="WLgifts"
+                                        aria-selected="true">
+                                  Recent Gifts
+                                </button>
+                              </li>
+                              <li role="presentation">
+                                <button class="nav-link" id="WLfundraiser-tab" data-bs-toggle="tab"
+                                        data-bs-target="#WLfundraiser" type="button" role="tab" aria-controls="WLfundraiser"
+                                        aria-selected="false">
+                                  Fundraiser Update
+                                </button>
+                              </li>
+                            </ul>
+
+                            <div class="tab-content WlDetailsTabsContnt" id="WlDetailsTabsContent">
+                              <!-- General Information Tab -->
+
+                              <!-- Recent Gifts Tab -->
+                              <div class="tab-pane fade show active" id="WLgifts" role="tabpanel"
+                                  aria-labelledby="WLgifts-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="underTabTitle">
+                                    Recent Gifts
+                                  </h6>
+                                  <div class="table-responsive table-shield-box asymtable-shield-box">
+                                    <table class="table table-form-datalist table-borderless table-row mb-0">
+                                      <thead class="main-table-header">
+                                        <tr>
+                                          <th>Profile</th>
+                                          <th>Date</th>
+                                          <th>Name</th>
+                                          <th>Amount</th>
+                                          <th>Channel</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody class="main-table-body">
+                                        <tr *ngIf="!donataionData || donataionData.length == 0">
+                                          <td colspan="5">{{isRecentGiftsLoading ? 'Loading recent gifts...' : 'No Recent gifts'}}</td>
+                                        </tr>
+
+                                        <tr *ngFor="let donor of donataionData">
+                                          <td><img  class="profile_cirle profileIcontable" [src]="donor.profileImage"></td>
+                                          <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                          <td>{{donor.donorName}}</td>
+                                          <td>{{donor?.amount | currency:'USD' }}</td>
+                                          <td class="text-capitalize">{{donor.donationType}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Fundraiser Update Tab -->
+                              <div class="tab-pane fade" id="WLfundraiser" role="tabpanel"
+                                  aria-labelledby="WLfundraiser-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="underTabTitle">
+                                    Fundraiser Update
+                                  </h6>
+                                  <div class="table-responsive">
+                                    <table class="table table-form-datalist table-borderless table-row mb-0">
+                                      <thead class="main-table-header">
+                                        <tr>
+                                          <th>Date</th>
+                                          <th>Name</th>
+                                          <th>Description</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody class="main-table-body"
+                                            *ngIf="!campaignUpdatesData || campaignUpdatesData.length == 0">
+                                        <tr>
+                                          <td colspan="3">
+                                            {{isCampaignUpdateLoading ? 'Loading campaign updates...' : 'No campaign updates available'}}
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                      <tbody class="main-table-body wordWrapBody" *ngFor="let update of campaignUpdatesData">
+                                        <tr>
+                                          <td>{{update?.create_date | date: 'MM/dd/yyyy'}}</td>
+                                          <td>{{update.name}}</td>
+                                          <td>
+                                            <app-read-more [content]="update.description" [limit]="30"
+                                                          [completeWords]="true">
+                                            </app-read-more>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+
+
+                  </div>
+                </div>
+                <!--/Right Text Box side -->
+
+              </div>
+              <!-- Left-Split Card Layout End -->
+
+              <!-- Hero-split Card Layout-->
+              <div class="row m-0 asymLayout left-split-layout hero-split-card py-3 asymTextBox" *ngIf="this.campaignsData.personalization_settings.selected_content_layout === 'Hero'">
+
+                <div class="col-lg-6 col-md-12 col-sm-12 col-12 leftColBox">
+                    <div class="imgandActionButton position-relative">
+                      <div class="Asy_socialIconsBottom abs_social_links" [ngClass]="isSocialOpen ? 'openoneSlide' : ''">
+                        <!-- Close Button -->
+                        <button class="hideSocialbtns"  (click)="toggleSocial()">
+                          <i [ngClass]="isSocialOpen ? 'bi-x-octagon-fill' : 'bi-share-fill'"></i>
+                        </button>
+                        <div *ngIf="isSocialOpen" class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                          <div class="position-relative mb-3">
+
+                            <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                                    style="border: none; overflow: hidden;display: none;" scrolling="no" frameborder="0" allowfullscreen="true"
+                                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                            </iframe>
+                          </div>
+                          <a (click)="openShareDialogue()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-facebook"></i>
+                          </a>
+                          <a (click)="instagramUrlShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-instagram"></i>
+                          </a>
+                          <a (click)="threadShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-threads"></i>
+                          </a>
+                          <a (click)="twitterShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-twitter-x"></i>
+                          </a>
+                          <a (click)="whatsappShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-whatsapp"></i>
+                          </a>
+                          <a (click)="emailUrl()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-envelope-fill"></i>
+                          </a>
+                          <a (click)="tiktokShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <i class="bi bi-tiktok"></i>
+                          </a>
+                          <a (click)="nextdoorShare()"
+                            class="btn socialBtnsLinks custom-btn py-1 px-2 me-lg-1 me-md-1 me-sm-2 me-0" [ngStyle]="getSocialMediaIconBackgroundColor()">
+                            <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"
+                                class="">
+                              <path clip-rule="evenodd"
+                                    d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                                    [ngStyle]="getSocialMediaIconBackgroundColor()" fill-rule="evenodd" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                      <ng-container *ngIf="campaign?.video_url?.trim()">
+                        <ul class="nav nav-tabs mvTabsList align-items-center mb-0 ms-auto abs_icon_youtube_rsl"
+                            id="mvLTabsUpdate" role="tablist">
+
+
+                              <li (click)="showVideo(campaign?.video_url)" class="mx-lg-2 mx-md-1 mx-sm-0 mx-0">
+                                <span *ngIf="!showVideoFlag && campaign.video_url != ''">
+                                  <a class="playyoutubebtn">
+                                    <i class="bi bi-youtube d-flex align-items-center"></i>
+                                  </a>
+                                </span>
+                                <span *ngIf="showVideoFlag">
+                                  <a class="imagebtn">
+                                    <i class="bi bi-image-fill d-flex align-items-center"></i>
+                                  </a>
+                                </span>
+                              </li>
+
+                          </ul>
+                          </ng-container>
+                      <div class="imgBox"  *ngIf="!showVideoFlag">
+                        <img  [src]="campaign?.image_url" class="defaultViewBigTileImg--box cutoff_UpdateImage img-bg"/>
+                      </div>
+
+                      <div class="iframeVideo" *ngIf="showVideoFlag && campaign.video_url != ''">
+                        <iframe [src]="youtubeVideoUrl" width="100%" height="100%" id="iframevideocontent"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowfullscreen class="video"></iframe>
+                      </div>
+
+
+                    </div>
+                    <!-- Left All Items End -->
+                </div>
+                <!--/Left Img Box side -->
+
+                <div class="col-lg-6 col-md-12 col-sm-12 col-12 RightColBox">
+                  <div class="position-relative HeroRightSplitBox">
+                      <div class="allTextShowContent" *ngIf="campaignsData?.account_type == 'organization'">
+                        <div class="cardTitleAndPlayButton">
+                            <h2 class="biggerCardTitle_heading">{{campaignsData?.account_type == "user" ? campaign?.owner_name : campaign?.campaign}}</h2>
+
+                        </div>
+                        <div class="tab-content">
+                          <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel"
+                           aria-labelledby="addCampBox-tab">
+                            <h3 class="h4 asymtagline quoteform my-2" [ngStyle]="getTaglineStyleColor()">{{campaign?.tagline}}</h3>
+                            <div class="sub-para asympara pb-0 pt-2 mb-0">
+                              <ng-container *ngIf="isCampaignReadMoreRefresh">
+                                <app-read-more *ngIf="campaign?.description" [content]="campaign?.description" [limit]="800" [completeWords]="true"> </app-read-more>
+                              </ng-container>
+                            </div>
+                          </div>
+                          <!-- About Camp Tab View -->
+                          <div class="tab-pane fade my-2 leftSplitBoxDetails" id="campaignDetailsBox" role="tabpanel"
+                           aria-labelledby="campaignDetailsBox-tab">
+                              <ul class="nav nav-tabs asyundertabs pb-0" id="WlDetailsTabs" role="tablist">
+
+                              <li role="presentation">
+                                <button class="nav-link active" id="gifts-tab" data-bs-toggle="tab"
+                                        data-bs-target="#WLgifts" type="button" role="tab" aria-controls="WLgifts"
+                                        aria-selected="true">
+                                  Recent Gifts
+                                </button>
+                              </li>
+                              <li role="presentation">
+                                <button class="nav-link" id="WLfundraiser-tab" data-bs-toggle="tab"
+                                        data-bs-target="#WLfundraiser" type="button" role="tab" aria-controls="WLfundraiser"
+                                        aria-selected="false">
+                                  Fundraiser Update
+                                </button>
+                              </li>
+                            </ul>
+
+                            <div class="tab-content WlDetailsTabsContnt" id="WlDetailsTabsContent">
+                              <!-- General Information Tab -->
+
+                              <!-- Recent Gifts Tab -->
+                              <div class="tab-pane fade show active" id="WLgifts" role="tabpanel"
+                                  aria-labelledby="WLgifts-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="underTabTitle">
+                                    Recent Gifts
+                                  </h6>
+                                  <div class="table-responsive table-shield-box asymtable-shield-box">
+                                    <table class="table table-form-datalist table-borderless table-row mb-0">
+                                      <thead class="main-table-header">
+                                        <tr>
+                                          <th>Profile</th>
+                                          <th>Date</th>
+                                          <th>Name</th>
+                                          <th>Amount</th>
+                                          <th>Channel</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody class="main-table-body">
+                                        <tr *ngIf="!donataionData || donataionData.length == 0">
+                                          <td colspan="5">{{isRecentGiftsLoading ? 'Loading recent gifts...' : 'No Recent gifts'}}</td>
+                                        </tr>
+
+                                        <tr *ngFor="let donor of donataionData">
+                                          <td><img  class="profile_cirle profileIcontable" [src]="donor.profileImage"></td>
+                                          <td>{{donor?.transactionDate | date: 'MM/dd/yyyy'}}</td>
+                                          <td>{{donor.donorName}}</td>
+                                          <td>{{donor?.amount | currency:'USD' }}</td>
+                                          <td class="text-capitalize">{{donor.donationType}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Fundraiser Update Tab -->
+                              <div class="tab-pane fade" id="WLfundraiser" role="tabpanel"
+                                  aria-labelledby="WLfundraiser-tab">
+                                <div class="tabel-data p-2 table-preview-box mx-3 mt-3">
+                                  <h6 class="underTabTitle">
+                                    Fundraiser Update
+                                  </h6>
+                                  <div class="table-responsive">
+                                    <table class="table table-form-datalist table-borderless table-row mb-0">
+                                      <thead class="main-table-header">
+                                        <tr>
+                                          <th>Date</th>
+                                          <th>Name</th>
+                                          <th>Description</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody class="main-table-body"
+                                            *ngIf="!campaignUpdatesData || campaignUpdatesData.length == 0">
+                                        <tr>
+                                          <td colspan="3">
+                                            {{isCampaignUpdateLoading ? 'Loading campaign updates...' : 'No campaign updates available'}}
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                      <tbody class="main-table-body wordWrapBody" *ngFor="let update of campaignUpdatesData">
+                                        <tr>
+                                          <td>{{update?.create_date | date: 'MM/dd/yyyy'}}</td>
+                                          <td>{{update.name}}</td>
+                                          <td>
+                                            <app-read-more [content]="update.description" [limit]="30"
+                                                          [completeWords]="true">
+                                            </app-read-more>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                           <div class="actionBtnSliderOptions position-relative static-action-buttons-one">
+                              <span class="blureffectLeft p-0" [ngStyle]="getAccentBackgroundGdentColor()"></span>
+                              <div class="side-action-wl topslideractionBtn leftAutoButton nowrapmd d-flex flex-wrap align-items-center mt-2 position-relative">
+
+                                <a (click)="getQRCodeURL(campaign)" class="btn custom-btn"  *ngIf="this.campaign.call_to_action_buttons.give_now">
+                                  <i class="bi bi-heart-half me-2"></i> <span>Give Now</span>
+                                </a>
+                                <a (click)="redirectToRecuringsetup(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.recurring_donation">
+                                  <span>Recurring Donation</span>
+                                </a>
+                                <a (click)="redirectToFutureDonation(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.pledge_future_donation">
+                                  <span>Pledge Future Donation</span>
+                                </a>
+                                <a (click)="redirectToSponsor(campaign?.owner_id, campaign?.qrcode_id)" class="btn custom-btn" *ngIf="this.campaign.call_to_action_buttons.sponsor">
+                                  <span>Sponsor</span>
+                                </a>
+
+                              </div>
+                              <span class="blureffectRight p-0" [ngStyle]="getAccentBackgroundGdentColor()"></span>
+                            </div>
+                        </div>
+
+                      </div>
+
+
+                  </div>
+                </div>
+                <!--/Right Text Box side -->
+
+              </div>
+              <!-- Hero-split Card Layout End -->
+
+
+            </section>
+          </div>
+        </div>
+        <!-- Top View Clip -->
+
+      </div>
+    </article>
+  </section>
+  <!-- /terms Section -->
+
+  <!-- Video and Images -->
+  <section class="data-section list-title-bg-color" *ngIf="(openCampaignsData?.length > 1 || showVideosSection || showImagesSection) && !isEmbedded">
+    <article class="container-new psm-0">
+      <div class="row w-100 m-0">
+        <div class="col-12 psm-0" *ngIf="openCampaignsData?.length > 1">
+          <div class="slider-imagesandVideo mt-4">
+            <h5 class="sub-title text-white lineText mb-4"><span class="list-header-txt-color">Other Ways to Support Us</span></h5>
+
+            <!-- Customer Slider Start -->
+            <div class=" custom-slider-horizontal">
+              <ngx-slick-carousel class="carousel" #slickModal #galleryOne="slick-carousel" [config]="campaignconfig">
+                <div ngxSlickItem
+                     *ngFor="let item of openCampaignsData || campaignsData?.individual_campaigns; let i = index"
+                     class="slide">
+                  <ng-container *ngIf="item.show_campaign">
+                    <div class="ar-wl-card cardBlogsTile bg-white p-3" [attr.data-index]="i"
+                         [ngClass]="{'selected-card': campaign?.qrcode_id === item.qrcode_id}"
+                         (click)="onRowSelected(item)">
+                      <div class="wl-card-content">
+                        <h5 class="card-name">{{ item?.campaign }}</h5>
+                      </div>
+                      <div class="view-img-progressbar position-relative">
+                        <div class="wl-img-card">
+                          <img  [src]="item?.image_url" class="img-fluid wlImg" alt="card image" />
+                        </div>
+                        <div class="progressorBox" *ngIf="item.show_details == true">
+                          <div class="progressTab mt-1 dn-progressTab position-relative mb-0"
+                               *ngIf="item.has_target_goal == true">
+                            <span class="startValue">0%</span>
+                            <span class="finalValue">100%</span>
+                            <div class="progress">
+                              <progress [value]="item.percent_goal" role="progressbar" max="100"
+                                        class="progress-bar donateValueProgress ">{{item.percent_goal}}%</progress>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="wl-card-content d-flex align-items-center justify-content-between">
+                        <p class="light-subpara mb-2" *ngIf="item.show_details">
+                          <strong>Amount Raised:</strong>
+                          {{item.received_amount | currency:'USD'}}
+                        </p>
+                        <p class="light-subpara mb-2" *ngIf="item.show_details">
+                          <strong># of Contributions:</strong>
+                          {{item.gifts}}
+                        </p>
+                      </div>
+                      <div class="wl-card-content d-flex align-items-center justify-content-between"
+                           *ngIf="item.campaign !== 'General Fund'">
+                        <p class="light-subpara">
+                          <i class="bi bi-calendar me-1" *ngIf="item.start_date !== '01/01/0001'"></i>
+                          <span>{{item.start_date === "01/01/0001" ? "" : item.start_date | date: 'mediumDate'}}</span>
+                          <span *ngIf="item.end_date !== '01/01/0001'">
+                            <b class="mx-1">-</b><span>{{item.end_date | date:'mediumDate'}}</span>
+                          </span>
+                        </p>
+                        <p class="light-subpara"><b class="wl-status-active">{{item.show_campaign ? "Open" : "Closed" | json}}</b></p>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </ngx-slick-carousel>
+            </div>
+
+            <!--Custom Slider End -->
+          </div>
+        </div>
+
+        <div
+  class="col-12 psm-0"
+  *ngIf="showVideosSection && bulletinVideosData?.length">
+
+  <div class="slider-imagesandVideo mt-4">
+
+    <h5 class="sub-title text-white lineText">
+      <span class="list-header-txt-color">Stories & Highlights</span>
+    </h5>
+
+    <div class="custom-slider-horizontal">
+
+      <ngx-slick-carousel
+        class="carousel"
+        #videoSlider="slick-carousel"
+        [config]="videoConfig">
+
+        <div
+          ngxSlickItem
+          *ngFor="
+            let item of bulletinVideosData;
+            let i = index;
+            trackBy: trackByVideo
+          "
+          class="slide">
+
+          <div class="video-card bg-white p-3 rounded shadow-sm">
+
+            <label class="d-block mb-2 fw-semibold text-truncate">
+              {{ item.name }}
+            </label>
+
+            <div class="ratio ratio-16x9">
+
+              <iframe
+                [src]="updateAutoplay(item?.video_url_safe)"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </ngx-slick-carousel>
+
+    </div>
+
+  </div>
+
+</div>
+        <div class="col-12 psm-0" *ngIf="showImagesSection">
+
+          <div class="slider-imagesandVideo mt-5">
+
+            <h5 class="sub-title text-white lineText">
+              <span class="list-header-txt-color">Our Community In Action</span>
+            </h5>
+
+            <div class="hr-slider-form">
+
+              <div class="custom-slider-horizontal" >
+
+                <ngx-slick-carousel
+                  class="carousel"
+                  #imageSlider="slick-carousel"
+                  [config]="imageConfig"
+                  [attr.data-slider-key]="imageSliderKey">
+
+                  <div
+                    ngxSlickItem
+                    *ngFor="let item of bulletinImageData; let i = index; trackBy: trackByImage"
+                    class="slide">
+
+                    <div class="image-card bg-white p-3 rounded shadow-sm m-0">
+
+                      <div class="image-wrapper">
+
+                        <img
+                          [src]="item?.Url"
+                          [alt]="'Image ' + (i + 1)"
+                          class="img-fluid w-100"
+                          (click)="openImagePopup(item?.Url)">
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </ngx-slick-carousel>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Image Popup -->
+        <div
+          id="image-popup"
+          class="image-popup"
+          *ngIf="selectedImage"
+          (click)="closeImagePopup()">
+
+          <div
+            class="image-content"
+            (click)="$event.stopPropagation()">
+
+            <span
+              class="close-video-popupImage"
+              (click)="closeImagePopup()">
+              &times;
+            </span>
+
+            <img
+              [src]="selectedImage"
+              alt="Popup Image">
+          </div>
+
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- /Video and Images -->
+</main>
+
+</ng-template>

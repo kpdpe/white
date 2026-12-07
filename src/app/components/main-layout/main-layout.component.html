@@ -1,0 +1,3 @@
+<app-new-ui-header [eventsPresentation]="isPublicEventsPage"></app-new-ui-header>
+<router-outlet></router-outlet>
+<app-events-public-footer *ngIf="!embedded"></app-events-public-footer>

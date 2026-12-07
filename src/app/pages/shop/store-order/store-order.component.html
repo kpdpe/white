@@ -1,0 +1,120 @@
+<app-channel-order-detail channel="Stores" [loaded]="!!orderDetails" [status]="orderDetails?.status_state" [orderNumber]="orderDetails?.storefront_order_number" [email]="orderDetails?.email" [total]="orderDetails?.total_amount" [bid]="false">
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+<div class="container-new h-100" style="padding-top:5%;">
+<div class="card order mt-2 contact_col" *ngIf="orderDetails">
+    <div class="contact_box">
+      <h2>Order Details</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-success row mt-20" *ngIf="orderDetails">
+        <div class="col-lg-6 col-md-12 col-sm-12 mb-2">
+          <div class="card h-100  content order">
+            <div class="card-body">
+              <div class="user-details">
+                <!--<div class="row tracking-details my-2" *ngIf="orderDetails?.storefront_order_id">
+                  <div class="col-4"><Strong>Order ID</Strong></div>
+                  <div class="col-8">{{orderDetails?.storefront_order_id}}</div>
+                </div>-->
+                <div class="row tracking-details my-2" *ngIf="orderDetails?.storefront_order_number?.trim()">
+                  <div class="col-4"><Strong>Order Number</Strong></div>
+                  <div class="col-8">{{orderDetails?.storefront_order_number?.trim()}}</div>
+                </div>
+                <div class="row tracking-details my-2" *ngIf="orderDetails?.order_date">
+                  <div class="col-4"><Strong>Date</Strong></div>
+                  <div class="col-8">{{orderDetails?.order_date | date : 'MM/dd/yyyy'}}</div>
+                </div>
+                <div class="row tracking-details my-2" *ngIf="orderDetails?.organization && orderDetails?.organization.trim()">
+                  <div class="col-4"><Strong>Organization</Strong></div>
+                  <div class="col-8">{{orderDetails?.organization}}</div>
+                </div>
+                <app-pod-shipments [fulfillments]="orderDetails?.print_on_demand_fulfillments"></app-pod-shipments>
+                  <div class="row tracking-details my-2" *ngIf="orderDetails?.status_state">
+                  <div class="col-4"><Strong>Status</Strong></div>
+                  <div class="col-8">{{orderDetails?.status_state}}</div>
+                </div>
+                <div class="row tracking-details my-2" *ngIf="orderDetails?.address?.name && orderDetails?.address?.name.trim()">
+                  <div class="col-4"><Strong>Name</Strong></div>
+                  <div class="col-8">{{orderDetails?.address?.name}}</div>
+                </div>
+                <div class="row tracking-details my-2" *ngIf="orderDetails?.email && orderDetails?.email.trim()">
+                  <div class="col-4"><Strong>Email</Strong></div>
+                  <div class="col-8">{{orderDetails?.email}}</div>
+                </div>
+                <div class="row tracking-details my-2" *ngIf="orderDetails?.phone && orderDetails?.phone.trim()">
+                  <div class="col-4"><Strong>Phone</Strong></div>
+                  <div class="col-8"><Strong></Strong>{{orderDetails?.phone}}</div>
+                </div>
+                <div class="row tracking-details" *ngIf="orderDetails?.shippingAddress">
+                  <div class="col-4"><Strong>Shipping Address</Strong></div>
+                  <div class="col-8">{{orderDetails?.shippingAddress}}</div>
+                </div>
+                <div class="row tracking-details" *ngIf="orderDetails?.notes">
+                  <div class="col-4"><Strong>Notes</Strong></div>
+                  <div class="col-8">{{orderDetails?.notes}}</div>
+                </div>
+                <div class="row tracking-details mt-2" *ngIf="orderDetails">
+                  <div class="col-sm-12">
+                    Keep your order number to find this order or contact support.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-lg-6 col-md-12 col-sm-12 mb-2" *ngIf="orderDetails?.order_items?.length > 0">
+          <div class="card content  p-0 h-100 order">
+            <div class="card-header">
+              <h5 class="mb-0 heading">Item Details</h5>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive" *ngIf="orderDetails?.order_items?.length > 0">
+                <table class="table  table-bordered  ">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th scope="col">Item </th>
+                      <th scope="col">Qty</th>
+                      <th scope="col">Price</th>
+                      <th scope="col">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let orderItem of orderDetails?.order_items; let i=index">
+                      <td>{{i + 1}}</td>
+                      <td>
+                        <strong>{{orderItem.name}}</strong>
+                        <div *ngFor="let attribute of orderItem?.attribute_fields">
+                          <small>{{attribute.key}} : {{attribute.value}}</small>
+                        </div>
+                      </td>
+                      <td>{{orderItem.quantity}}</td>
+                      <td>{{orderItem.price | currency:'USD'}}</td>
+                      <td>{{orderItem.amount | currency:'USD'}}</td>
+                    </tr>
+                  </tbody>
+                  <thead>
+                    <tr>
+                      <th colspan="4" class="text-end">Total</th>
+                      <th>{{orderDetails?.total_amount | currency:'USD'}}</th>
+                    </tr>
+                  </thead>
+
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer contact_box">
+      <div class="col-sm-12" style="text-align: center;">
+        <a class="channel-back-action general_fund_for_info_btn general_fund_for_info_btn_1 btn" [routerLink]="common.storeNavigationData?.routerLink"
+        [queryParams]="fetchedParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</app-channel-order-detail>

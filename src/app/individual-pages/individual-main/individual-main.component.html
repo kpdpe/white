@@ -1,0 +1,32 @@
+<main class="inside-body-content" *ngIf="campaignsData">
+  <section class="features-hero-section hero-section-bg-color singleHeader py-lg-5 py-md-5 py-sm-5 py-5" *ngIf="common.campaignData && !isEmbedded">
+    <article class="container-new topheader-feature-relative">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+          <div class="features-content position-relative ">
+            <h1 class="banner-title banner-txt-color mb-0" data-aos="fade-up" data-aos-offset="0" data-aos-anchor=".features-hero-section">
+              Sponsor - {{ getDisplayName() }}
+            </h1>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- /Hero Section -->
+  <section class="scan-QR-code-section" *ngIf="!isEmbedded">
+    <article class="container-new">
+      <div class="row">
+        <div class="col-12">
+          <div class="scan-QR-boxes">
+            <!-- <div class="QRBox-content d-flex align-items-center position-relative">
+              <p class="para"></p>
+              <img  src="../../../../assets/images/Newui-image/events.webp" class="img-fuild scanQRImageShow topFeatures-icon-images p-2 scanQrcodeImage" alt="Scan QR" />
+            </div> -->
+
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <router-outlet></router-outlet>
+</main>

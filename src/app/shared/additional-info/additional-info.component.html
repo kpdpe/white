@@ -1,0 +1,205 @@
+<ng-template class="modal fade" #additionalInfoModal aria-labelledby="exampleModalLabel">
+  <div class="modal-header">
+    <h5 class="modal-title">Additional Information Required for Registration</h5>
+    <button type="button" class="btn-close" (click)="closeAdditionalInfoModal()"></button>
+  </div>
+
+  <div class="modal-body additional-form-scroll">
+    <form [formGroup]="registrationForm" (ngSubmit)="onRegistration()">
+      <div *ngFor="let field of fields" class="form-group mb-2">
+        <label [for]="normalizeName(field.label)" class="form-lable-update">
+          {{ field.label }} <span *ngIf="field.required" class="e-error">*</span>
+        </label>
+
+        <!-- <ejs-textbox class="form-control " formControlName="email" placeholder="Email"
+                            [ngClass]="{ 'is-invalid': (getContactForm().controls['email'].touched ) && getContactForm().controls['email'].errors, 'is-valid': getContactForm().controls['email'].valid }"></ejs-textbox> -->
+
+        <ejs-textbox *ngIf="field.type === 'Text'" type="text"
+          class="custom-form-control" [minlength]="field.min_len" [maxlength]="field.max_len"
+          placeholder="Enter {{field.label}}" [formControlName]="normalizeName(field.label)"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-textbox>
+
+        <ejs-textbox *ngIf="field.type === 'Email'" type="email"
+          class="custom-form-control" placeholder="Enter {{field.label}}"
+          [formControlName]="normalizeName(field.label)"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-textbox>
+
+        <ejs-numerictextbox *ngIf="field.type === 'Numeric'"
+          class="custom-form-control" placeholder="Enter {{field.label}}"
+          [min]="field.min_number" [max]="field.max_number" format="n0"
+          [formControlName]="normalizeName(field.label)" [strictMode]="true" [validateDecimalOnType]="true"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-numerictextbox>
+
+        <ejs-maskedtextbox mask='000-000-0000' *ngIf="field.type === 'Phone'"
+          class="custom-form-control" placeholder="Enter {{field.label}}"
+          [formControlName]="normalizeName(field.label)" type="tel"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-maskedtextbox>
+
+        <ejs-datepicker *ngIf="field.type === 'Date'" format="MM/dd/yyyy" locale="en-US" [strictMode]="true"
+          class="custom-form-control" [formControlName]="normalizeName(field.label)" placeholder="Enter {{field.label}}"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-datepicker>
+
+        <ejs-timepicker *ngIf="field.type === 'Time'" timeDisplayFormat="hh:mm tt" [strictMode]="true"
+          class="custom-form-control" [formControlName]="normalizeName(field.label)" placeholder="Enter {{field.label}}"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-timepicker>
+
+        <!-- <ejs-dropdownlist *ngIf="field.type === 'Boolean'" [fields]='booleanFieldTypeDropDownFields' [dataSource]='booleanFieldTypeDropDown'
+          [formControlName]="normalizeName(field.label)" class="custom-form-control" placeholder="Select {{field.label}}"
+          [popupHeight]="'auto'"
+          (open)="onDropdownOpen($event)"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-dropdownlist>
+
+        <ejs-dropdownlist *ngIf="field.type === 'List'" [fields]='listFieldTypeDropDownFields' [dataSource]='field.list_items'
+            [formControlName]="normalizeName(field.label)" class="custom-form-control" placeholder="Select {{field.label}}"
+            [enabled]="(field.list_items && field.list_items.length > 0)"
+            [popupHeight]="'auto'"
+            (open)="onDropdownOpen($event)"
+            [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched ) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }"></ejs-dropdownlist> -->
+
+        <ejs-dropdownlist *ngIf="field.type === 'Boolean'" [fields]='booleanFieldTypeDropDownFields' [dataSource]='booleanFieldTypeDropDown'[formControlName]="normalizeName(field.label)" class="custom-form-control" placeholder="Select {{field.label}}"
+          [popupHeight]="'200px'" (open)="onDropdownOpen($event)" (close)="onDropdownClose($event)"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }">
+        </ejs-dropdownlist>
+
+        <ejs-dropdownlist  *ngIf="field.type === 'List'" [fields]='listFieldTypeDropDownFields' [dataSource]='field.list_items' [formControlName]="normalizeName(field.label)" class="custom-form-control"  placeholder="Select {{field.label}}"
+          [enabled]="(field.list_items && field.list_items.length > 0)" [popupHeight]="'200px'" (open)="onDropdownOpen($event)" (close)="onDropdownClose($event)"
+          [ngClass]="{ 'is-invalid': (registrationForm.controls[normalizeName(field.label)].touched) && registrationForm.controls[normalizeName(field.label)].errors, 'is-valid': registrationForm.controls[normalizeName(field.label)].valid }">
+        </ejs-dropdownlist>
+
+        <!-- <select *ngIf="field.type === 'Boolean'" class="form-control" [formControlName]="normalizeName(field.label)">
+          <option value="" disabled selected>Select {{ field.label }}</option>
+          <option [value]="true">True</option>
+          <option [value]="false">False</option>
+        </select>
+
+        <select *ngIf="field.type === 'List'" class="form-control" [formControlName]="normalizeName(field.label)">
+          <option value="" disabled selected>Select {{ field.label }}</option>
+          <option *ngFor="let listItem of listItems" [ngValue]="listItem">
+            {{ listItem }}
+          </option>
+        </select> -->
+
+        <!-- Error Messages per Field Type -->
+        <div *ngIf="registrationForm.get(normalizeName(field.label))?.touched || registrationForm.get(normalizeName(field.label))?.dirty" class="mt-1 text-danger">
+
+          <!-- Required -->
+          <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('required')">
+            <small class="e-error">
+              {{ field.label }} is required.
+            </small>
+          </div>
+
+          <!-- Text -->
+          <ng-container *ngIf="field.type === 'Text'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('minlength')">
+              <small class="e-error">
+                Minimum length is {{ field.min_len }} characters.
+              </small>
+            </div>
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('maxlength')">
+              <small class="e-error">
+                Maximum length is {{ field.max_len }} characters.
+              </small>
+            </div>
+          </ng-container>
+
+          <!-- Email -->
+          <ng-container *ngIf="field.type === 'Email'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('email') || registrationForm.get(normalizeName(field.label))?.hasError('pattern')">
+              <small class="e-error">
+                Enter a valid email address.
+              </small>
+            </div>
+          </ng-container>
+
+          <!-- Phone -->
+          <ng-container *ngIf="field.type === 'Phone'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('pattern')">
+              <small class="e-error">
+                Enter a valid phone number.
+              </small>
+            </div>
+          </ng-container>
+
+          <!-- Numeric -->
+          <ng-container *ngIf="field.type === 'Numeric'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('min')">
+              <small class="e-error">
+                Minimum value is {{ field.min_number }}.
+              </small>
+            </div>
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('max')">
+              <small class="e-error">
+                Maximum value is {{ field.max_number }}.
+              </small>
+            </div>
+          </ng-container>
+
+          <!-- Date -->
+          <ng-container *ngIf="field.type === 'Date'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('minDate')">
+              <small class="e-error">
+                Date must be on or after
+                {{ registrationForm.get(normalizeName(field.label))?.errors?.minDate?.required | date:'mediumDate' }}.
+              </small>
+            </div>
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('maxDate')">
+              <small class="e-error">
+                Date must be on or before
+                {{ registrationForm.get(normalizeName(field.label))?.errors?.maxDate?.required | date:'mediumDate' }}.
+              </small>
+            </div>
+          </ng-container>
+
+          <!-- Time -->
+          <ng-container *ngIf="field.type === 'Time'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('minTime')">
+              <small class="e-error">
+                Time must be on or after {{ formatTimeWithAMPM(registrationForm.get(normalizeName(field.label))?.errors?.minTime?.required)}}.
+              </small>
+            </div>
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('maxTime')">
+              <small class="e-error">
+                Time must be on or before {{ formatTimeWithAMPM(registrationForm.get(normalizeName(field.label))?.errors?.maxTime?.required) }}.
+              </small>
+            </div>
+          </ng-container>
+
+          <!-- List -->
+          <!-- <ng-container *ngIf="field.type === 'List'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('required')">
+              <small class="text-danger">
+                Please select a value for {{ field.label }}.
+              </small>
+            </div>
+          </ng-container> -->
+
+          <!-- Boolean -->
+          <!-- <ng-container *ngIf="field.type === 'Boolean'">
+            <div *ngIf="registrationForm.get(normalizeName(field.label))?.hasError('required')">
+              <small class="text-danger">
+                Please select True or False for {{ field.label }}.
+              </small>
+            </div>
+          </ng-container> -->
+        </div>
+      </div>
+      <!-- <ng-container *ngIf="isTransportationFieldsAvailable && tranportationDisclaimer" class="mt-4 p-2 small ps-0 ms-0 border-top">
+        <div class="text-contain mt-4">
+          <p class="itemDescriptionOfDetails"><b class="ng-star-inserted">
+            Disclaimer</b>: {{tranportationDisclaimer}}
+          </p>
+        </div>
+      </ng-container> -->
+
+      <div class="d-flex justify-content-end mt-4 additional-form-footer">
+        <button type="submit" class="btn custom-btn greenBtn py-2 me-lg-3 me-md-0 me-sm-0 me-0 mb-3 w-lg-auto w-md-auto w-100">
+          Submit
+        </button>
+        <button type="button" class="btn custom-btn pinkBtn py-2 mb-3 w-lg-auto w-md-auto w-100" data-bs-dismiss="modal" aria-label="Close" (click)="closeAdditionalInfoModal()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>

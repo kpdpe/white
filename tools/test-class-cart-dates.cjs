@@ -1,0 +1,5 @@
+const fs=require('fs'),vm=require('vm'),ts=require('typescript'),assert=require('assert/strict');const out={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/app/pages/class/new-class-checkout/new-class-checkout.component.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,experimentalDecorators:true}}).outputText,{exports:out,require:n=>n==='@angular/core'?{Component:()=>()=>{},ViewChild:()=>()=>{}}:{},Date,console});
+const c=Object.create(out.NewClassCheckoutComponent.prototype);
+assert.equal(c.isExpiredSession({class_date:'2020-10-10'}),true);assert.equal(c.isExpiredSession({class_date:'2099-10-10'}),false);assert.equal(c.isExpiredSession({class_date:'bad'}),true);assert.equal(c.isExpiredSession({class_date:'02/30/2026'}),true);
+c.cartItemsList=[{class_date:'2020-10-10',isSelected:true}];assert.equal(c.hasExpiredSessions,true);let blocked=false;c.toastMessage={Error:()=>blocked=true};c.onCheckout();assert.equal(blocked,true);c.cartItemsList[0].isSelected=false;assert.equal(c.hasExpiredSessions,false);console.log('PASS: past/invalid/future dates and checkout guard.');

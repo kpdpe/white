@@ -1,0 +1,13 @@
+<p *ngIf="!details" role="status">Loading order details…</p>
+<p *ngIf="details && !items.length" role="status">Item details are unavailable. Your verified order total is shown below.</p>
+<article class="summary-item" *ngFor="let item of items">
+ <div class="item-line"><img *ngIf="item.image; else icon" [src]="item.image" alt="" (error)="$any($event.target).style.display='none'"><ng-template #icon><i [class]="'bi bi-'+item.icon" aria-hidden="true"></i></ng-template>
+ <div class="item-copy"><strong>{{item.name}}</strong><span *ngIf="item.detail && item.detail !== item.name">{{item.detail}}</span><span *ngIf="item.raffleName">{{item.raffleName}}</span><span *ngIf="item.allocation">{{item.allocation}}</span><span *ngIf="item.drawing">Drawing: {{item.drawing}}</span><span *ngIf="item.entries !== undefined && item.entries !== null">Total entries: {{item.entries}}<ng-container *ngIf="item.isBundle"> · {{item.entriesPerBundle}} per bundle</ng-container></span><span *ngIf="item.category">{{item.category}}</span>
+ <span *ngIf="item.date"><i class="bi bi-calendar-event" aria-hidden="true"></i> {{item.date | date:'EEE, MMM d, y'}} <i class="bi bi-clock" aria-hidden="true"></i> {{item.date | date:'h:mm a'}}</span>
+ <span *ngIf="item.location"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{item.location}}</span>
+ <span *ngFor="let attribute of item.attributes">{{attribute.key || attribute.name}}: {{attribute.value || attribute.selectedData?.label}}</span>
+ <span *ngIf="item.quantity !== null">{{channel === 'class' ? 'Attendees: ' : item.isBundle ? 'Bundles: ' : 'Quantity: '}}{{item.quantity}}<ng-container *ngIf="item.price !== null"> × {{item.price | currency:'USD'}}</ng-container></span></div>
+ <strong class="line-total" *ngIf="item.total !== null">{{item.total | currency:'USD'}}</strong></div>
+</article>
+<dl *ngIf="amount !== null"><div><dt>Order amount</dt><dd>{{amount | currency:'USD'}}</dd></div><div *ngFor="let adjustment of adjustments" class="included"><dt>{{adjustment.label}}</dt><dd>{{adjustment.value | currency:'USD'}}</dd></div><div *ngIf="fees !== null && !pending"><dt>Processing and platform fees</dt><dd>{{fees | currency:'USD'}}</dd></div><div *ngIf="total !== null && !pending" class="grand-total"><dt>Total (USD)</dt><dd>{{total | currency:'USD'}}</dd></div></dl>
+<p *ngIf="pending" role="status">Payment total is being verified. Your order status will show the confirmed payment details.</p>

@@ -1,0 +1,56 @@
+:host { display: block; margin-top: 14px; }
+.share-row, .share-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.share-row { border-top: 1px solid #dfe5ee; padding-top: 10px; }
+.share-label { font-size: .875rem; color: #101936; margin-right: 4px; }
+button { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 36px; border: 1px solid #bba4db; border-radius: 5px; background: white; color: #5b2ca0; font-size: 16px; padding: 4px 7px; }
+button:hover { background: #eee6f8; }
+button:focus-visible { outline: 3px solid #1667d9; outline-offset: 2px; }
+.featured .share-options button { background: #5b2ca0; color: white; }
+.share-toggle { display: none; gap: 8px; }
+.share-message { font-size: .8rem; color: #087947; }
+.event-like { display: block; border: 0; margin: 0 0 8px; }
+@media(max-width: 1100px) {
+  .share-label { display: none; }
+  .share-toggle { display: inline-flex; min-height: 44px; }
+  .share-options { display: none; width: 100%; }
+  .share-options.expanded { display: flex; }
+  .share-options button { min-width: 44px; min-height: 44px; }
+}
+
+:host-context(.featured) { margin-top: 8px; }
+.featured.share-row { padding-top: 8px; gap: 8px; }
+.featured .share-label { font-size: .8rem; font-weight: 600; }
+.featured .share-options { gap: 6px; }
+.featured .share-options button { min-width: 28px; min-height: 28px; padding: 3px 5px; font-size: 14px; border-color: #5b2ca0; border-radius: 4px; }
+@media(max-width: 1100px) { .featured .share-options button { min-width: 44px; min-height: 44px; } }
+
+/* One compact row shared by Events, Raffles and Auctions. */
+:host { container-type: inline-size; }
+.share-row, .featured.share-row { flex-wrap: nowrap; gap: 6px; }
+.share-label, .featured .share-label { display: inline; flex-shrink: 0; white-space: nowrap; font-size: 12px; }
+.share-toggle { display: none; }
+.share-options, .share-options.expanded, .featured .share-options {
+  display: flex; flex-wrap: nowrap; gap: 3px; width: auto; min-width: 0; overflow-x: auto; padding: 3px;
+}
+.share-options button, .featured .share-options button {
+  flex: 0 0 26px; width: 26px; min-width: 26px; min-height: 28px; padding: 2px; font-size: 14px;
+}
+.share-options svg { width: 16px; height: 16px; }
+@container (max-width: 440px) {
+  .share-label, .featured .share-label { font-size: 0; margin-right: 0; }
+  .share-label::before { content: 'Share'; font-size: 11px; }
+}
+@container (max-width: 310px) {
+  .share-label, .featured .share-label { display: none; }
+  .share-options, .featured .share-options { gap: 2px; }
+  .share-options button, .featured .share-options button { flex-basis: 24px; width: 24px; min-width: 24px; }
+}
+
+/* Events listing: compact brand-purple icon row requested in the visual reference. */
+.full-row.share-row { flex-wrap: wrap; }
+.full-row .share-label, .full-row .share-toggle { display: none; }
+.full-row .share-options { display: flex; flex-wrap: wrap; width: 100%; overflow: visible; gap: 3px; padding: 3px 0; }
+.full-row .share-options button { flex: 0 0 26px; width: 26px; min-width: 26px; height: 28px; min-height: 28px; padding: 3px; border: 1px solid #5b2ca0; border-radius: 4px; background: #5b2ca0; color: #fff; font-size: 15px; }
+.full-row .share-options button:hover { background: #47217f; border-color: #47217f; }
+.full-row .share-options svg { width: 16px; height: 16px; }
+@media (pointer: coarse) { .full-row .share-options button { flex-basis: 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; } }

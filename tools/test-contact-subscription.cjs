@@ -1,0 +1,13 @@
+const fs=require('fs'),ts=require('typescript'),assert=require('node:assert/strict');
+const filename='src/app/pages/newui-components/mail/mail-home/subscription-presentation.ts';
+const output=ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const moduleFixture={exports:{}};new Function('require','module','exports',output)(()=>({}),moduleFixture,moduleFixture.exports);const h=moduleFixture.exports;
+assert.equal(h.PUBLIC_SUBSCRIPTION_READY,true,'verified consent-safe API is enabled');
+for(const value of ['a@example.org','  a@example.org  '])assert.equal(h.trimmedEmail({value}),null);
+for(const value of ['', ' ', 'a', 'a@', 'a b@example.org'])assert.ok(h.trimmedEmail({value}));
+for(const value of ['', ' ', '9493426501','(949) 342-6501'])assert.equal(h.optionalPhone({value}),null);
+for(const value of ['abc9493426501','949','+19493426501'])assert.ok(h.optionalPhone({value}));
+const p=h.subscriptionPayload('org',{email:' a@example.org ',first_name:' ',last_name:' Last ',phone:'949-342-6501',zip_code:'SW1A 1AA'});
+assert.equal(p.account_id,'org');assert.equal(p.owner_account_id,'org');assert.equal(p.donor_contact.organization_id,'org');assert.equal(p.donor_contact.email,'a@example.org');assert.equal(p.donor_contact.phone,'9493426501');assert.equal(p.donor_contact.postal_code,'SW1A 1AA');assert.equal(p.donor_contact.first_name,undefined);assert.equal(p.donor_contact.email_optin,true);for(const key of ['sms_optin','phone_optin','mail_optin'])assert.equal(p.donor_contact[key],false);
+for(const key of ['contact_id','group_ids','user_id','is_suppressed','is_subscribed'])assert.equal(p.donor_contact[key],undefined);
+console.log('PASS: deployment gate, trimmed required email, optional ten-digit phone, postal preservation, omitted blank fields, tenant payload, explicit email consent, no SMS consent or CRM identity fields.');

@@ -1,0 +1,435 @@
+<!-- <ngx-spinner type="ball-scale-multiple"></ngx-spinner> -->
+<main>
+  <!-- New Code -->
+  <section class="data-section lightWihteLabel">
+    <!--Search Filter Header -->
+    <div class="container container-new pt-lg-4 pt-md-4 pt-sm-2 pt-0">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center">
+          <div class="dropdown mb-lg-0 mb-md-0 mb-sm-3 mb-3">
+            <p class="note_help_main text-start" id="auction_description" tabindex="0" >
+              <span><i class="bi bi-info-circle-fill" aria-hidden="true"></i></span> {{currentAuction[0]?.description}}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--/Search Filter Header -->
+
+    <section class="shopping_expreience_main">
+      <div class="container-new formqrtCardboard">
+        <div class="shopping_expreience_row">
+          <div class="row w-100 m-0">
+            <div class="col-12">
+              <div class="shopping_expreience_cart_item">
+                <div class="shopping_expreience_cart_item_block">
+                  <div class="product-details-checkoutSection checkoutselectedListsItems overflow-visible mh-100">
+                    <div class="allShopViewBoxes_ex">
+                      <div class="row m-0 w-100">
+                        <div class=" col-md-5 px-lg-2 px-md-2 px-sm-0 px-0">
+                          <div class="cardProductViewSingle_item">
+                            <h5 class="itemNameofDetails ">Bids : <span class="green-txt">{{bidsList?.total_bids}}</span></h5>
+                            <div class="shopping_expreience_cart_img">
+                              <img  [src]="this.auctionItems?.image_url" *ngIf="this.auctionItems?.image_url" alt="..." class="storeListedImageView w-100 h-100">
+                            </div>
+                          </div>
+
+                          <div class="shopping_expreience_cart_img bidCoutdown px-3 my-3">
+                            <div class="timerBox-box py-3">
+                              <p class="note_help_main text-start text-italic mb-2">When you Auto Bid your Bid will increase automatically to your next bid if someone beats your Bid amount</p>
+                              <div class="highest-bid-by bg-white p-3">
+                                <div class="nameBider d-flex align-item-center">
+                                  <!-- <i class="bi bi-trophy me-2"></i> -->
+                                  <h6 class="hightBidLable">Highest Bids</h6>
+                                </div>
+                                <p class="itemDescriptionOfDetails voilet-txt"><span>{{bidsList?.highest_bid_amount | currency:'USD'}}</span></p>
+                              </div>
+                              <h4 class="itemNameofDetails my-3">Bid Timing</h4>
+                              <div class="hrs-countdown d-flex align-item-center flex-wrap">
+                                <div class="hrs-timer">
+                                  <h4 class="timevalue">{{days < 0 ? 0 : days}}</h4>
+                                  <p class="timerformat">Days</p>
+                                </div>
+                                <div class="hrs-timer">
+                                  <h4 class="timevalue">{{hours < 0 ? 0 : hours}}</h4>
+                                  <p class="timerformat">Hours</p>
+                                </div>
+                                <div class="hrs-timer">
+                                  <h4 class="timevalue">{{minutes < 0 ? 0 : minutes}}</h4>
+                                  <p class="timerformat">Minutes</p>
+                                </div>
+                                <div class="hrs-timer">
+                                  <h4 class="timevalue">{{seconds < 0 ? 0 : seconds}}</h4>
+                                  <p class="timerformat">Seconds</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class=" col-md-7">
+                          <div class="back1">
+                            <div class="text-contain">
+                              <p class="storeNameofDetails pt-lg-0 pt-md-0 pt-sm-3 pt-3">
+                                <i class="bi bi-coin me-2 storeIconinsideDetails"></i> {{this.auctionItems?.name}}
+                              </p>
+                              <h1 class="itemNameofDetails mb-2">{{this.auctionItems?.name}}</h1>
+                              <p class="itemDescriptionOfDetails d-flex flex-row justify-content">
+                                <span> {{this.auctionItems?.description}}</span>
+                              </p>
+                              <form [formGroup]="bidForm" (ngSubmit)="onSubmit()">
+                                <div class="form-content">
+                                  <div class="row col-12">
+                                    <div class="form-label my-2">
+                                      <input type="email" class="form-control" placeholder="Enter Email To Bid" formControlName="email">
+                                      <div *ngIf="f.email.invalid && (f.email.dirty || f.email.touched)" class="text-danger">
+                                        <div *ngIf="f.email.errors.required">
+                                          Email is required.
+                                        </div>
+                                        <div *ngIf="f.email.errors.email">
+                                          Please enter a valid email address.
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="form-label my-2">
+                                      <input type="number" class="form-control" placeholder="Enter Phone" formControlName="phone">
+                                    </div>
+                                    <div class="form-label my-2">
+                                      <input type="text" class="form-control" placeholder="First name" formControlName="first_name">
+                                    </div>
+                                    <div class="form-label my-2">
+                                      <input type="text" class="form-control" placeholder="Last name" formControlName="last_name">
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <p class="note_help_main text-start my-3">
+                                  Winner will be notified via email. A link will
+                                  be provided to make payment and claim prize.
+                                  If not claimed next highest bid wins.
+                                </p>
+
+                                <!-- <div class="d-flex">
+                                  <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1" (click)="radiobutton()" checked>
+                                    <label class="form-check-label" for="flexRadioDefault1">
+                                      <strong>Manual Bid</strong>
+                                    </label>
+                                  </div>
+                                  <div class="form-check" style="margin-left: 4%;">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault"  (click)="radiobutton1()">
+                                    <label class="form-check-label" for="flexRadioDefault"> 
+                                      <strong>Auto Bid</strong>
+                                    </label>
+                                  </div>
+                                </div> -->
+
+                                <h6 style="margin: 5px;"><Span>Note* : Please enter email for bid</Span></h6>
+                                <div class="details_form bid-bx my-3" >
+
+                                  <div class="form-content">
+                                    <div class="row col-12">
+                                      <div class="form-label my-2 col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <h6><strong>Bid Amount</strong></h6>
+                                        <input type="number" class="form-control" placeholder="Bid Amount" formControlName="bid_price"
+                                          [value]="maxBidAmount" required>
+                                        <div *ngIf="f.bid_price.errors" class="text-danger">
+                                          <div *ngIf="f.bid_price.errors.required">
+                                            Bid Amount is required.
+                                          </div>
+                                          <div *ngIf="f.bid_price.errors.invalidBidPrice">
+                                            {{ f.bid_price.errors.message }}
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-label col-lg-6 col-md-6 col-sm-6 col-12 align-self-center mb-0 mt-lg-4 mt-md-4 mt-sm-4 mt-0">
+                                        <p role="status" *ngIf="biddingStatus !== 'Bidding open'">{{biddingStatus}}</p>
+                                        <button type="submit" [disabled]="isSubmitting || biddingStatus !== 'Bidding open'" class="actionslightBtnLinks not-allowed w-100 my-lg-0 my-md-0 my-sm-0 my-3 ">
+                                          Bid Now
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <!-- <div class="form-content" *ngIf="isbid === false">
+                                    <div class="row col-12">
+                                      <div class="form-label my-2 col-6">
+                                        <h6><strong>Bid Amount</strong></h6>
+                                        <input type="number" class="form-control" placeholder="Bid Amount"
+                                          [value]="current_price">
+                                      </div>
+                                      <div class="form-label my-2 col-6">
+                                        <h6><strong>Max Bid Amount</strong></h6>
+                                        <input type="number" class="form-control" placeholder="Max Bid Amount"
+                                          [value]="maxBidAmount">
+                                      </div>
+                                    </div>
+                                    <button (click)="onAutoBid()" type="button"
+                                      [disabled]="bidForm.controls['email'].value === '' || bidForm.controls['email'].value === null"
+                                      class="general_fund_for_info_btn not-allowed general_fund_for_info_btn_1">Auto Bid</button>
+                                  </div> -->
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="tabel-data p-2 table-preview-box mx-3 mt-3" *ngIf="this.page === true">
+                <h6 class="text-center mb-0 p-2 voilet-bg">Recent <span class="light-text">Bids</span></h6>
+                <div class="table-responsive table-shield-box">
+                  <table class="table table-form-datalist table-borderless table-row mb-0">
+                    <thead class="main-table-header">
+                      <tr>
+                        <th>Profile</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                      </tr>
+                    </thead>
+                    <tbody class="main-table-body">
+                      <tr *ngIf="!bidsList?.bids || bidsList?.bids.length == 0">
+                        <td>{{isRecentGiftsLoading ? 'Loading recent bids...' : 'No Recent bids'}}</td>
+                      </tr>
+                      <tr *ngFor="let donor of bidsList?.bids?.slice(0,5)">
+                        <td><img  class="profile_cirle" [src]="donor?.contact_info?.profile_imageurl" width="32"></td>
+                        <td>{{donor?.contact_info?.first_name }} {{donor?.contact_info?.last_name}}</td>
+                        <td>{{donor?.contact_info?.email}}</td>
+                        <td>{{donor?.contact_info?.phone }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <!-- /New Code -->
+
+  <!-- <section>
+    <div class="container-new mt-5">
+      <div class="community_msg my-2"><strong>We are raising funds for our annual food drive to serve families in our
+          community. Bid to win a vacation for two.</strong></div>
+
+      <div class="row">
+        <div class="col-md-5">
+          <div class="back">
+            <!-- {{auctionItems | json}} --
+            <p style="background-color: #e7e7e7;">{{this.auctionItems?.name}}</p>
+            <div class="back-bottom">
+              <img  [src]="this.auctionItems?.image_url" *ngIf="this.auctionItems?.image_url" alt="..."
+                style="width: 100%;">
+              <!-- <div class="quality row"> --
+              <hr>
+              <!-- <p class="col-2">Description</p> --
+              <span class="col-10 d-flex gap-2 text-justify">
+                {{this.auctionItems?.description}}
+              </span>
+              <!-- </div> --
+            </div>
+
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="back1">
+
+            <form [formGroup]="bidForm" (ngSubmit)="onSubmit()">
+              <div class="form-content">
+                <div class="row col-12">
+                  <div class="form-label my-2">
+                    <input type="email" class="form-control" placeholder="Enter Email To Bid" formControlName="email">
+                    <div *ngIf="f.email.invalid && (f.email.dirty || f.email.touched)" class="text-danger">
+                      <div *ngIf="f.email.errors.required">
+                        Email is required.
+                      </div>
+                      <div *ngIf="f.email.errors.email">
+                        Please enter a valid email address.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-label my-2">
+                    <input type="number" class="form-control" placeholder="Enter Phone" formControlName="phone">
+                  </div>
+                  <div class="form-label my-2">
+                    <input type="text" class="form-control" placeholder="First name" formControlName="first_name">
+                  </div>
+                  <div class="form-label my-2">
+                    <input type="text" class="form-control" placeholder="Last name" formControlName="last_name">
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="email_details my-3"><strong>
+                  Winner will be notified via email. A link will
+                  be provided to make payment and claim prize.
+                  If not claimed next highest bid wins .</strong>
+              </div>
+
+              <!-- <div class="d-flex">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1" (click)="radiobutton()" checked>
+                  <label class="form-check-label" for="flexRadioDefault1">
+                    <strong>Manual Bid</strong>
+                  </label>
+                </div>
+                <div class="form-check" style="margin-left: 4%;">
+                  <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault"  (click)="radiobutton1()">
+                  <label class="form-check-label" for="flexRadioDefault"> 
+                    <strong>Auto Bid</strong>
+                  </label>
+                </div>
+              </div> --
+
+              <h6 style="margin: 5px;"><Span>Note* : Please enter email for bid</Span></h6>
+              <div class="details_form" style="border: 1px solid black; padding: 15px; border-radius: 15px;">
+
+                <div class="form-content">
+                  <div class="row col-12">
+                    <div class="form-label my-2 col-6">
+                      <h6><strong>Bid Amount</strong></h6>
+                      <input type="number" class="form-control" placeholder="Bid Amount" formControlName="bid_price"
+                        [value]="maxBidAmount" required>
+                      <div *ngIf="f.bid_price.errors" class="text-danger">
+                        <div *ngIf="f.bid_price.errors.required">
+                          Bid price is required.
+                        </div>
+                        <div *ngIf="f.bid_price.errors.invalidBidPrice">
+                          {{ f.bid_price.errors.message }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-label col-6" style="margin-top: 7%;">
+                      <button type="submit"
+                        [disabled]="bidForm.controls['bid_price'].value === '' || bidForm.controls['bid_price'].value === null || bidForm.invalid"
+                        class="general_fund_for_info_btn not-allowed general_fund_for_info_btn_1">Bid</button>
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="form-content" *ngIf="isbid === false">
+                  <div class="row col-12">
+                    <div class="form-label my-2 col-6">
+                      <h6><strong>Bid Amount</strong></h6>
+                      <input type="number" class="form-control" placeholder="Bid Amount"
+                        [value]="current_price">
+                    </div>
+                    <div class="form-label my-2 col-6">
+                      <h6><strong>Max Bid Amount</strong></h6>
+                      <input type="number" class="form-control" placeholder="Max Bid Amount"
+                        [value]="maxBidAmount">
+                    </div>
+                  </div>
+                  <button (click)="onAutoBid()" type="button"
+                    [disabled]="bidForm.controls['email'].value === '' || bidForm.controls['email'].value === null"
+                    class="general_fund_for_info_btn not-allowed general_fund_for_info_btn_1">Auto Bid</button>
+                </div> --
+              </div>
+
+
+
+            </form>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-2"> 
+              <!-- <div class="buttons" style="padding-top: 40%;">
+                <ul class="general_fund_for_btn_block" style="padding-left: 5rem;">
+                <li data-tab="tab1" class="general_fund_for_info_btn" [class.active]='hoverbtn' (click)="detail()">Bid Details</li>
+                <li data-tab="tab2" class="general_fund_for_info_btn" [class.active]='page' (click)="details()">Recent Bids</li>
+                </ul>
+              </div> --
+          </div>
+
+          <div class="col-8">
+            <div class="auto_bid_summary my-3"><strong>
+                When you Auto Bid your Bid will increase
+                automatically to your next bid if someone
+                beats your Bid amount</strong>
+            </div>
+            
+            <div class="col-9" *ngIf="this.page === false">
+              <div class="general_fund_for_table general_fund_for_table_gifts mt-15">
+                <div class="general_fund_for_table_heading">
+                </div>
+                <div class="general_fund_for_table flex">
+                  <div class="auction_timer">
+                    <div class="bids_Info">
+
+                      <div class="general_bid">
+                        <h3><strong>Bids</strong></h3>
+                        <p>{{bidsList?.total_bids}}</p>
+                      </div>
+
+                      <div class="general_highest_bid">
+                        <h3><strong>Highest Bids</strong></h3>
+                        <p>{{bidsList?.highest_bid_amount | currency:'USD'}}</p>
+                      </div>
+
+                    </div>
+
+                    <div class="count-down-timer">
+                      <p>Time Left</p>
+                      <div class="wrapper">
+                        <div class="description">
+                          <p>Days</p>
+                          <p>Hours</p>
+                          <p>Minutes</p>
+                          <p>Seconds</p>
+                        </div>
+                        <div class="times">
+                          <p>{{days < 0 ? 0 : days}}</p>
+                              <p>{{hours < 0 ? 0 : hours}}</p>
+                                  <p>{{minutes < 0 ? 0 : minutes}}</p>
+                                      <p>{{seconds < 0 ? 0 : seconds}}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-9" *ngIf="this.page === true">
+              <div class="general_fund_for_table general_fund_for_table_gifts">
+                <div class="general_fund_for_table_heading">
+                  <h2>Recent <strong>Bids</strong></h2>
+                </div>
+                <ul class="general_fund_for_table_label">
+                  <li>Profile</li>
+                  <li>Name</li>
+                  <li>Email</li>
+                  <li>Phone</li>
+                </ul>
+
+                <ul class="general_fund_for_table_value" *ngIf="!bidsList">
+                  <li>{{isRecentGiftsLoading ? 'Loading recent bids...' : 'No Recent bids'}}
+                  </li>
+                </ul>
+                <ul class="general_fund_for_table_value" *ngFor="let donor of bidsList.bids.slice(0,5)" style="margin-bottom: 0;border-radius: 0;">
+                  <li><img  [src]="donor?.contact_info?.profile_imageurl" width="32"></li>
+                  <li>{{donor?.contact_info?.first_name }}  {{donor?.contact_info?.last_name}}</li>
+                  <li>{{donor?.contact_info?.email}}</li>
+                  <li>{{donor?.contact_info?.phone }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-2"></div>
+        </div>
+
+      </div>
+
+
+
+
+    </div>
+
+  </section> -->
+</main>

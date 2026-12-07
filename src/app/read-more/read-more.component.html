@@ -1,0 +1,20 @@
+<div class="viewAllReadContent"><div class="allviewcontent">{{content}}</div></div>
+<!--<span class="collapsable float-left">
+
+</span>-->
+<!--<a href="javascript:void" *ngIf="!isContentToggled" (click)="toggleContent()" >Read More</a>
+<a href="javascript:void" *ngIf="isContentToggled" (click)="toggleContent()">Read Less</a>-->
+<ng-container *ngIf="showReadMore()">
+  <span class="readTxt" *ngIf="!isContentToggled" (click)="toggleContent()">
+    Show More +
+  </span>
+  <span class="readTxt" *ngIf="isContentToggled" (click)="toggleContent()">
+    Show less -
+  </span>
+  <!--<span class="readTxt" *ngIf="(prize?.description?.length>30)" (click)="toggleSkil(prize)">
+    {{showTxt}}
+  </span>
+  <a class="link-readmore" *ngIf="!isContentToggled" (click)="toggleContent()">Read More</a>
+  <a class="link-readless" *ngIf="isContentToggled" (click)="toggleContent()">Read Less</a>-->
+
+</ng-container>

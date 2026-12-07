@@ -1,0 +1,40 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="class-booking-page lightWihteLabel">
+  <div class="booking-toolbar">
+    <button type="button" class="channel-back-action back-link" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to class</button>
+    <a class="cart-link" [routerLink]="['/class/classticket/checkout']" [queryParams]="fetchedParams"><i class="bi bi-cart" aria-hidden="true"></i> View cart <span>{{common.getCartClassBadge(organizationid,common.classCartType)}}</span></a>
+  </div>
+  <header class="booking-heading"><span class="eyebrow">MAKE TIME FOR YOUR COMMUNITY</span><h1>Book your class</h1><p>Choose your dates and add your sessions to the cart.</p></header>
+  <div class="booking-layout">
+    <section class="class-overview" aria-label="Class details">
+      <div class="class-image"><img *ngIf="classData?.image_url; else noImage" [src]="classData?.image_url" [alt]="classData?.name"><ng-template #noImage><i class="bi bi-calendar-event" aria-hidden="true"></i></ng-template></div>
+      <div class="class-information"><span class="eyebrow">YOUR CLASS</span><h2>{{classData?.name || 'Class details'}}</h2>
+        <dl class="class-facts">
+          <div *ngIf="classData?.locationAddress"><dt><i class="bi bi-geo-alt" aria-hidden="true"></i> Location</dt><dd>{{classData.locationAddress}}</dd></div>
+          <div *ngIf="classData?.instructor"><dt><i class="bi bi-person" aria-hidden="true"></i> Instructor</dt><dd>{{classData.instructor}}</dd></div>
+          <div *ngIf="classData?.class_start_time"><dt><i class="bi bi-clock" aria-hidden="true"></i> Time</dt><dd>{{classData.class_start_time | date:'hh:mm a'}}<ng-container *ngIf="classData?.class_end_time"> – {{classData.class_end_time | date:'hh:mm a'}}</ng-container></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="booking-panel" aria-labelledby="booking-title">
+      <label class="class-picker-label" for="booking-class">Class</label>
+      <ejs-dropdownlist id="booking-class" (change)="onClassChange($event)" [(value)]="classId" [fields]="classDropDownFields" [dataSource]="classList" [htmlAttributes]="{'aria-label':'Choose a class'}"></ejs-dropdownlist>
+      <h2 id="booking-title">Choose your dates</h2><p class="booking-hint">Select one or more available dates. Unavailable dates are dimmed.</p>
+      <p *ngIf="!hasUpcomingSessions" role="status">No upcoming sessions available. Please choose another class or contact the organization.</p><div class="booking-calendar" [hidden]="!hasUpcomingSessions"><div id="multidatecalendar"></div></div>
+      <div class="selection-summary" aria-live="polite"><i class="bi bi-calendar-check" aria-hidden="true"></i><span>{{selectedDatesList.length}} {{selectedDatesList.length === 1 ? 'session' : 'sessions'}} selected</span></div>
+      <p class="selection-hint" *ngIf="hasUpcomingSessions && !selectedDatesList.length">Choose an available date to get started.</p>
+      <div class="selected-session-list" *ngIf="selectedDatesList.length"><span *ngFor="let selectedDate of selectedDatesList">{{selectedDate | date:'EEE, MMM d, y'}}</span></div>
+      <button type="button" class="add-cart" [disabled]="!hasUpcomingSessions || !selectedDatesList.length" (click)="addToCart()"><i class="bi bi-cart-plus" aria-hidden="true"></i> Add to cart</button>
+      <button type="button" class="channel-back-action back-link panel-back" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to class details</button>
+    </section>
+  </div>
+</main>
+<app-additional-info
+  #additionalInfo
+  [organizationId]="organizationid"
+  [moduleId]="classId"
+  [module]="'class'"
+  (saveFields)="handleAdditionalInfoSubmit($event)"
+  (isFieldDataAvailable)="handleFieldDataAvailibility($event)">
+</app-additional-info>
+

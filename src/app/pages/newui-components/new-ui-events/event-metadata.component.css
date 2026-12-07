@@ -1,0 +1,8 @@
+:host { display: block; }
+.event-metadata { display: flex; flex-wrap: wrap; gap: 8px 16px; color: #566176; font-size: .875rem; line-height: 1.6; }
+.event-metadata > span { display: block; }
+i { color: #5b2ca0; margin-right: 6px; }
+.event-address { margin-top: 12px; color: #566176; }
+p { margin: 4px 0; overflow-wrap: anywhere; }
+
+.event-metadata > .venue-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }

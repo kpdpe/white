@@ -1,0 +1,14 @@
+/* Opt-in to the featured layout only; ordinary listing-card sharing is unchanged. */
+:host-context(.public-featured) .share-row { display: flex; flex-wrap: wrap; gap: 6px; }
+:host-context(.public-featured) .share-label { display: block; flex-basis: 100%; white-space: normal; font-size: 13px; font-weight: 600; }
+:host-context(.public-featured) .share-label::before { content: none; }
+:host-context(.public-featured) .share-toggle { display: none; }
+:host-context(.public-featured) .share-options { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; overflow: visible; padding: 0; }
+:host-context(.public-featured) .share-options button { flex: 0 0 36px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; background: #5b2ca0; border-color: #5b2ca0; color: white; }
+@media (max-width: 767px), (pointer: coarse) {
+  :host-context(.public-featured) .share-options button { flex-basis: 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+}
+
+/* Campaign-sized heading; the QR component already supplies the divider. */
+:host(.overview-share) .share-row.featured {border-top:0;padding-top:0;}
+:host(.overview-share) .share-row.featured .share-label {font-size:20px;font-weight:700;color:var(--ga-channel-heading);}

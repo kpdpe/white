@@ -1,0 +1,118 @@
+<div [class.event-overview]="featured" style="display:contents">
+<article appChannelDetailLayout [enabled]="featured" class="event-card" [class.featured]="featured" [class.public-featured]="featured">
+  <div [class.detail-visual]="featured" [style.display]="featured ? null : 'contents'">
+  <div class="event-media" [class.public-featured-media]="featured">
+    <a [routerLink]="['/event', event.event_id]" [queryParams]="queryParams" [attr.aria-label]="'View details for ' + event.name">
+      <img *ngIf="text(event.image_url) && !imageFailed" [src]="event.image_url" [alt]="event.name" [attr.loading]="featured ? 'eager' : 'lazy'" width="720" height="420" (error)="imageFailed = true">
+      <div *ngIf="!text(event.image_url) || imageFailed" class="image-fallback" role="img" [attr.aria-label]="event.name + ' — no image available'">
+        <i class="bi bi-calendar-event" aria-hidden="true"></i><span>{{ event.name }}</span>
+      </div>
+    </a>
+    <span class="featured-badge" *ngIf="featured">Featured Event</span>
+    <span class="date-badge" *ngIf="!featured && validDate(event.event_datetime) as start">
+      <span>{{ format(start, 'month') }}</span><strong>{{ format(start, 'day') }}</strong>
+    </span>
+  </div>
+  <div class="detail-impact-share" *ngIf="featured">
+    <app-channel-highlights *ngIf="highlights.length" class="campaign-impact-panel event-highlights" heading="Event Highlights" [items]="highlights" [compact]="true"></app-channel-highlights>
+    <app-channel-share channel="event" shareLabel="Event" *ngIf="featured" [class.public-featured-share]="featured" [event]="event" [queryParams]="queryParams" [featured]="featured" [fullRow]="true"></app-channel-share>
+  </div>
+</div>
+<div class="event-body" [class.public-featured-body]="featured">
+
+  <h2 *ngIf="featured">
+    <a [routerLink]="['/event', event.event_id]" [queryParams]="queryParams">{{ event.name }}</a>
+  </h2>
+  <div class="tile-content-header" *ngIf="!featured">
+    <h3>
+      <a [routerLink]="['/event', event.event_id]" [queryParams]="queryParams">{{ event.name }}</a>
+    </h3>
+    <app-channel-share [tile]="true" channel="event" shareLabel="Event" [event]="event" [queryParams]="queryParams"></app-channel-share>
+  </div>
+  <nav *ngIf="featured" class="showcase-detail-tabs" aria-label="Event information">
+    <button type="button" [class.active]="!showDetails" (click)="showDetails=false">Overview</button>
+    <button type="button" aria-label="View Details" [class.active]="showDetails" (click)="showDetails=!showDetails" [attr.aria-expanded]="showDetails" aria-controls="event-information">Details</button>
+    <a *ngIf="ticketState==='available' || ticketState==='error'" [routerLink]="['/event/eventdetail',event.event_id]" [queryParams]="queryParams">Tickets</a>
+  </nav>
+  <p *ngIf="featured && text(event.campaign_name)" class="event-beneficiary">Supporting {{event.campaign_name}}</p>
+  <app-balanced-description *ngIf="featured && text(event.description)" [content]="description"></app-balanced-description>
+
+  <p class="event-summary" *ngIf="!featured && text(event.description)">{{ event.description }}</p>
+  <app-event-metadata [event]="event" [listing]="true"></app-event-metadata>
+
+  <ng-container *ngIf="!featured" [ngTemplateOutlet]="eventActions"></ng-container>
+
+  <details *ngIf="featured" id="event-information" [open]="showDetails" class="event-details">
+    <summary hidden>View Details</summary>
+    <div *ngIf="showDetails" class="full-details">
+      <app-event-metadata [event]="event" [listing]="true" [full]="true"></app-event-metadata>
+      <p *ngIf="recurrence">{{ recurrence }}</p>
+      <p *ngIf="text(event.campaign_name)">
+        <strong>Proceeds support:</strong> {{ event.campaign_name }}
+      </p>
+      <p class="full-description">{{ text(event.description) }}</p>
+      <button class="event-button" type="button" *ngIf="text(event.video_url)" (click)="toggleVideo()" [attr.aria-expanded]="videoVisible">
+        {{ videoVisible ? 'Hide video' : 'Watch event video' }}
+      </button>
+      <iframe *ngIf="videoVisible" [src]="videoUrl" title="Event video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </details>
+
+</div>
+
+  <app-channel-action-panel *ngIf="featured" class="detail-actions" heading="Join This Event">
+    <p>Choose your tickets and join us.</p>
+    <div class="actions event-actions">
+      <a class="event-button primary showcase-action-tile" aria-label="Get Tickets" *ngIf="ticketState === 'available'" [routerLink]="['/event/eventdetail', event.event_id]" [queryParams]="queryParams">
+        <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        <span>
+          <strong>Get Tickets</strong>
+          <small>Explore available ticket options</small>
+        </span>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </a>
+      <a class="event-button primary showcase-action-tile" *ngIf="ticketState === 'error'" [routerLink]="['/event/eventdetail', event.event_id]" [queryParams]="queryParams">View Ticket Options</a>
+      <span class="ticket-status" *ngIf="ticketState === 'loading'" role="status">Checking tickets…</span>
+      <span class="ticket-status" *ngIf="ticketState === 'unavailable'">Tickets unavailable</span>
+    </div>
+    <ng-container *ngIf="sponsorship">
+      <h4 class="detail-secondary-title">Other Ways to Support</h4>
+      <div class="actions event-actions">
+        <a class="event-button showcase-action-tile" aria-label="Purchase Package" *ngIf="sponsorship && !sponsorshipSoldOut" [routerLink]="['/event/package-purchase', event.event_id]" [queryParams]="queryParams">
+          <i class="bi bi-star-fill" aria-hidden="true"></i>
+          <span>
+            <strong>Purchase Package</strong>
+            <small>Support this event</small>
+          </span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <button class="event-button sponsor-sold-out" *ngIf="sponsorship && sponsorshipSoldOut" type="button" disabled>
+          <i class="bi bi-star-fill" aria-hidden="true"></i>
+          <span>Purchase Package <small>Sold out</small></span>
+        </button>
+      </div>
+    </ng-container>
+  </app-channel-action-panel>
+</article>
+</div>
+<ng-template #eventActions>
+  <div class="event-actions">
+      <a class="event-button primary" *ngIf="ticketState === 'available'" [routerLink]="['/event/eventdetail', event.event_id]" [queryParams]="queryParams">
+        <i class="bi bi-ticket-perforated" aria-hidden="true"></i> Get Tickets
+      </a>
+      <a class="event-button primary" *ngIf="ticketState === 'error'" [routerLink]="['/event/eventdetail', event.event_id]" [queryParams]="queryParams">View Ticket Options</a>
+      <span class="ticket-status" *ngIf="ticketState === 'loading'" role="status">Checking tickets…</span>
+      <span class="ticket-status" *ngIf="ticketState === 'unavailable'">Tickets unavailable</span>
+      <a class="event-button" *ngIf="sponsorship && !sponsorshipSoldOut" [routerLink]="['/event/package-purchase', event.event_id]" [queryParams]="queryParams">
+        <i class="bi bi-star-fill" aria-hidden="true"></i> Purchase Package
+      </a>
+      <button class="event-button sponsor-sold-out" *ngIf="sponsorship && sponsorshipSoldOut" type="button" disabled>
+        <i class="bi bi-star-fill" aria-hidden="true"></i>
+        <span>Purchase Package <small>Sold out</small></span>
+      </button>
+      <a class="channel-details-action event-button details-link" *ngIf="!featured" [routerLink]="['/event', event.event_id]" [queryParams]="queryParams">View Details</a>
+      <button class="channel-details-action event-button featured-details-button" *ngIf="featured" type="button" (click)="showDetails = !showDetails" [attr.aria-expanded]="showDetails" aria-controls="event-information">
+        <i class="bi bi-info-circle-fill" aria-hidden="true"></i> View Details
+      </button>
+    </div>
+  </ng-template>

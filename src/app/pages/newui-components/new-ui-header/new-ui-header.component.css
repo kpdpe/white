@@ -1,0 +1,45 @@
+/* Keep the channel menu together; compact spacing fits all seven entries. */
+@media (min-width: 993px) {
+  .top-navbar .primary-menu > .primary-menu-list {
+    flex-wrap: nowrap;
+    margin-left: 0;
+  }
+  .top-navbar .primary-menu > .primary-menu-list > .list-group-item {
+    flex: 0 0 auto;
+  }
+  .top-navbar .primary-menu > .primary-menu-list > .list-group-item > .list-group-link {
+    padding: 16px 8px !important;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .top-navbar .primary-menu .MenuiconImage { width: 22px; height: 22px; object-fit: contain; }
+}
+
+/* Keep visible dropdown links above page banners for mouse, keyboard and touch. */
+.more-menu-toggle { border: 0; background: transparent; font: inherit; color: inherit; }
+.moreiconsParentmenu .moreiconsSubMenu { transition: opacity 120ms ease; }
+@media (min-width: 993px) {
+  .moreiconsParentmenu .moreiconsSubMenu { top: 100%; }
+  .moreiconsParentmenu:hover .moreiconsSubMenu,
+  .moreiconsParentmenu:focus-within .moreiconsSubMenu,
+  .moreiconsParentmenu.more-menu-open .moreiconsSubMenu {
+    visibility: visible; opacity: 1; top: 100%; z-index: 1050;
+  }
+}
+
+/* A continuous hover target: global list margins must not separate More from its links. */
+@media (min-width: 993px) {
+  .top-navbar .primary-menu .moreiconsParentmenu > .moreiconsSubMenu {
+    margin: 0; left: auto; right: 0; min-width: 180px; top: 100%;
+    z-index: 1050;
+    transition: opacity 120ms ease 400ms, visibility 0s linear 520ms;
+  }
+  .top-navbar .primary-menu .moreiconsParentmenu:hover > .moreiconsSubMenu,
+  .top-navbar .primary-menu .moreiconsParentmenu:focus-within > .moreiconsSubMenu,
+  .top-navbar .primary-menu .moreiconsParentmenu.more-menu-open > .moreiconsSubMenu {
+    visibility: visible; opacity: 1; z-index: 1050;
+    transition: opacity 120ms ease, visibility 0s;
+  }
+}
+
+@media (min-width: 993px) { .top-navbar .primary-menu .primary-menu-list > .list-group-item.moreiconsParentmenu { position: relative; } }

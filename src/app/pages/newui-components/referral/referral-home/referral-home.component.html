@@ -1,0 +1,131 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<section class="data-section data-section-bg-color" *ngIf="campaignsData">
+  <article class="container-new">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="wl-blog-details-tabs p-0 bg-transparent border-0">
+          <section class="wl-tabs-box">
+            <ul class="nav nav-tabs mvTabsList align-items-center mb-0 w-100" id="mvLTabs" role="tablist" style="width: 108%;">
+              <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0"
+                   *ngIf="campaignsData?.account_type == 'organization'">
+                <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">
+                  {{campaignsData?.account_type == "user" ? openCampaignsData?.owner_name : campaignsData?.campaign}}
+                </h3>
+              </div>
+              <ng-container *ngIf="campaign?.video_url?.trim()">
+                <span (click)="showVideo(campaign?.video_url)">
+                <li class="ms-1" *ngIf="!showVideoFlag && campaign.video_url != ''">
+                  <a class="playyoutubebtn">
+                    <i class="bi bi-youtube d-flex align-items-center"></i>
+                  </a>
+                </li>
+                <li class="ms-1" *ngIf="showVideoFlag">
+                  <a class="imagebtn">
+                    <i class="bi bi-image-fill d-flex align-items-center"></i>
+                  </a>
+                </li>
+                </span>
+              </ng-container>
+            </ul>
+            <div class="row w-100 m-0 AllTbasContentRow">
+              <div class="col-lg-5 col-md-5 col-sm-12 col-12 order-lg-0 order-md-0 order-sm-1 order-1 px-lg-3 px-md-3 px-sm-0 px-0">
+                <div class="lefthandBoardContent py-3 row w-100 m-0">
+                  <div class="firtNameList order-lg-0 order-md-0 order-sm-1 order-1 col-12 p-0">
+                    <h3 class="sub-title mb-lg-0 mb-md-2 mb-sm-2 mb-2 light-text ">{{ programData ? programData.program_name : 'Earn &#36; Spreading the World'}}</h3>
+                  </div>
+                  <!-- Social Links Buttons -->
+                  <div class="side-social-action-wl bg-transparent d-flex flex-wrap align-items-center order-lg-2 order-md-2 order-sm-0 order-0 col-12 p-0 my-2">
+                    <div class="position-relative mb-3">
+                      <iframe [src]="faceBookLikeUrl | safe" width="80" height="30" id="iframe" onclick="loginWithFacebook()"
+                              style="border: none; overflow: hidden;display: none;" scrolling="no" frameborder="0" allowfullscreen="true"
+                              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                      </iframe>
+                    </div>
+                    <a (click)="openShareDialogue()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                    <a (click)="instagramUrlShare()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                    <a (click)="threadShare()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-threads"></i>
+                    </a>
+                    <a (click)="twitterShare()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a (click)="whatsappShare()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a (click)="emailUrl()"
+                        class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                    <a (click)="nextdoorShare()"
+                      class="btn socialBtnsLinks custom-btn py-1 px-2 social-media-icon-bg-color me-lg-1 me-md-1 me-sm-2 me-0 mb-3">
+                      <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path class="social-media-icon-bg-color" 
+                              [class.n-social-fill]="individualid"
+                              d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"
+                              fill-rule="evenodd" 
+                              clip-rule="evenodd" />
+                      </svg>
+                    </a>
+                  </div>
+                  <!-- Tabs Sections -->
+                  <div class="tab-content mvTabsContent-view order-lg-1 order-md-1 order-sm-2 order-2" id="mvTabsContent">
+                    <div class="tab-pane fade show active addCampView" id="addCampBox" role="tabpanel" aria-labelledby="addCampBox-tab">
+                      <div class="campBoxContent">
+                        <div class="row m-0 w-100 py-2">
+                          <div class="col-lg-12 col-md-12 col-sm-12 col-12 align-self-center p-0">
+                            <p class="sub-para pb-0 pt-2 mb-0">
+                              <span class="collapsable float-left">
+                                {{ (programData?.program_description?.length > firstCount) ? (programData?.program_description | slice:0:counter)+'..':(programData?.program_description) }}
+                              </span>
+                              <span class="readTxt" *ngIf="(programData?.program_description?.length>100)" (click)="toggleSkil()">
+                                {{showTxt}}
+                              </span>
+                              <!-- {{ programData?.program_description }} -->
+                            </p>
+                            <p class="sub-para pb-0 pt-1 mt-4 mb-0">
+                              <span><h6>Your Code: <strong>{{ referralCode }}</strong></h6></span>
+                            </p>
+                            <button type="button" class="b-block referral-btn mt-4 mb-2 w-50" id="copyReferralBtn" title="Click to copy your referral link" (click)="getReferralLinkForSharing(true)">
+                              Copy Referral Link
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 col-md-7 col-sm-12 col-12 order-lg-1 order-md-1 order-sm-0 order-0 p-0">
+                <div class="image-content-right-sides position-relative">
+                  <div class="row w-100 m-0">
+                    <div class="col-12 p-0 order-lg-0 order-md-0 order-sm-1 order-1">
+                      <div class="iframeVideoMW position-relative">
+                        <img  class="defaultViewBigTileImg--box img-bg" src="../../../../../assets/images/Newui-image/referral_landing_page.webp">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<div class="container py-5" *ngIf="noReferralFounds">
+  <div class="card">
+    <div class="card-body">
+      <h1 class="text-center voilet-txt">No Referral Program available for sharing</h1>
+    </div>
+  </div>
+</div>

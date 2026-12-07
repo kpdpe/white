@@ -1,0 +1,67 @@
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<main class="product-detail-page lightWihteLabel">
+  <nav class="detail-toolbar" aria-label="Product navigation">
+    <a class="channel-back-action back-link" [routerLink]="['/shop/products',storeId]" [queryParams]="fetchedParams"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+    <div><button class="find-order" type="button" (click)="onSearchClick()"><i class="bi bi-receipt" aria-hidden="true"></i> Find an order</button><a class="detail-cart" [routerLink]="['/shop/store/checkout']" [queryParams]="fetchedParams"><i class="bi bi-cart3" aria-hidden="true"></i> View cart <span>{{common.getCartProductBadge(organizationid,common.storeCartType)}}</span></a></div>
+  </nav>
+  <form class="product-detail-layout" [formGroup]="form" (ngSubmit)="addToCart()" *ngIf="form && storeItemDetail?.storefront_item_id">
+    <div class="detail-image"><img *ngIf="storeItemDetail.image_url; else noProductImage" [src]="storeItemDetail.image_url" [alt]="storeItemDetail.name"><ng-template #noProductImage><i class="bi bi-bag-heart" aria-hidden="true"></i></ng-template></div>
+    <section class="detail-content" aria-labelledby="product-title">
+      <a class="detail-store" [routerLink]="['/shop/products',storeId]" [queryParams]="fetchedParams"><i class="bi bi-shop" aria-hidden="true"></i> {{storeDetail?.name}}</a>
+      <h2 id="product-title">{{storeItemDetail.name}}</h2>
+      <p class="detail-price">{{storeItemDetail.price | currency:'USD'}}</p>
+      <p class="detail-description">{{storeItemDetail.description}}</p>
+      <div class="detail-options">
+                                <ng-container *ngFor="let attributesForm of getAttributesControls().controls; let i=index">
+                                    <div [formGroup]="attributesForm">
+                                        <div class="attribute-box-production-option">
+                                            <h6 class="product-name-extra-variation mb-2">{{attributesForm.value.name}} :</h6>
+                                            <ng-container *ngIf="attributesForm.value.data.length >  0">
+                                                <ejs-tooltip target='.btn-outline-primary'>
+                                                    <div class="btn-group" role="group" [attr.aria-label]="attributesForm.value.name">
+                                                        <ng-container
+                                                            *ngFor="let field of attributesForm.value.data ; let j=index">
+                                                            <input type="radio" class="btn-check" [value]="field" (change)="attributeFieldChange()"
+                                                                formControlName="selectedData"
+                                                                [id]="field.label +'_' + attributesForm.value.storefront_item_attribute_id"
+                                                                autocomplete="off">
+                                                            <label class="btn btn-outline-primary " data-bs-toggle="tooltip"
+                                                                [title]="field.description"
+                                                                [for]="field.label +'_' + attributesForm.value.storefront_item_attribute_id">
+                                                                {{field.label}}
+                                                            </label>
+        
+                                                        </ng-container>
+                                                    </div>
+                                                </ejs-tooltip>
+                                            </ng-container>
+                                            
+                                            <div class="pleaseSelectDataInfo"
+                                                *ngIf="attributesForm.controls['selectedData'].invalid &&
+                                            (attributesForm.controls['selectedData'].touched || attributesForm.controls['selectedData'].dirty ) && attributesForm.controls['selectedData'].errors">
+                                                <small class="text-danger"
+                                                    *ngIf="attributesForm.controls['selectedData'].errors.required || attributesForm.controls['selectedData'].errors.whitespace ">
+                                                    Please select {{attributesForm.value.name}}
+                                                </small>
+                                            </div>
+        
+        
+                                        </div>
+                                    </div>
+        
+                                </ng-container>
+
+
+      </div>
+      <div class="quantity-section"><label for="product-quantity">Quantity</label><div class="quantity-control">
+        <button type="button" (click)="minus()" [disabled]="inputnumber <= 1" aria-label="Decrease quantity"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+        <input id="product-quantity" type="number" min="1" step="1" [(ngModel)]="inputnumber" formControlName="quantity" aria-describedby="quantity-error">
+        <button type="button" (click)="plus()" aria-label="Increase quantity"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+      </div><p id="quantity-error" class="detail-error" *ngIf="form.controls['quantity'].invalid && (form.controls['quantity'].touched || form.controls['quantity'].dirty)" role="alert">Please enter a quantity of at least 1.</p></div>
+      <p class="stock-message" *ngIf="form.value.isOutOfStock" role="status"><i class="bi bi-info-circle" aria-hidden="true"></i> This selection is out of stock. Please choose another option.</p>
+      <div class="detail-actions"><button class="add-cart" type="submit" [disabled]="form.value.isOutOfStock"><i class="bi bi-cart-plus" aria-hidden="true"></i> {{form.value.isOutOfStock ? 'Out of stock' : 'Add to Cart'}}</button><button class="continue-shopping" type="button" (click)="backToShoping()">Continue shopping</button></div>
+      <a class="checkout-link" [routerLink]="['/shop/store/checkout']" [queryParams]="fetchedParams">Proceed to checkout <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </section>
+  </form>
+  <aside class="detail-help"><div><i class="bi bi-receipt" aria-hidden="true"></i><span><strong>Looking for a previous order?</strong><br>Find your order details and purchase history.</span></div><a [routerLink]="['/shop/store/order']" [queryParams]="fetchedParams">Find an order <i class="bi bi-arrow-right" aria-hidden="true"></i></a></aside>
+</main>

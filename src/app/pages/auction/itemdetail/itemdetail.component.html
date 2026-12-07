@@ -1,0 +1,55 @@
+<main class="auction-catalog" [attr.aria-busy]="loading">
+  <nav class="catalog-navigation" aria-label="Auction navigation">
+    <label class="auction-picker" *ngIf="auctionData.length > 1">Viewing auction
+      <select aria-label="Viewing auction" [ngModel]="auctionId" (ngModelChange)="onAuctionChange($event)">
+        <option *ngFor="let auction of auctionData" [value]="auction.event_id">{{auction.name}}</option>
+      </select>
+    </label>
+    <a *ngIf="selectedAuction" [routerLink]="['/auction', auctionId]" [queryParams]="fetchedParams">Auction details <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </nav>
+  <p class="catalog-state" role="status" *ngIf="loading">Loading auction items…</p>
+  <div class="catalog-state" role="alert" *ngIf="loadError && !loading">
+    <p>{{loadError}}</p><button type="button" (click)="retry()">Retry</button>
+  </div>
+  <p class="catalog-state" *ngIf="!loading && !loadError && !selectedAuction" role="status">No auctions are available right now. Please check back soon.</p>
+
+  <ng-container *ngIf="selectedAuction && !loading && !loadError">
+    <header class="auction-context">
+      <div class="auction-title-row"><h2>{{selectedAuction.name}}</h2><span class="auction-status">{{status}}</span></div>
+      <p class="auction-support" *ngIf="supporting">Supporting: <strong>{{supporting}}</strong></p>
+      <p class="auction-schedule" *ngIf="status === 'Upcoming' && displayDate(selectedAuction.event_datetime)">Bidding opens {{displayDate(selectedAuction.event_datetime)}}</p>
+      <p class="auction-schedule" *ngIf="closes">{{status === 'Ended' ? 'Ended' : 'Closes'}} {{closes}}</p>
+      <details *ngIf="description">
+        <summary>About this auction</summary>
+        <p class="auction-description">{{description}}</p>
+      </details>
+    </header>
+
+    <section aria-labelledby="items-heading">
+      <div class="items-heading"><h2 id="items-heading">Explore Auction Items</h2><span>{{cards.length}} {{cards.length === 1 ? 'item' : 'items'}}</span></div>
+      <div class="discovery-toolbar" *ngIf="cards.length">
+        <label class="search-field">Search auction items
+          <input type="search" placeholder="Search auction items…" [(ngModel)]="search" (ngModelChange)="applyFilters()">
+        </label>
+        <label *ngIf="categories.length">Category
+          <select aria-label="Category" [(ngModel)]="category" (ngModelChange)="applyFilters()"><option value="">All categories</option><option *ngFor="let option of categories" [value]="option">{{option}}</option></select>
+        </label>
+        <label>Sort by
+          <select aria-label="Sort by" [(ngModel)]="sort" (ngModelChange)="applyFilters()">
+            <option value="default">Default order</option><option value="ending" *ngIf="hasDeadlines">Ending soon</option>
+            <option value="price-low" *ngIf="hasPrices" [disabled]="bidsLoading">Price: Low to High</option><option value="price-high" *ngIf="hasPrices" [disabled]="bidsLoading">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+      <p class="catalog-note" role="status" *ngIf="bidsLoading">Loading current bids. Starting bids are shown for now.</p>
+      <p class="catalog-note" *ngIf="bidsUnavailable && !bidsLoading">Some current bids could not be loaded. Starting bids are shown where needed. <button type="button" (click)="retry()">Retry</button></p>
+      <div class="results-summary" *ngIf="cards.length"><span role="status" aria-live="polite">Showing {{visibleItems.length}} of {{results.length}} {{results.length === 1 ? 'item' : 'items'}}</span><button type="button" *ngIf="search || category || sort !== 'default'" (click)="resetFilters()">Clear filters</button></div>
+      <p class="catalog-state" role="status" *ngIf="!cards.length">No auction items available yet. Please check back soon.</p>
+      <div class="catalog-state" *ngIf="cards.length && !results.length"><p>No items match your search.</p><button type="button" (click)="resetFilters()">Clear filters</button></div>
+      <div class="item-grid">
+        <app-auction-item-card *ngFor="let item of visibleItems; trackBy: trackItem" [item]="item" [auctionId]="auctionId" [queryParams]="fetchedParams" [opens]="itemOpens(item)"></app-auction-item-card>
+      </div>
+      <button class="load-more" type="button" *ngIf="visibleCount < results.length" (click)="loadMore()">Load more items</button>
+    </section>
+  </ng-container>
+</main>

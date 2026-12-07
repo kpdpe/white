@@ -1,0 +1,34 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - echo "Installing dependencies..."
+      - npm install --legacy-peer-deps
+      - echo "Installing Angular CLI..."
+      - npm install -g @angular/cli@15.1.6
+
+  build:
+    commands:
+      - echo "Running Angular browser + SSR build..."
+      - ng build --configuration=stage
+      - ng run createjustice:server:stage
+
+  post_build:
+    commands:
+      - echo "Preparing Elastic Beanstalk deploy directory..."
+      - rm -rf deploy
+      - mkdir -p deploy
+      - cp -r dist deploy/
+      - cp Procfile deploy/
+      - cp package.json package-lock.json deploy/
+      - if [ -d .platform ]; then cp -r .platform deploy/; fi
+      - echo "Final deploy structure:"
+      - ls -R deploy
+
+artifacts:
+  base-directory: deploy
+  files:
+    - '**/*'

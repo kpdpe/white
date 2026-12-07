@@ -1,0 +1,225 @@
+
+<ng-container>
+
+    <app-event-purchase-header
+        *ngIf="moduleType === 'ticket'"
+        title="Purchase Package"
+        [eventId]="moduleId"
+        [queryParams]="fetchedParams"
+        tab="sponsorship"
+        [count]="getCartItemCount()">
+    </app-event-purchase-header>
+
+    <header class="channel-sponsor-header" *ngIf="moduleType !== 'ticket'">
+        <div>
+            <p>{{moduleLabel}} sponsorship</p>
+            <h1>Purchase Package</h1>
+        </div>
+
+        <button class="purchase-outline" type="button" (click)="goToCart()">
+            <i class="bi bi-cart3" aria-hidden="true"></i>
+            View cart ({{getCartItemCount()}})
+        </button>
+
+        <label class="channel-sponsor-selector">
+            Choose {{moduleLabel.toLowerCase()}}
+
+            <select
+                [value]="moduleId"
+                (change)="onModuleChange({value: $any($event.target).value})">
+
+                <option
+                    *ngFor="let item of moduleList"
+                    [value]="item.event_id">
+                    {{item.name}}
+                </option>
+
+            </select>
+        </label>
+    </header>
+
+    <p class="purchase-empty" *ngIf="loadingPackages" role="status">
+        Loading sponsorship packages…
+    </p>
+
+    <p class="purchase-empty" *ngIf="packageLoadError" role="alert">
+        Sponsorship packages could not be loaded.
+
+        <button type="button" (click)="getOrgModulesAndPackages()">
+            Try again
+        </button>
+    </p>
+
+    <section class="purchase-layout" *ngIf="!loadingPackages && !packageLoadError">
+
+        <aside class="event-overview" *ngIf="moduleData">
+
+            <img
+                *ngIf="moduleData.image_url"
+                [src]="moduleData.image_url"
+                [alt]="moduleData.name">
+
+            <h2>{{moduleData.name}}</h2>
+
+            <app-event-metadata
+                [event]="moduleData"
+                [full]="true">
+            </app-event-metadata>
+
+            <details *ngIf="moduleData.description">
+                <summary>About this {{moduleLabel.toLowerCase()}}</summary>
+                <p>{{moduleData.description}}</p>
+            </details>
+
+        </aside>
+
+        <div class="selection-panel">
+
+            <h2>Sponsorship packages</h2>
+
+            <p>
+                Support this {{moduleLabel.toLowerCase()}} by choosing a sponsorship package.
+            </p>
+
+            <p class="package-note">
+                Choose one package type per checkout. You can purchase multiple quantities when available.
+            </p>
+
+            <div class="event-package-grid">
+
+                <article
+                    class="package-option"
+                    *ngFor="let package of sponsorshipPackages; let packageIndex = index">
+
+                    <div
+                        class="package-preview"
+                        [style.min-height.px]="packagePreviewHeight">
+
+                        <div #packagePreview class="package-preview-content">
+
+                            <div class="package-title">
+
+                                <img
+                                    class="package-icon"
+                                    *ngIf="package.icon && !package.iconFailed"
+                                    [src]="package.icon"
+                                    alt=""
+                                    (error)="package.iconFailed = true">
+
+                                <i
+                                    *ngIf="!package.icon || package.iconFailed"
+                                    class="bi bi-star-fill"
+                                    aria-hidden="true">
+                                </i>
+
+                                <div>
+                                    <h3>{{package.name}}</h3>
+                                    <strong>{{package.price | currency:'USD'}}</strong>
+                                </div>
+
+                            </div>
+
+                            <p class="package-description" *ngIf="package.description">
+                                {{package.description}}
+                            </p>
+
+                            <p class="admission-note" *ngIf="package.included_admissions">
+                                Includes {{package.included_admissions}} admissions per package
+                            </p>
+
+                            <ul class="package-benefits-preview" *ngIf="package.benefits?.length">
+                                <li *ngFor="let benefit of package.benefits | slice:0:3">
+                                    {{benefit}}
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <div class="package-expand-control">
+
+                        <button
+                            class="benefits-toggle"
+                            type="button"
+                            *ngIf="package.benefits?.length > 3"
+                            (click)="package.benefitsExpanded = !package.benefitsExpanded"
+                            [attr.aria-expanded]="!!package.benefitsExpanded"
+                            [attr.aria-controls]="'package-benefits-' + packageIndex">
+
+                            {{package.benefitsExpanded ? 'Show fewer benefits' : 'Show all benefits (' + package.benefits.length + ')'}}
+
+                        </button>
+
+                    </div>
+
+                    <ul
+                        class="package-benefits-remaining"
+                        *ngIf="package.benefitsExpanded && package.benefits?.length > 3"
+                        [id]="'package-benefits-' + packageIndex">
+
+                        <li *ngFor="let benefit of package.benefits | slice:3">
+                            {{benefit}}
+                        </li>
+
+                    </ul>
+
+                    <div class="package-actions">
+
+                        <label>
+                            Quantity
+
+                            <input
+                                type="number"
+                                min="1"
+                                step="1"
+                                [max]="package.quantity_remaining ?? package.quantity_available"
+                                [value]="package.purchaseQuantity || 1"
+                                (input)="package.purchaseQuantity = $any($event.target).value"
+                                [disabled]="!package.available || +(package.quantity_remaining ?? package.quantity_available) <= 0">
+
+                        </label>
+
+                        <button
+                            class="purchase-primary"
+                            type="button"
+                            (click)="selectPackage(package, package.purchaseQuantity || 1)"
+                            [disabled]="!package.available || +(package.quantity_remaining ?? package.quantity_available) <= 0">
+
+                            {{ +(package.quantity_remaining ?? package.quantity_available) <= 0 ? 'Sold out' : !package.available ? 'Unavailable' : 'Add to Cart' }}
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p *ngIf="!sponsorshipPackages.length" role="status">
+                No sponsorship packages are currently available.
+            </p>
+
+            <div class="selection-footer">
+
+                <a
+                    *ngIf="moduleType === 'ticket'"
+                    [routerLink]="['/event/eventdetail', moduleId]"
+                    [queryParams]="fetchedParams">
+                    ← Choose tickets
+                </a>
+
+                <a
+                    class="purchase-outline"
+                    [routerLink]="checkoutRoute"
+                    [queryParams]="fetchedParams">
+                    View Cart ({{getCartItemCount()}})
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</ng-container>

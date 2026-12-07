@@ -1,0 +1,26 @@
+:host { display: block; color: #101936; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.events-page { background: #fff; padding: 24px 0 40px; }
+.events-container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.event-listing { margin-top: 24px; }
+.event-toolbar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+label { display: grid; gap: 6px; font-size: .8rem; color: #566176; min-width: 0; }
+.search-control { flex: 1 1 260px; max-width: 440px; }
+input, select, button { min-height: 44px; border: 1px solid #dfe5ee; border-radius: 6px; padding: 9px 12px; color: #101936; background: white; font: inherit; max-width: 100%; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #1667d9; outline-offset: 2px; }
+button { color: #5b2ca0; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+.listing-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.listing-heading span { color: #566176; font-size: .8rem; }
+.events-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.state-panel { padding: 32px 20px; text-align: center; border: 1px solid #dfe5ee; border-radius: 8px; background: #f7f4fb; }
+.state-panel h2 { margin-bottom: 12px; }
+.availability-note { font-size: .875rem; margin-top: 12px; }
+.pagination-row, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.pagination-row { justify-content: space-between; margin-top: 20px; color: #566176; font-size: .875rem; }
+.pagination-row p { margin: 0; }
+@media(max-width: 1023px) { .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 639px) { .events-grid { grid-template-columns: minmax(0, 1fr); } .event-toolbar > * { width: 100%; max-width: none; flex-basis: 100%; } .events-page { padding-top: 16px; } }
+
+/* Long real venue names must not set the grid item's minimum width. */
+.event-toolbar select { min-width: 0; width: 100%; }

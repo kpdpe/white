@@ -1,0 +1,23 @@
+/* Tiles use the same always-visible purple icon row as Events. */
+.raffle-share.featured .share-options { display:flex; flex-wrap:wrap; overflow:visible; gap:3px; }
+.raffle-share .share-options button { background:#5b2ca0; border-color:#5b2ca0; color:white; }
+@media(pointer:coarse) { .raffle-share.featured .share-options button { flex:0 0 44px; min-width:44px; width:44px; min-height:44px; } }
+
+:host.tile-share { margin:0!important; flex:0 0 44px; width:44px; container-type:normal; }
+.tile-share-trigger { width:44px; height:44px; border:0; border-radius:50%; background:#eee6f8; color:#5b2ca0; font-size:20px; padding:10px; }
+.tile-share-trigger:hover { color:#5b2ca0; background:#edf8f0; }
+.tile-share-feedback { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.tile-share-panel { width:288px; max-width:calc(100vw - 56px); max-height:calc(100dvh - 100px); overflow-y:auto; color:#101348; }
+.tile-share-heading { display:flex; align-items:center; gap:8px; }
+.tile-share-heading h3 { flex:1; margin:0; font-size:16px; font-weight:700; }
+.tile-share-close { border:0; background:transparent; width:36px; height:36px; padding:6px; }
+.tile-share-panel p { font-size:12px; color:#526181; margin:0 0 12px; }
+.tile-share-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.tile-share-grid button { display:flex; flex-direction:column; gap:4px; border:0; background:transparent; color:#101348; font-size:11px; padding:5px; min-height:64px; min-width:0; }
+.tile-share-grid button:hover { background:#f7f3fc; }
+.tile-share-symbol { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#f1ecf8; color:#5b2ca0; font-size:22px; }
+
+.tile-share-panel, .tile-share-panel h3, .tile-share-panel button { font-family:var(--site-family, 'Poppins', sans-serif); }
+
+:host.tile-share { position:relative; }
+.tile-share-feedback.has-message { clip-path:none; width:max-content; max-width:200px; height:auto; right:0; top:44px; z-index:2; padding:6px 8px; border:1px solid #ded7ed; border-radius:5px; background:#fff; color:#087947; font-size:12px; box-shadow:0 2px 8px #2213421a; }

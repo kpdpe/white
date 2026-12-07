@@ -1,0 +1,7 @@
+:host { display:block; width:100%; min-width:0; }
+.fundraising-meter { padding:4px 0; color:#101348; }
+.meter-totals,.meter-caption { display:flex; align-items:baseline; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; }
+.raised { font-size:13px; } .raised strong { font-size:22px; font-weight:700; }
+.goal,.meter-caption { font-size:12px; color:#526181; } .goal strong { color:#101348; }
+.meter-explanation { font-size:13px; line-height:1.5; color:#526181; margin:8px 0; }
+.meter-caption { margin-top:8px; }

@@ -1,0 +1,360 @@
+<!-- Default Footer -->
+<footer class="main-footer" *ngIf="!isEmbedded && (!campaignsData || selectedFooterColumn === 'Default')">
+    <article class="container-new">
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 col-sm-12 col-12">
+                <div class="footer-company-details">
+                    <img loading="lazy" src="../../../../assets/images/logo.webp" class="img-fluid footerLogo"
+                        alt="Brand Footer Logo" />
+                    <p class="footerline my-3">
+                        We simplify fundraising so you can focus on changing the world.
+                    </p>
+                    <div class="social-footer-menu d-flex align-items-center">
+                        <a href="https://www.facebook.com/people/gogiveanywherecom/61551488106306/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href="https://x.com/GoGiveAnywhere" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.linkedin.com/company/giveanywhere" target="_blank">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@GiveAnywhere" target="_blank">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                        <a href="https://www.instagram.com/gogiveanywhere/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-sm-6 col-6">
+                <h5 class="footer-title">
+                    Company <span class="light-text">Link</span>
+                </h5>
+                <div class="footer-list">
+                    <a [href]="website_home" target="_blank">Home</a>
+                    <!-- <a >Solution</a> -->
+                    <a [href]="website_about" target="_blank">About</a>
+                    <!-- <a routerLink='pricing'>Pricing</a>
+                    <a routerLink='contactus'>Contact</a> -->
+
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-6 otherCol">
+                <h5 class="footer-title">
+                    Other Site <span class="light-text">Link</span>
+                </h5>
+                <div class="footer-list">
+                    <a [routerLinkActive]="['active']" [routerLink]="['privacypolicy']">Data Deletion Policy</a>
+                    <!-- <a ></a> -->
+                    <a routerLink='termsofservice'>Terms and Condition</a>
+                    <!-- <a routerLink='contactus'>Need Support?</a> -->
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12 col-12 contactCol-ftr">
+                <h5 class="footer-title">
+                    Contact <span class="light-text">Link</span>
+                </h5>
+                <div class="footer-list contact-list-ftr">
+                    <!-- <a href="tel:(949) 522-6692">(949) 522-6692</a> -->
+                    <a href="mailto:Support@GoGiveAnywhere.com">Support&#64;GoGiveAnywhere.com</a>
+                    <a class="none-underline-link">2512 Chambers Rd, Suite #105, Tustin, CA 92780</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider-ftr"/>
+        <div class="row">
+            <div class="col-lg-4 col-md-4  col-sm-12 col-12">
+                <a class="btn custom-btn pinkBtn" (click)="signup()" >Create Free Account now</a>
+            </div>
+            <div class="col-lg-8 col-md-8 col-sm-12 col-12">
+                <p class="footerline text-end copyRightText">© 2025 All Rights Reserved By GiveAnywhere.</p>
+            </div>
+        </div>
+    </article>
+</footer>
+
+
+<!-- Mega Footer -->
+<footer class="main-footer mega-footer bg-white border-top" *ngIf="!isEmbedded && campaignsData && selectedFooterColumn === 'Mega'">
+    <div class="top_footer_social hero-section-bg-color py-4" >
+        <article class="container container-new">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="creat_account text-lg-start text-md-start text-sm-center text-center">
+                        <a class="btn custom-btn pinkBtn w-auto mb-lg-0 mb-md-0 mb-sm-2 mb-2" (click)="signup()" >Create Free Account now</a>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-6 col-sm-6 col-12 align-self-center">
+                    <div class="three-row-footer-social-menu flow-smenu-icon d-flex align-items-center my-2 justity-content-lg-end justify-content-md-end justify-content-sm-center justify-content-center">
+                        <a class="fs-4 text-white" href="https://www.facebook.com/people/gogiveanywherecom/61551488106306/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a class="fs-4 text-white" href="https://x.com/GoGiveAnywhere" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                        <a class="fs-4 text-white" href="https://www.linkedin.com/company/giveanywhere" target="_blank"><i class="bi bi-linkedin"></i></a>
+                        <a class="fs-4 text-white" href="https://www.youtube.com/channel/UC-9CxaXqd_10MVhyQtY2CbA" target="_blank"><i class="bi bi-youtube"></i></a>
+                        <a class="fs-4 text-white" href="https://www.instagram.com/gogiveanywhere/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+    <div class="block_menu_section pt-5 pb-lg-5 pb-md-4 pb-sm-4 pb-4">
+        <article class="container container-new">
+            <div class="row">
+
+                <div class="col-lg-3 col-md-12 col-sm-12 col-12 order-lg-0 order-md-1 order-sm-1 order-1">
+                    <div class="linksoptions-footer pt-lg-0 pt-md-4 pt-sm-4 pt-4 mt-lg-0 mt-md-4 mt-sm-4 mt-4">
+                        <img loading="lazy" src="../../../../assets/images/logo.webp" class="img-fluid w-100"
+                            alt="Brand Footer Logo" style="max-width: 160px;"/>
+                        <p class="footerline mt-2 mb-0">
+                            We simplify fundraising so you can focus on changing the world.
+                        </p>
+                    </div>
+                </div>
+                <div *ngFor="let column of footerColumns" class="col-lg-3 col-md-4 col-sm-12 col-12 order-lg-1 order-md-0 order-sm-0 order-0">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        {{ column?.mainTitle }} <span *ngIf="column.styledTitle" class="light-text">{{ column?.styledTitle }}</span>
+                    </h5>
+                    <div class="footer-list">
+                        <ng-container *ngFor="let item of column?.items">
+
+                            <ng-container *ngIf="item.link; else noLink">
+                                <a [href]="formatExternalLink(item.link)" target="_blank">
+                                    {{ item.label }}
+                                </a>
+                            </ng-container>
+
+                            <ng-template #noLink>
+                                <a class="none-underline-link" role="text">
+                                    {{ item.label }}
+                                </a>
+                            </ng-template>
+
+                        </ng-container>
+                    </div>
+                </div>
+                <!-- <div class="col-lg-2 col-md-4 col-sm-12 col-12 ">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        Company <span class="light-text">Link</span>
+                    </h5>
+                    <div class="footer-list">
+                        <a [href]="website_home" target="_blank">Home</a>
+                        <!-- <a >Solution</a> --
+                        <a [href]="website_about" target="_blank">About</a>
+                        <!-- <a routerLink='pricing'>Pricing</a>
+                        <a routerLink='contactus'>Contact</a> --
+
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-12 col-12">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        Other Site <span class="light-text">Link</span>
+                    </h5>
+                    <div class="footer-list">
+                        <a [routerLinkActive]="['active']" [routerLink]="['privacypolicy']">Data Deletion Policy</a>
+                        <!-- <a ></a> --
+                        <a routerLink='termsofservice'>Terms and Condition</a>
+                        <!-- <a routerLink='contactus'>Need Support?</a> --
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-12 col-12 contactCol-ftr">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        Contact <span class="light-text">Link</span>
+                    </h5>
+                    <div class="footer-list contact-list-ftr">
+                        <a href="tel:(949) 522-6692">(949) 522-6692</a>
+                        <a href="mailto:Support@GoGiveAnywhere.com">Support&#64;GoGiveAnywhere.com</a>
+                        <a class="none-underline-link">2512 Chambers Rd, Suite #105, Tustin, CA 92780</a>
+                    </div>
+                </div> -->
+            </div>
+        </article>
+    </div>
+    <div class="coypRightBlock scan-QR-code-section py-2">
+        <article class="container container-new">
+            <div class="row">
+                <div class="col-12">
+                    <p class="footerline copyRightText my-0 text-center text-white">© 2025 All Rights Reserved By GiveAnywhere.</p>
+                </div>
+            </div>
+
+        </article>
+    </div>
+</footer>
+
+
+
+<!-- Call-To-Action Footer-->
+<footer class="main-footer callToAction-footer bg-white border-top" *ngIf="!isEmbedded && campaignsData && selectedFooterColumn === 'Call To Action'">
+
+    <div class="block_menu_section pt-5">
+        <article class="container container-new">
+            <div class="row">
+
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                    <h5 class="footer-title text-center mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        {{ footerColumns[0].mainTitle }} <span *ngIf="footerColumns[0]?.styledTitle" class="light-text">{{ footerColumns[0].styledTitle }}</span>
+                    </h5>
+                    <div class="footer-list d-flex flex-wrap justify-content-center">
+                        <ng-container *ngFor="let item of footerColumns[0]?.items">
+
+                            <ng-container *ngIf="item.link; else noLink">
+                                <a class="me-3 d-inline-block" [href]="formatExternalLink(item.link)" target="_blank">
+                                    {{ item.label }}
+                                </a>
+                            </ng-container>
+
+                            <ng-template #noLink>
+                                <a class="none-underline-link" role="text">
+                                    {{ item.label }}
+                                </a>
+                            </ng-template>
+                        </ng-container>
+                    </div>
+
+                    <div class="creat_account text-center my-3">
+                        <a class="btn custom-btn pinkBtn mx-auto w-auto" (click)="signup()">Create Free Account now</a>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                    <div class="centerFooter-footer border-top py-4 my-4 text-center">
+                        <img loading="lazy" src="../../../../assets/images/logo.webp" class="img-fluid w-100"
+                            alt="Brand Footer Logo" style="max-width: 160px;"/>
+                        <p class="footerline mt-2 mb-0">
+                            We simplify fundraising so you can focus on changing the world.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+     <div class="top_footer_social hero-section-bg-color py-4" >
+        <article class="container container-new">
+            <div class="row">
+                <div class="col-12">
+                    <div class="footer-list d-flex flex-wrap justify-content-lg-between justify-content-md-between justify-content-sm-center justify-content-center">
+                        <!-- <a class="text-white none-underline-link my-2 text-lg-start text-md-start text-sm-center text-center mx-lg-0 mx-md-0 mx-sm-2 mx-2" href="tel:(949) 522-6692"><i class="bi bi-phone-fill me-2"></i>(949) 522-6692</a> -->
+
+                        <a  class="none-underline-link text-white my-2 text-center mx-lg-0 mx-md-0 mx-sm-2 mx-2"><i class="bi bi-pin-map-fill me-2"></i> 2512 Chambers Rd, Suite #105, Tustin, CA 92780</a>
+
+                        <a class="text-white none-underline-link my-2 text-lg-end text-md-end text-sm-center text-center mx-lg-0 mx-md-0 mx-sm-2 mx-2" href="mailto:Support@GoGiveAnywhere.com"><i class="bi bi-mailbox2 me-2"></i> Support&#64;GoGiveAnywhere.com</a>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+    </div>
+    <div class="coypRightBlock scan-QR-code-section py-2">
+        <article class="container container-new">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 align-self-center">
+                    <p class="footerline copyRightText my-0 text-md-start text-sm-center text-center text-white">© 2025 All Rights Reserved By GiveAnywhere.</p>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 align-self-center">
+                    <div class="calltoAction-row-footer-social-menu d-flex align-items-center my-2 justity-content-lg-end justify-content-md-end justify-content-sm-center justify-content-center">
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://www.facebook.com/people/gogiveanywherecom/61551488106306/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://x.com/GoGiveAnywhere" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://www.linkedin.com/company/giveanywhere" target="_blank"><i class="bi bi-linkedin"></i></a>
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://www.youtube.com/@GiveAnywhere" target="_blank"><i class="bi bi-youtube"></i></a>
+                        <a class="fs-6 text-white cursor-pointer" href="https://www.instagram.com/gogiveanywhere/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+    </div>
+</footer>
+
+<!-- Hybrid Footer-->
+<footer class="main-footer hybrid-footer bg-white border-top" *ngIf="!isEmbedded && campaignsData && selectedFooterColumn === 'Hybrid'">
+
+    <div class="block_menu_section pt-5 pb-lg-5 pb-md-2 pb-sm-2 pb-2">
+        <article class="container container-new">
+            <div class="row">
+
+                <div class="col-lg-4 col-md-12 col-sm-12 col-12 order-lg-0 order-md-1 order-sm-1 order-1">
+                    <div class="linksoptions-footer pt-lg-0 pt-md-4 pt-sm-4 pt-4 mt-lg-0 mt-md-4 mt-sm-4 mt-4 text-lg-start text-md-center text-sm-center text-start">
+                        <img loading="lazy" src="../../../../assets/images/logo.webp" class="img-fluid w-100 mb-2"
+                            alt="Brand Footer Logo" style="max-width: 160px;"/>
+                        <p class="footerline mt-2 mb-0">
+                            We simplify fundraising so you can focus on changing the world.
+                        </p>
+                         <div class="creat_account my-3 ">
+                            <a class="btn custom-btn pinkBtn w-auto mb-lg-0 mb-md-0 mb-sm-2 mb-2" (click)="signup()" >Create Free Account now</a>
+                        </div>
+                    </div>
+                </div>
+                <div *ngFor="let column of footerColumns" class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        {{ column.mainTitle }} <span *ngIf="column.styledTitle" class="light-text">{{ column.styledTitle }}</span>
+                    </h5>
+                    <div class="footer-list">
+                        <ng-container *ngFor="let item of column?.items">
+                            <ng-container *ngIf="item.link; else noLink">
+                                <a [href]="formatExternalLink(item.link)" target="_blank">
+                                    {{ item.label }}
+                                </a>
+                            </ng-container>
+
+                            <ng-template #noLink>
+                                <a class="none-underline-link" role="text">
+                                    {{ item.label }}
+                                </a>
+                            </ng-template>
+
+                        </ng-container>
+                    </div>
+                </div>
+
+                <!-- <div class="col-lg-4 col-md-6 col-sm-6 col-12 ">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        Company <span class="light-text">Link</span>
+                    </h5>
+                    <div class="footer-list">
+                        <a [href]="website_home" target="_blank">Home</a>
+                        <!-- <a >Solution</a> --
+                        <a [href]="website_about" target="_blank">About</a>
+                        <!-- <a routerLink='pricing'>Pricing</a>
+                        <a routerLink='contactus'>Contact</a> --
+                         <a [routerLinkActive]="['active']" [routerLink]="['privacypolicy']">Data Deletion Policy</a>
+                        <!-- <a ></a> --
+                        <a routerLink='termsofservice'>Terms and Condition</a>
+                        <!-- <a routerLink='contactus'>Need Support?</a> --
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 contactCol-ftr">
+                    <h5 class="footer-title mt-lg-0 mt-md-0 mt-sm-2 mt-2 mb-lg-4 mb-md-4 mb-sm-3 mb-3">
+                        Contact <span class="light-text">Link</span>
+                    </h5>
+                    <div class="footer-list contact-list-ftr">
+                        <a href="tel:(949) 522-6692">(949) 522-6692</a>
+                        <a href="mailto:Support@GoGiveAnywhere.com">Support&#64;GoGiveAnywhere.com</a>
+                        <a class="none-underline-link">2512 Chambers Rd, Suite #105, Tustin, CA 92780</a>
+                    </div>
+                </div> -->
+            </div>
+        </article>
+    </div>
+
+    <div class="coypRightBlock scan-QR-code-section py-2">
+        <article class="container container-new">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 align-self-center px-0 px-md-2">
+                    <p class="footerline copyRightText my-0 text-md-start text-sm-center text-center text-white">© 2025 All Rights Reserved By GiveAnywhere.</p>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 align-self-center">
+                    <div class="calltoAction-row-footer-social-menu d-flex align-items-center my-2 justity-content-lg-end justify-content-md-end justify-content-sm-center justify-content-center">
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://www.facebook.com/people/gogiveanywherecom/61551488106306/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://x.com/GoGiveAnywhere" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://www.linkedin.com/company/giveanywhere" target="_blank">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a class="fs-6 text-white me-3 cursor-pointer" href="https://www.youtube.com/@GiveAnywhere" target="_blank">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                        <a class="fs-6 text-white cursor-pointer" href="https://www.instagram.com/gogiveanywhere/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+    </div>
+</footer>

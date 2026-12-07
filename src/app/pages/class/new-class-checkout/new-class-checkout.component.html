@@ -1,0 +1,361 @@
+<header class="channel-flow-heading"><h1>Class signup checkout</h1><p>Review your sessions and complete your registration.</p><div class="channel-flow-steps"><span>1. Choose sessions</span><strong>2. Your cart</strong><span>3. Checkout &amp; payment</span><span>4. Confirmation</span></div></header>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+<section class="data-section lightWihteLabel class-cart-page">
+  <section class="shopping_expreience_main">
+    <div class="container-new formqrtCardboard">
+      <div class="shopping_expreience_row" *ngIf="cartClassTypes?.length">
+        <div class="shopping_expreience_cart_header">
+          <h2>Your cart · {{cartItemsList.length}} {{cartItemsList.length === 1 ? 'session' : 'sessions'}}</h2>
+          <p *ngIf="cartClassTypes?.length > 0">
+            Review your selected sessions and attendees.
+          </p>
+
+        </div>
+        <div class="row w-100 m-0 class-cart-layout">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-12 px-0 order-lg-0 order-md-0 order-sm-1 order-1">
+            <div class="shopping_expreience_cart_item">
+              <div class="shopping_expreience_cart_item_block">
+                <div
+                  class="product-details-checkoutSection checkoutselectedListsItems eventCardCheckoutBoxes row m-0 w-100">
+                  
+                  <div *ngFor="let classType of cartItemsList; let i = index" class="col-lg-12 col-md-12 col-sm-12 col-12 px-0 mb-2">
+                    
+                    <div  class="cardProductViewSingle_item row w-100 mx-auto mb-0 mt-1">
+
+                      
+                      <div class="shopping_expreience_cart_img col-lg-2 col-md-2 col-sm-4 col-12">
+                        <img  [src]="classType.image_url" alt="{{classType.name}}" class="storeListedImageView w-100 h-100">
+                      </div>
+
+                      
+                      <div class="nameCartandQuantity col-lg-6 col-md-6 col-sm-8 col-12">
+                        <h2>{{classType.name}}</h2><p class="session-warning" *ngIf="isExpiredSession(classType)">This session is no longer available. Remove it and choose another date.</p>
+
+                        <p class="descEventDetails">
+                          <i class="bi bi-calendar-event session-detail-icon" aria-hidden="true"></i><span class="visually-hidden">Date: </span>
+                          <span>{{ classType.class_date | date:'M/d/yyyy'}} at {{ classType.start_time_only }}</span>
+                        </p>
+
+                        <p class="descEventDetails">
+                          <i class="bi bi-building session-detail-icon" aria-hidden="true"></i><span class="visually-hidden">Venue: </span> {{classType.location_name}}
+                        </p>
+
+                        <p class="descEventDetails">
+                          <i class="bi bi-geo-alt session-detail-icon" aria-hidden="true"></i><span class="visually-hidden">Address: </span>
+                          <span class="text-uppercase">
+                            {{classType.location?.street_1}},
+                            {{classType.location?.street_2 ? classType.location?.street_2 + ',' : ''}}
+                            {{classType.location?.city}},
+                            {{classType.location?.state}},
+                            {{classType.location?.postal_code}}
+                          </span>
+                        </p>
+
+                        <p class="descEventDetails">
+                          <i class="bi bi-person session-detail-icon" aria-hidden="true"></i><span class="visually-hidden">Instructor: </span>
+                          <span>{{ classType.instructor }}</span>
+                        </p>
+                      </div>
+
+                      
+                      <div class="shopping_expreience_cart_info col-lg-4 col-md-4 col-sm-12 col-12">
+                        <div class="shopping_expreience_cart_title mt-lg-0 mt-md-0 mt-sm-4 mt-4">
+
+                          <div class="AttrbuteItemextraAll mt-0">
+
+                            
+                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content">
+                              <span>Price</span>
+                              <b class="ms-auto">{{ classType.price | currency:'USD' }}</b>
+                            </div>
+
+                            
+                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content"
+                              *ngIf="discountAmount && isDiscountApplicable(classType.class_id)">
+                              <ng-container *ngIf="promoCodeType == 'percent_discount'">
+                                <span>Discount</span>
+                                <span class="mindisctext green-txt ms-auto">
+                                  &#8722;{{getPercentage()}}%
+                                </span>
+                              </ng-container>
+                              <ng-container *ngIf="promoCodeType == 'fixed_amount_discount'">
+                                <span>$Off</span>
+                                <span class="mindisctext green-txt ms-auto">
+                                  &#8722;&#36;{{getDiscountAmount(classType.class_id)}}
+                                </span>
+                              </ng-container>
+                            </div>
+
+                            
+                            <div class="shopping_expreience_cart_total d-flex flex-row justify-content">
+                              <span>Total</span>
+                              <b class="ms-auto grossAmount">
+                                <ng-container
+                                  *ngIf="classType.quantity && !isDiscountApplicable(classType.class_id) || !promoCodeForm.value.promo_code?.trim()">
+                                  {{ (classType.price * classType.quantity) | currency:'USD' }}
+                                </ng-container>
+                                <ng-container
+                                  *ngIf="classType.quantity && isDiscountApplicable(classType.class_id) && promoCodeForm.value.promo_code?.trim()">
+                                  <span class="mindisctext">
+                                    {{ (classType.price * classType.quantity - getDiscountAmount(classType.class_id)) | currency:'USD'}}
+                                  </span>
+                                  <span class="min-cut-off-text">
+                                    {{ classType.price * classType.quantity | currency:'USD'}}
+                                  </span>
+                                </ng-container>
+                                <ng-container *ngIf="!classType.price">-</ng-container>
+                              </b>
+                            </div>
+                          </div>
+
+                          
+                          <div class="shopping_expreience_cart_qty_block mt-4 d-flex justify-content-between align-items-center">
+
+                            <div class="shopping_expreience_cart_qty d-flex align-items-center">
+                              <ejs-tooltip target='.form-switch'>
+                                <div class="form-check d-inline-flex py-1" title="Include session in checkout">
+                                  <input class="form-check-input" type="checkbox" [attr.aria-label]="'Include ' + classType.name + ' in checkout'" [(ngModel)]="classType.isSelected"
+                                    (change)="onSelectedChange(getClassTypeControls().controls[i], $event)" />
+                                </div>
+                              </ejs-tooltip>
+
+                              <div class="quantityboxCounting"><span class="attendees-label">Attendees</span>
+                                <span class="d-flex">
+                                  <button class="general_fund_for_info_btn btn d-flex" (click)="addOne(i)">
+                                    <i class="bi bi-plus-lg"></i>
+                                  </button>
+                                  <input class="form-control" type="number" autocomplete="off" name="cart-item-{{i+1}}"
+                                    [(ngModel)]="classType.quantity" (change)="onQuantityChange(i, $event)"
+                                    style="width: auto; max-width: 50px; text-align: center; border: 1px solid #dfdfdf; border-radius: 0;">
+                                  <button class="general_fund_for_info_btn btn d-flex" (click)="removeOne(i)">
+                                    <i class="bi bi-dash-lg"></i>
+                                  </button>
+                                </span>
+                              </div>
+                            </div>
+
+                            <ejs-tooltip target='.deletebtn'>
+                              <button type="button" class="shopping_expreience_cart_remove" title="Remove product"
+                                (click)="deleteClassType(i)">
+                                <i class="bi bi-trash3-fill"></i>
+                              </button>
+                            </ejs-tooltip>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div *ngIf="classType.quantity > classType.max_capacity">
+                      <small class="text-danger">
+                        Maximum allowed: {{ classType.max_capacity }}
+                      </small>
+                    </div>
+                    <ng-container *ngIf="!classType.isSelected">
+                      <p class="text-danger" style="line-height: unset !important;">
+                        Please select at least one class item to checkout
+                      </p>
+                    </ng-container>
+                    <div *ngIf="classType.quantity">
+                      <small class="text-danger" *ngIf="classType.quantity <= 0">
+                        Quantity is required
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 col-sm-12 col-12 shippingLoginBox order-lg-1 order-md-1 order-sm-0 order-0">
+<h2><i class="bi bi-receipt me-2" aria-hidden="true"></i>Order summary</h2><p class="session-warning" *ngIf="hasExpiredSessions" role="alert">A selected session has already passed or has an invalid date. Remove it and choose a new date before continuing.</p>          <div class="col-12">
+            <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="!discountAmount">
+              <strong class="ms-auto">Subtotal:</strong>
+              <span class="priceshowingTotal ms-2">
+                <strong class="last-amount-current">{{ getTotal() | currency:'USD'}}</strong>
+              </span>
+            </p>
+          </div>
+
+            <div class="shopping_expreience_login" *ngIf="!allowedToCheckout">
+              
+              <div class="d-flex flex-wrap align-items-center justify-content-end">
+                <button type="button" class="class-guest-primary" [disabled]="hasExpiredSessions || checkingRegistration" (click)="onGuestCheckout()">Continue as guest</button><button type="button" class="class-signin" [disabled]="hasExpiredSessions" (click)="onLogin()">Sign in</button>
+              </div>
+              <div class="shopping_expreience_login_block">
+                <div class="createAnAccountBtn d-flex align-items-center justify-content-end">
+
+                  <a class="shopping_expreience_login_title text-decoration-none" (click)="onCreateAccount()"
+                    style="cursor: pointer;">
+                    Create an account
+                  </a>
+                  <i class="bi bi-info-circle-fill shopping_expreience_login_title infoBtnItemsList ms-2"
+                    style="cursor: pointer;" (mouseenter)="toggleList(true)" (mouseleave)="toggleList(false)"></i>
+                </div>
+                <ul class="shopping_expreience_login_list hoverListItems" id="collapseListBenefitItems"
+                  [ngClass]="{'show': showList}">
+                  <li>
+                    <p>Track your purchase in your dashboard</p>
+                  </li>
+                  <li>
+                    <p>Add multiple shipping address</p>
+                  </li>
+                  <li>
+                    <p>
+                      Enjoy the benefits of membership <strong>sign up in less than minute - no cost to sign up</strong>
+                    </p>
+                  </li>
+                </ul>
+                <div class="shoping-button for-sm">
+                  <a type="submit" class="channel-back-action actionslightBtnLinks" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+                </div>
+
+              </div>
+            </div>
+            <div class=" position-relative contact GuestloginShopAuthForm"
+              *ngIf="countinueAsGuest || authService.isUserLoggedIn()">
+              <div class="shopping_expreience_cart_item_block pt-2">
+                <div class="shopping_expreience_cart_header pb-2">
+                  <h6><i class="bi bi-person me-2" aria-hidden="true"></i>Contact Information</h6>
+                </div>
+                <div class="contact_box pt-2">
+                  
+                  <ng-container *ngIf="authService.isUserLoggedIn() && userProfileData">
+                    <div class="pb-3">
+                      <h5 class="d-flex flex-wrap justify-content-space align-items-center"><span>Welcome
+                          {{userProfileData?.user_name}} </span> <a (click)="onLogout()"
+                          class="cursor-pointer ms-auto logoutoptionUser">Logout</a></h5>
+                    </div>
+                  </ng-container>
+                  <ng-container>
+                    <div class="form-content">
+                      <div class="row w-100 m-0" [formGroup]="getContactForm()" *ngIf="getContactForm()"
+                        style="margin: 0;">
+                        <div class="col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
+                          <ejs-textbox class="form-control " formControlName="email" placeholder="Email"
+                            [ngClass]="{ 'is-invalid': (getContactForm().controls['email'].touched ) && getContactForm().controls['email'].errors, 'is-valid': getContactForm().controls['email'].valid }"></ejs-textbox>
+                          <div
+                            *ngIf="getContactForm().controls['email'].invalid && (getContactForm().controls['email'].touched || getContactForm().controls['email'].dirty )">
+                            <small class="text-danger"
+                              *ngIf="getContactForm().controls['email'].errors.required || getContactForm().controls['email'].errors.whitespace ">
+                              Email is required
+                            </small>
+                            <small class="text-danger" *ngIf="getContactForm().controls['email'].errors.invalidEmail ">
+                              Please enter valid email
+                            </small>
+                          </div>
+                        </div>
+                        
+                      </div>
+                    </div>
+                    <div *ngIf="allowedToCheckout || authService.isUserLoggedIn()" class="form-group mb-3 pl-10">
+                      <div class="total-n-code justify-content-between"
+                        *ngIf="!promoCodeForm.value.promo_code?.trim() || promoCodeForm.invalid">
+                        <a (click)="openPromoCodeModal(addPromoCodeModal)"
+                          class="form-group cursor-pointer voilet-txt promo-code-link text-end mt-3"
+                          onmouseover="this.style.color = '#C70039';">
+                          <span *ngIf="!promoCodeForm.value.promo_code?.trim() || promoCodeForm.invalid">
+                            <b>Have Promo Code(s)?</b>
+                          </span>
+                        </a>
+                      </div>
+                      <div class="total-n-code" *ngIf="promoCodeForm.value.promo_code?.trim() && promoCodeForm.valid">
+                        <div class="loadPromoValid" *ngIf="promoCodeForm.valid && discountAmount > 0">
+                          <i class="bi bi-ticket-perforated promocodevisibleIcon"></i>
+                          <div class="promocontent">
+                            <h3 class="promomApplied">"{{promoCodeForm.value.promo_code?.trim()}}"</h3>
+                          </div>
+                          <div class="percent-and-remove">
+                            <a title="Delete Promocode" (click)="removePromoCode()" class="removePromoCode">Remove</a>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="discountAmount">
+                        <strong>Subtotal:</strong>
+                        <span class="ms-auto priceshowingTotal">
+                          <span class="discountWords">{{ getTotalWithPromocodes() | currency:'USD'}}</span>
+                          <span class="last-amount text-innerline min-cut-off-text">{{ getTotal() | currency:'USD'}}</span>
+                        </span>
+                      </p>
+                      <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="!discountAmount">
+                        <strong>Subtotal:</strong>
+                        <span class="ms-auto priceshowingTotal">
+                          <span class="last-amount-current">{{ getTotal() | currency:'USD'}}</span>
+                        </span>
+                      </p>
+                    </div>
+                  </ng-container>
+                  <div class="mt-3">
+                    <button type="button" [disabled]="hasExpiredSessions" class="shopping_expreience_cart_pay_btn b-block actionslightBtnLinks submitPay mt-4 mb-2 w-100"
+                      (click)="onCheckout()" *ngIf="allowedToCheckout || authService.isUserLoggedIn()">
+                      <span>Continue to payment</span>
+                    </button>
+                  </div>
+                  <div *ngIf="countinueAsGuest" class="class-cancel-action">
+
+                    <button type="button" class="class-cancel-button"
+                      (click)="onGuestCheckoutCancel()">Cancel guest checkout</button>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mt-20 mb-10" *ngIf="cartItemsList.length == 0 && cartClassTypes?.length == 0">
+        <div class="card-body">
+          <div class="row w-100 m-0">
+            <div class="col-sm-12 text-center">
+              <h1><i class="bi bi-cart-fill text-primary"></i></h1>
+              <h2>Your cart is empty!</h2>
+              <a type="submit" class="channel-back-action actionslightBtnLinks for-sm mt-3 text-center" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shoping-button for-lg justify-content-end">
+        <a type="submit" class="channel-back-action actionslightBtnLinks" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<ng-template class="modal fade" #addPromoCodeModal tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Enter Promo Code</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="closePromoCodeModal()"></button>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="promoCodeForm" (ngSubmit)="applyPromoCode()">
+      <div class="form-group mb-2">
+        <input type="text" class="form-control custom-field" placeholder="Enter Promo Code" formControlName="promo_code"
+          maxlength="24"
+          [ngClass]="{ 'is-invalid': promoCodeForm.controls['promo_code'].touched && promoCodeForm.controls['promo_code'].errors, 'is-valid': promoCodeForm.controls['promo_code'].valid }"
+          required />
+        <div class="notvalid text-danger"
+          *ngIf="promoCodeForm.controls['promo_code'].invalid && (promoCodeForm.controls['promo_code'].touched || promoCodeForm.controls['promo_code'].dirty )">
+          <small class="e-error"
+            *ngIf="promoCodeForm.controls['promo_code'].errors.required || promoCodeForm.controls['promo_code'].errors.whitespace">
+            Promo Code is required
+          </small>
+          <small class="e-error">
+            {{ promoCodeForm.controls['promo_code'].errors.invalidPromoCode }}
+          </small>
+        </div>
+      </div>
+
+      <div class="table-top-btns d-flex justify-content-end flex-lg-nowrap flex-wrap mt-4">
+        <button type="submit"
+          class="btn custom-btn greenBtn py-2 me-lg-3 me-md-0 me-sm-0 me-0 mb-3 w-lg-auto w-md-auto w-100">
+          Apply
+        </button>
+        <button type="button" class="btn custom-btn pinkBtn py-2 mb-3 w-lg-auto w-md-auto w-100" data-bs-dismiss="modal"
+          aria-label="Close" (click)="closePromoCodeModal()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<p class="class-order-help"><a [routerLink]="['/class/classticket/order']" [queryParams]="fetchedParams">Find a previous order</a></p>

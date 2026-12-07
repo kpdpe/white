@@ -1,0 +1,951 @@
+
+/* =========================================
+   EXISTING SELECTOR CARD
+========================================= */
+
+.selector-card {
+    width: 100%;
+    min-height: 70px;
+    background: #ffffff;
+    border: 1px solid #dedee5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.selector-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #f4edff;
+    color: #502488;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.selector-card ejs-dropdownlist {
+    flex: 1;
+    min-width: 0;
+}
+
+.selector-card .e-input-group {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.selector-card .e-input-group:not(.e-disabled) {
+    border: none !important;
+}
+
+.selector-card .e-input {
+    padding: 0 !important;
+}
+
+.dropdown-value,
+.dropdown-item {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.dropdown-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #070b1c;
+}
+
+.dropdown-date {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #070b1c;
+}
+
+.dropdown-item {
+    padding: 7px 4px;
+}
+
+.dropdown-name:hover {
+    background: #f8f4ff;
+}
+
+.selector-card .e-ddl-icon {
+    color: #6b7280;
+}
+
+.sponsorship-additional-info {
+    scroll-margin-top: 90px;
+}
+
+.sponsorship-additional-info .form-label {
+    color: #070b1c;
+}
+
+.sponsorship-additional-info .form-control {
+    min-height: 42px;
+}
+
+.sponsorship-additional-info small.text-danger {
+    display: block;
+    margin-top: 5px;
+}
+
+.sponsorship-logo-preview {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border: 1px solid #dedee5;
+    border-radius: 8px;
+    background: #fff;
+    padding: 6px;
+}
+
+.selector-card .e-input {
+    padding: 0 !important;
+    color: #070b1c !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+
+/* =========================================
+   MAIN PURCHASE LAYOUT
+========================================= */
+
+:host {
+    display: block;
+    color: #101936;
+}
+
+:host .purchase-layout {
+    width: 100%;
+    max-width: 1160px;
+    padding: 20px 0 32px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(220px, 22%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    box-sizing: border-box;
+}
+
+:host .event-overview,
+:host .selection-panel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+    align-self: start;
+    box-sizing: border-box;
+}
+
+:host .event-overview {
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+:host .selection-panel {
+    padding: 18px;
+}
+
+:host .selection-panel:only-child {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   EVENT OVERVIEW
+========================================= */
+
+:host .event-overview > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+:host h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #101936;
+}
+
+:host h3 {
+    font-size: 1.15rem;
+    color: #101936;
+}
+
+:host p {
+    color: #566176;
+    line-height: 1.6;
+}
+
+:host .event-overview h2 {
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+:host .event-overview app-event-metadata {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+:host details p {
+    white-space: pre-line;
+}
+
+:host summary {
+    color: #5b2ca0;
+    cursor: pointer;
+    padding: 12px 0;
+}
+
+:host .event-overview details {
+    margin-top: 10px;
+}
+
+:host .event-overview details p {
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+:host .event-overview summary {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   SELECTION PANEL
+========================================= */
+
+:host .selection-panel > h2 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 0 0 6px;
+}
+
+:host .selection-panel > p {
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+:host .selection-panel > .package-note {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+
+/* =========================================
+   EXISTING TICKET OPTIONS
+========================================= */
+
+:host .ticket-options {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+:host .ticket-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #dfe5ee;
+    border-radius: 8px;
+    background: white;
+    text-align: left;
+    color: #101936;
+}
+
+:host .ticket-option.selected {
+    border-color: #5b2ca0;
+    background: #f7f4fb;
+    box-shadow: inset 3px 0 #5b2ca0;
+}
+
+:host .ticket-option small {
+    display: block;
+    color: #566176;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+:host .ticket-config {
+    padding: 20px;
+    background: #f7f4fb;
+    border-radius: 8px;
+}
+
+:host .ticket-config label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 8px;
+}
+
+:host .ticket-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #101936;
+    margin-top: 16px;
+}
+
+:host .ticket-price small {
+    font-size: .875rem;
+    font-weight: 400;
+}
+
+:host .quantity-control {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+:host .quantity-control button,
+:host .quantity-control input {
+    min-height: 44px;
+    width: 48px;
+    border: 1px solid #bba4db;
+    background: #fff;
+    text-align: center;
+    color: #5b2ca0;
+}
+
+:host .quantity-control input {
+    width: 76px;
+}
+
+
+/* =========================================
+   EXISTING PURCHASE BUTTONS
+========================================= */
+
+:host .purchase-primary,
+:host .purchase-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid #5b2ca0;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+:host .purchase-primary {
+    background: #5b2ca0;
+    color: white;
+}
+
+:host .purchase-outline {
+    background: #fff;
+    color: #5b2ca0;
+}
+
+:host .purchase-primary:disabled {
+    background: #e8e5ec;
+    color: #665578;
+    border-color: #dfe5ee;
+    cursor: not-allowed;
+}
+
+:host .selection-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+:host a {
+    color: #5b2ca0;
+}
+
+:host .availability,
+:host .validation {
+    color: #a32626;
+}
+
+:host .purchase-empty {
+    max-width: 1160px;
+    margin: 24px auto;
+    padding: 24px;
+}
+
+:host button:focus-visible,
+:host a:focus-visible,
+:host input:focus-visible,
+:host summary:focus-visible {
+    outline: 3px solid #1667d9;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE SPONSORSHIP CAROUSEL
+========================================= */
+
+.event-package-grid {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 16px;
+    padding-bottom: 8px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #5b2ca0 #f7f4fb;
+}
+
+.package-option {
+    border: 1px solid #dfe5ee;
+    border-radius: 8px;
+    padding: 14px 12px;
+    margin-top: 16px;
+    box-sizing: border-box;
+}
+
+.event-package-grid .package-option {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 0;
+    flex: 0 0 calc((100% - 36px) / 4);
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   PACKAGE ICON, TITLE AND PRICE
+========================================= */
+
+.package-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.package-icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    object-fit: contain;
+}
+
+.package-title > i {
+    color: #5b2ca0;
+    font-size: 28px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    text-align: center;
+    line-height: 36px;
+}
+
+.package-title > div {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:host .package-title h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 6px;
+    text-align: center;
+}
+
+.package-title strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   PACKAGE PREVIEW AND DESCRIPTION
+========================================= */
+
+.package-preview {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.package-preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.package-preview-content > p,
+.package-preview-content > ul {
+    margin-bottom: 0;
+}
+
+.package-description {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.package-note {
+    font-size: .875rem;
+}
+
+.admission-note {
+    background: #e7f8ef;
+    color: #087947;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   PACKAGE BENEFITS
+========================================= */
+
+.package-option ul {
+    padding-left: 16px;
+    color: #566176;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.package-option li {
+    margin: 6px 0;
+}
+
+.package-benefits-preview {
+    border-top: 1px solid #dfe5ee;
+    padding-top: 10px;
+    margin-top: 2px;
+}
+
+.package-benefits {
+    overflow-wrap: anywhere;
+}
+
+.package-benefits summary {
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.package-benefits p {
+    white-space: pre-line;
+}
+
+.package-expand-control {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+}
+
+.benefits-toggle {
+    min-height: 32px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #5b2ca0;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    white-space: normal;
+}
+
+.package-benefits-remaining {
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   QUANTITY AND ADD TO CART
+========================================= */
+
+.package-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.event-package-grid .package-actions {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.package-actions label {
+    display: grid;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.package-actions input {
+    width: 56px;
+    min-height: 36px;
+    height: 36px;
+    border: 1px solid #bba4db;
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 12px;
+    text-align: center;
+    box-sizing: border-box;
+    color: inherit;
+    font-family: inherit;
+}
+
+:host .package-actions .purchase-primary {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 600;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+
+/* =========================================
+   CHANNEL SPONSOR HEADER
+========================================= */
+
+.channel-sponsor-header {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #101348;
+}
+
+.channel-sponsor-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.channel-sponsor-header p {
+    color: #5b2ca0;
+    margin: 0;
+}
+
+.channel-sponsor-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    font-weight: 600;
+}
+
+.channel-sponsor-selector select {
+    max-width: 520px;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #ded7ed;
+    border-radius: 6px;
+    background: #fff;
+    color: #101348;
+    width: 100%;
+}
+
+.channel-sponsor-header button {
+    min-height: 44px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESKTOP
+========================================= */
+
+@media (max-width: 1199px) {
+
+    :host .purchase-layout {
+        width: calc(100% - 32px);
+        max-width: 1160px;
+        grid-template-columns: minmax(200px, 22%) minmax(0, 1fr);
+        padding: 16px 0 28px;
+        gap: 12px;
+        margin: 0 auto;
+    }
+
+    :host .event-overview {
+        padding: 12px;
+    }
+
+    :host .selection-panel {
+        padding: 12px;
+    }
+
+    .event-package-grid {
+        gap: 12px;
+    }
+
+    .event-package-grid .package-option {
+        padding: 12px 10px;
+        flex-basis: calc((100% - 24px) / 3);
+    }
+
+    .package-title strong {
+        font-size: 18px;
+    }
+
+    .package-actions {
+        gap: 6px;
+    }
+
+    .package-actions input {
+        width: 52px;
+    }
+
+    :host .package-actions .purchase-primary {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET AND MOBILE MAIN LAYOUT
+========================================= */
+
+@media (max-width: 767px) {
+
+    :host .purchase-layout {
+        width: calc(100% - 24px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 0 24px;
+        margin: 0 auto;
+    }
+
+    :host .event-overview,
+    :host .selection-panel {
+        padding: 16px;
+    }
+
+    :host .event-overview > img {
+        max-width: 100%;
+    }
+
+    .package-option {
+        padding: 16px;
+    }
+
+    .package-actions {
+        flex-wrap: wrap;
+    }
+
+    :host .package-actions .purchase-primary {
+        width: auto;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE CHANNEL HEADER
+========================================= */
+
+@media (max-width: 600px) {
+
+    .channel-sponsor-header {
+        padding: 20px 16px 0;
+    }
+
+    .channel-sponsor-header h1 {
+        font-size: 24px;
+    }
+
+}
+/* Left-side event details typography */
+
+:host .event-overview {
+    font-size: 12px;
+    line-height: 1.6;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+:host .event-overview app-event-metadata {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Normalize nested event metadata font sizes */
+
+:host ::ng-deep .event-overview app-event-metadata p,
+:host ::ng-deep .event-overview app-event-metadata div,
+:host ::ng-deep .event-overview app-event-metadata span,
+:host ::ng-deep .event-overview app-event-metadata strong,
+:host ::ng-deep .event-overview app-event-metadata b,
+:host ::ng-deep .event-overview app-event-metadata label {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: break-word;
+}
+
+/* About this event */
+
+:host .event-overview details {
+    width: 100%;
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+:host .event-overview details p {
+    width: 100%;
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+:host .event-overview summary {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Purchase header: restore existing purple accent locally. */
+:host ::ng-deep app-event-purchase-header {
+    --bs-primary: #5b2ca0;
+    --bs-primary-rgb: 91, 44, 160;
+    --bs-link-color: #5b2ca0;
+    --bs-link-color-rgb: 91, 44, 160;
+    --bs-link-hover-color: #5b2ca0;
+    --bs-link-hover-color-rgb: 91, 44, 160;
+}
+
+:host ::ng-deep app-event-purchase-header a {
+    color: #5b2ca0 !important;
+}
+
+:host ::ng-deep app-event-purchase-header a.active,
+:host ::ng-deep app-event-purchase-header [role="tab"][aria-selected="true"] {
+    color: #5b2ca0 !important;
+    border-bottom-color: #5b2ca0 !important;
+}
+
+
+/* Tablet: give three cards sufficient room. */
+@media (min-width: 768px) and (max-width: 991px) {
+    :host .purchase-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Mobile: one complete card per swipe. */
+@media (max-width: 767px) {
+    .event-package-grid .package-option {
+        flex-basis: 100%;
+        padding: 16px;
+    }
+}
+
+/* Native clickable dots in supporting browsers. No @supports selector() syntax. */
+.event-package-grid { scroll-marker-group: after; }
+.event-package-grid::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0 4px;
+}
+.event-package-grid .package-option::scroll-marker {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ded7ed;
+    cursor: pointer;
+}
+.event-package-grid .package-option::scroll-marker:target-current {
+    background: #5b2ca0;
+}
+/* Scrollbar remains available as a fallback and for mouse navigation. */
+.event-package-grid::-webkit-scrollbar { height: 8px; }
+.event-package-grid::-webkit-scrollbar-track { background: #f7f4fb; border-radius: 8px; }
+.event-package-grid::-webkit-scrollbar-thumb { background: #5b2ca0; border-radius: 8px; }
+.package-title strong { white-space: nowrap; overflow-wrap: normal; }
+@media (prefers-reduced-motion: reduce) {
+    .event-package-grid { scroll-behavior: auto; }
+}

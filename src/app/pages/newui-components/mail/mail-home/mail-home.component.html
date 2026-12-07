@@ -1,0 +1,32 @@
+<section class="channel-content subscription-page">
+ <div class="state" *ngIf="loading" role="status">Loading organizationÃ¢â‚¬Â¦</div>
+ <div class="state" *ngIf="contextError" role="alert"><h2>Unable to load subscription form</h2><p>{{contextError}}</p><button type="button" (click)="load()">Try again</button></div>
+ <div class="subscription-layout" *ngIf="campaignsData && !loading && !contextError">
+  <article class="invitation">
+   <div class="organization-image"><img *ngIf="imageUrl; else noImage" [src]="imageUrl" [alt]="campaignsData.organization_display_name || 'Our community'" (error)="imageFailed=true"><ng-template #noImage><div class="image-fallback"><i class="bi bi-envelope-heart" aria-hidden="true"></i><span>Stay connected</span></div></ng-template></div>
+   <div class="invitation-content"><p class="eyebrow">COMMUNITY UPDATES</p><h2>Small updates. Meaningful connections.</h2><p>Get community news, inspiring stories, and opportunities to support meaningful causes.</p><p class="organization-name" *ngIf="campaignsData.organization_display_name">{{campaignsData.organization_display_name}}</p><div class="share-invitation"><app-channel-share channel="contact" shareLabel="Contact List" [featured]="true" [event]="{event_id:'contact',name:'Stay Connected With Us',tiny_url_code:campaignsData.contact_list_short_code}" [queryParams]="query"></app-channel-share></div></div>
+  </article>
+  <div class="subscription-card">
+   <div *ngIf="success; else subscriptionForm" class="success" id="subscription-success" role="status" tabindex="-1"><i class="bi bi-check-circle" aria-hidden="true"></i><h2>Thank You for Connecting!</h2><p>Your subscription request has been received.</p><p>Existing communication preferences remain in place.</p><a class="primary" routerLink="/campaign" [queryParams]="query">Back to organization</a></div>
+   <ng-template #subscriptionForm>
+    <p class="eyebrow">STAY IN THE LOOP</p><h2>Join Our Community</h2><p class="form-intro">Subscribe for updates from {{campaignsData.organization_display_name || 'this nonprofit'}}.</p>
+    <p class="availability" *ngIf="!subscriptionReady" role="status">Online subscriptions are temporarily unavailable. Please check back soon.</p>
+    <form class="subscription-form" [formGroup]="form" (ngSubmit)="onSaveMailingList()" novalidate [attr.aria-busy]="submitting">
+     <fieldset [disabled]="submitting"><legend class="visually-hidden">Contact information</legend><div class="fields">
+      <div><label for="contact-first">First Name <span>(optional)</span></label><input id="contact-first" placeholder="Enter first name" formControlName="first_name" autocomplete="given-name"></div>
+      <div><label for="contact-last">Last Name <span>(optional)</span></label><input id="contact-last" placeholder="Enter last name" formControlName="last_name" autocomplete="family-name"></div>
+      <div class="full"><label for="contact-email">Email Address <span class="required">(required)</span></label><input id="contact-email" placeholder="you@example.com" type="email" inputmode="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="invalid('email')" aria-describedby="email-error" required><p id="email-error" class="field-error" *ngIf="invalid('email')" role="alert">{{form.controls.email.errors?.required ? 'Enter your email address.' : 'Enter a valid email address.'}}</p></div>
+      <div><label for="contact-phone">Phone Number <span>(optional)</span></label><input id="contact-phone" placeholder="Enter phone number" type="tel" formControlName="phone" autocomplete="tel-national" [attr.aria-invalid]="invalid('phone')" aria-describedby="phone-help phone-error"><p id="phone-help" class="field-help">10 digits. This does not sign you up for texts.</p><p id="phone-error" class="field-error" *ngIf="invalid('phone')" role="alert">Enter a 10-digit phone number or leave it blank.</p></div>
+      <div><label for="contact-zip">ZIP / Postal Code <span>(optional)</span></label><input id="contact-zip" placeholder="Enter ZIP code" formControlName="zip_code" autocomplete="postal-code"></div>
+     </div>
+     <div class="consent"><input id="email-consent" type="checkbox" formControlName="email_consent" [attr.aria-invalid]="invalid('email_consent')" aria-describedby="consent-error" required><label for="email-consent">I agree to receive email updates from {{campaignsData.organization_display_name || 'this organization'}}.</label></div>
+     <p class="field-error" id="consent-error" *ngIf="invalid('email_consent')" role="alert">Please agree to receive email updates before subscribing.</p>
+     <p class="privacy">You can unsubscribe from email updates. Your existing opt-out preferences will be respected. Read our <a [href]="privacyUrl" target="_blank" rel="noopener noreferrer">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+     <p *ngIf="error" class="submit-error" role="alert">{{error}}</p>
+     <button class="primary submit" type="submit" [disabled]="submitting || !subscriptionReady"><i [class]="submitting ? 'bi bi-hourglass-split' : 'bi bi-envelope-check'" aria-hidden="true"></i> {{submitting ? 'SubmittingÃ¢â‚¬Â¦' : 'Subscribe to Updates'}}</button>
+     </fieldset>
+    </form>
+   </ng-template>
+  </div>
+ </div>
+</section>

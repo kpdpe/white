@@ -1,0 +1,76 @@
+<div class="channel-content community-page">
+  <div class="state" *ngIf="loading" role="status">Loading community…</div>
+  <div class="state" *ngIf="error" role="alert"><h2>Unable to load community</h2><p>{{error}}</p><button type="button" (click)="load(true)">Try again</button></div>
+  <div class="state" *ngIf="!loading && !error && !community"><h2>No active community available</h2><p>Please check back for community updates.</p></div>
+  <ng-container *ngIf="community && !loading && !error">
+    <div class="community-tabs" role="tablist" aria-label="Community" (keydown)="tabKey($event)">
+      <button id="aboutCommunity-tab" type="button" role="tab" aria-controls="aboutCommunity" [attr.aria-selected]="tab === 'about'" [attr.tabindex]="tab === 'about' ? 0 : -1" (click)="setTab('about')">About</button>
+      <button id="membersLocations-tab" type="button" role="tab" aria-controls="membersLocations" [attr.aria-selected]="tab === 'locations'" [attr.tabindex]="tab === 'locations' ? 0 : -1" (click)="setTab('locations')">Locations</button>
+    </div>
+    <section id="aboutCommunity" role="tabpanel" aria-labelledby="aboutCommunity-tab" [hidden]="tab !== 'about'">
+      <article class="featured">
+        <div class="feature-media">
+          <iframe *ngIf="video" [src]="video" title="Community story" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <ng-container *ngIf="!video"><img *ngIf="image(community); else noCommunityImage" [src]="image(community)" [alt]="community.name" (error)="imageFailed(community)"><ng-template #noCommunityImage><div class="image-placeholder" role="img" aria-label="Community image unavailable"><i class="bi bi-people" aria-hidden="true"></i></div></ng-template></ng-container>
+          <button *ngIf="videoUrl" class="video-toggle" type="button" (click)="toggleVideo()" [attr.aria-expanded]="!!video"><i [class]="video ? 'bi bi-image' : 'bi bi-play-circle'" aria-hidden="true"></i> {{video ? 'Back to photo' : 'Watch Our Story'}}</button>
+        </div>
+        <div class="feature-body">
+          <p class="eyebrow">OUR COMMUNITY</p><h2>{{community.name}}</h2>
+          <p class="tagline" *ngIf="text(community.tagline)">{{community.tagline}}</p>
+          <div class="description" *ngIf="description"><p class="description-text">{{preview}}</p><button class="text-button" type="button" *ngIf="description.length > 350" (click)="expanded = !expanded" [attr.aria-expanded]="expanded">{{expanded ? 'Show Less −' : 'Show More +'}}</button></div>
+          <div class="actions"><button class="primary" type="button" *ngIf="supportingCampaigns.length" (click)="exploreCampaigns()">Explore Campaigns <i class="bi bi-arrow-down" aria-hidden="true"></i></button><button type="button" (click)="setTab('locations')">View Locations <i class="bi bi-geo-alt" aria-hidden="true"></i></button></div>
+        </div>
+      </article>
+    </section>
+    <section id="membersLocations" role="tabpanel" aria-labelledby="membersLocations-tab" [hidden]="tab !== 'locations'">
+      <div class="section-heading"><h2>Community Locations</h2><p>{{community.name}}</p></div>
+      <div class="state" *ngIf="locationsLoading" role="status">Loading locations…</div>
+      <div class="state" *ngIf="locationsError" role="alert"><p>{{locationsError}}</p><button type="button" (click)="loadLocations()">Retry locations</button></div>
+      <div class="state" *ngIf="!locationsLoading && !locationsError && !locations.length"><h3>No community locations listed</h3><p>Please check back for location updates.</p></div>
+      <div class="locations-layout" [hidden]="locationsLoading || !!locationsError || !locations.length">
+        <div class="location-sidebar">
+          <div class="location-search"><label for="location-search">Search locations</label><div><input id="location-search" type="search" placeholder="Name, city, state, or address" [(ngModel)]="search" (ngModelChange)="filterLocations()"><button type="button" class="text-button" (click)="clearSearch()">Clear search</button></div></div>
+          <p class="location-count" aria-live="polite">{{visibleLocations.length}} {{visibleLocations.length === 1 ? 'location' : 'locations'}}<span *ngIf="search"> matching your search</span></p>
+          <p class="selection-feedback" aria-live="polite">{{selectedLocation ? 'Selected: ' + selectedLocation.name : 'Select a location to explore.'}}</p>
+          <div class="location-list" aria-label="Community locations">
+            <article class="location-card" *ngFor="let location of visibleLocations; trackBy: trackLocation" [id]="'location-' + location.id" [class.selected]="selectedId === location.id">
+              <h3><button type="button" class="location-select" (click)="selectLocation(location)" [attr.aria-pressed]="selectedId === location.id"><i class="bi bi-geo-alt" aria-hidden="true"></i>{{location.name}}</button></h3>
+              <p class="location-address" *ngIf="location.address">{{location.address}}</p>
+              <p class="location-description" *ngIf="text(location.record.tagline)">{{location.record.tagline}}</p>
+              <p class="location-note" *ngIf="location.privateLocation">Location details are not publicly shared.</p>
+              <p class="location-note" *ngIf="!location.privateLocation && !location.coordinates">Map coordinates are unavailable.</p>
+              <div class="actions"><a *ngIf="text(location.record.organization_id)" [routerLink]="['/campaign']" [queryParams]="memberQuery(location)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'View Location: ' + location.name + ' (opens in a new tab)'">View Location <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+            </article>
+            <div class="state" *ngIf="!visibleLocations.length"><h3>No locations match your search</h3><p>Try another name or address, or clear your search.</p></div>
+          </div>
+        </div>
+        <div class="map-panel">
+          <div class="map-toolbar"><span><i class="bi bi-map" aria-hidden="true"></i> {{mappedCount}} {{mappedCount === 1 ? 'location' : 'locations'}} on map</span><button class="text-button" type="button" *ngIf="mappedCount && !mapError" (click)="fitLocations()">Show all locations</button></div>
+          <p class="map-notice" *ngIf="mapError" role="status">{{mapError}} <button class="text-button" type="button" (click)="retryMap()">Retry map</button></p>
+          <p class="map-notice" *ngIf="tileError && !mapError" role="status">Some map tiles could not load. Location selection and links are still available. <button class="text-button" type="button" (click)="retryMap()">Retry map</button></p>
+          <div #mapCanvas id="map" class="community-map" [hidden]="!mappedCount || !!mapError" role="region" aria-label="Community location map"></div>
+          <div class="map-empty" *ngIf="!mappedCount && !mapError"><i class="bi bi-map" aria-hidden="true"></i><h3>No map pins to display</h3><p>{{visibleLocations.length ? 'Public coordinates are unavailable for these locations. You can still use the location list.' : 'Clear your search to explore available locations.'}}</p></div>
+          <p class="map-help">Use the list to select a location, or choose a marker on the map.</p>
+        </div>
+      </div>
+    </section>
+    <section class="community-support" id="community-support" aria-labelledby="support-title">
+      <h2 id="support-title">Other Ways to Support the Community</h2>
+      <p *ngIf="supportLoading" role="status">Loading campaigns…</p>
+      <p *ngIf="supportError" class="state" role="status">{{supportError}} <button type="button" (click)="loadSupport()">Retry campaigns</button></p>
+      <p *ngIf="!supportLoading && !supportError && !supportingCampaigns.length" class="state">No public campaigns are available for this community right now.</p>
+      <div class="channel-grid community-campaign-grid">
+        <article class="channel-card support-card" *ngFor="let item of supportingCampaigns; trackBy: trackCampaign">
+          <div class="support-image"><img *ngIf="image(item); else noCampaignImage" loading="lazy" [src]="image(item)" [alt]="item.campaign_name" (error)="imageFailed(item)"><ng-template #noCampaignImage><i class="bi bi-heart" aria-hidden="true"></i></ng-template><span class="campaign-status" *ngIf="campaignStatus(item)">{{campaignStatus(item)}}</span></div>
+          <div class="card-body support-content"><h3>{{item.campaign_name}}</h3><p class="campaign-organization" *ngIf="text(item.organization_name)">{{item.organization_name}}</p><p class="card-description">{{describe(item.headline_message || item.description)}}</p><div class="support-meter"><app-campaign-fundraising-meter [campaign]="campaignForMeter(item)"></app-campaign-fundraising-meter></div><div class="actions"><a *ngIf="campaignUrl(item)" [href]="campaignUrl(item)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'View Campaign: ' + item.campaign_name + ' (opens in a new tab)'">View Campaign <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div></div>
+        </article>
+      </div>
+    </section>
+    <section class="community-action" *ngIf="bulletinVideosData.length || bulletinImageData.length || mediaError">
+      <h2>Community in Action</h2><p *ngIf="mediaError" role="status">{{mediaError}} <button type="button" class="text-button" (click)="loadMedia()">Retry media</button></p>
+      <div class="media-filters" role="group" aria-label="Filter community media"><button type="button" *ngFor="let filter of ['all','photos','videos']" [attr.aria-pressed]="mediaFilter === filter" (click)="mediaFilter=$any(filter)">{{filter | titlecase}}</button></div>
+      <div class="channel-grid community-media-grid"><ng-container *ngIf="mediaFilter !== 'photos'"><article class="channel-card community-media-card" *ngFor="let item of bulletinVideosData; let i=index"><div class="media-visual"><iframe [src]="item.video_url_safe" [title]="item.artifact_name || 'Community video ' + (i+1)" loading="lazy" allowfullscreen></iframe></div><h3>{{item.artifact_name || 'Community video'}}</h3></article></ng-container><ng-container *ngIf="mediaFilter !== 'videos'"><article class="channel-card community-media-card" *ngFor="let item of bulletinImageData; let i=index"><div class="media-visual"><img *ngIf="image(item,'artifact_url'); else noMediaImage" [src]="image(item,'artifact_url')" [alt]="item.artifact_name || 'Community photo ' + (i+1)" loading="lazy" (error)="imageFailed(item,'artifact_url')"><ng-template #noMediaImage><i class="bi bi-image" aria-hidden="true"></i></ng-template></div><h3>{{item.artifact_name || 'Community photo'}}</h3></article></ng-container></div>
+      <p *ngIf="mediaFilter === 'videos' && !bulletinVideosData.length">No videos are available yet.</p><p *ngIf="mediaFilter === 'photos' && !bulletinImageData.length">No photos are available yet.</p>
+    </section>
+  </ng-container>
+</div>

@@ -1,0 +1,12 @@
+<footer class="site-footer" [attr.data-layout]="layout">
+  <div class="footer-cta" *ngIf="layout === 'Call To Action' || layout === 'Hybrid'"><h2>Make a difference with GiveAnywhere</h2><a [href]="website + '/register'">Create Free Account</a></div>
+  <div class="footer-inner" [class.footer-no-columns]="hasConfiguredColumns && !customColumns.length">
+    <div class="footer-summary">
+      <a class="footer-brand" [href]="website + '/home'"><img src="/assets/images/logo.webp" alt="GiveAnywhere" width="191" height="60"></a>
+      <div class="footer-contact"><a href="tel:+19493426501">(949) 342-6501</a><a href="mailto:support@gogiveanywhere.com">support&#64;gogiveanywhere.com</a></div>
+      <nav class="footer-social-links" aria-label="Follow GiveAnywhere"><a *ngFor="let social of linkedSocials" [href]="social.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'GiveAnywhere on ' + social.name + ' (opens in a new tab)'"><i *ngIf="social.icon" [class]="'bi bi-' + social.icon" aria-hidden="true"></i><svg *ngIf="!social.icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 3.5C1.94772 3.5 1.5 3.94772 1.5 4.5V7.5C1.5 9.98528 3.51472 12 6 12H6.5V19.5C6.5 20.0523 6.94772 20.5 7.5 20.5H11.5C12.0523 20.5 12.5 20.0523 12.5 19.5V11.5C12.5 10.3954 13.3954 9.5 14.5 9.5C15.6046 9.5 16.5 10.3954 16.5 11.5V19.5C16.5 20.0523 16.9477 20.5 17.5 20.5H21.5C22.0523 20.5 22.5 20.0523 22.5 19.5V11.5C22.5 7.08172 18.9183 3.5 14.5 3.5C11.7541 3.5 9.33238 4.88389 7.89271 6.98846C7.66813 6.93935 7.5 6.73931 7.5 6.5V4.5C7.5 3.94772 7.05228 3.5 6.5 3.5H2.5Z"/></svg></a></nav>
+    </div>
+    <div class="footer-columns" *ngIf="customColumns.length || !hasConfiguredColumns"><nav *ngFor="let group of (hasConfiguredColumns ? [] : groups)" [attr.aria-label]="group.heading"><h2>{{ group.heading }}</h2><a *ngFor="let item of group.items" [href]="website + item[1]">{{ item[0] }}</a></nav><nav *ngFor="let column of customColumns" [attr.aria-label]="column.header"><h2>{{column.header}}</h2><ng-container *ngFor="let item of column.items"><a *ngIf="footerLink(item.link) as link; else footerText" [href]="link" target="_blank" rel="noopener noreferrer">{{item.label}}</a><ng-template #footerText><span>{{item.label}}</span></ng-template></ng-container></nav></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; {{ year }} GiveAnywhere. All rights reserved.</p><p>gogiveanywhere.com</p></div>
+</footer>

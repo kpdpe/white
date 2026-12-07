@@ -1,0 +1,15 @@
+<section class="fundraising-meter" *ngIf="campaign?.show_details" aria-label="Fundraising progress">
+  <div class="meter-totals">
+    <span class="raised" *ngIf="raised !== null"><strong>{{raised | currency:'USD':'symbol':'1.0-2'}}</strong> raised</span>
+    <span class="goal" *ngIf="hasGoal">Goal: <strong>{{goal | currency:'USD':'symbol':'1.0-2'}}</strong></span>
+  </div>
+  <progress class="fundraising-goal-meter" *ngIf="hasGoal && raised !== null" max="100" [value]="barPercent" [attr.aria-label]="(campaign.campaign || 'Campaign') + ' fundraising progress'" [attr.aria-valuetext]="percent + '% funded'"></progress>
+  <div class="meter-caption">
+    <span *ngIf="raised === 0 && gifts === 0">Be the first to give</span>
+    <span *ngIf="hasGoal && raised !== null && (raised !== 0 || gifts !== 0)">{{percent | number:'1.0-0'}}% funded</span>
+    <span *ngIf="gifts !== null">{{gifts | number:'1.0-0'}} {{gifts === 1 ? 'contribution' : 'contributions'}}</span>
+  </div>
+  <p class="meter-explanation" *ngIf="raised === null">Fundraising progress is currently unavailable.</p>
+  <p class="meter-explanation" *ngIf="!hasGoal && raised !== null">No fundraising goal is currently displayed for this campaign. Every gift helps.</p>
+</section>
+<p class="meter-explanation" *ngIf="campaign && !campaign.show_details">Fundraising progress is not publicly displayed for this campaign.</p>

@@ -1,0 +1,32 @@
+<section class="events-page" aria-label="Organization events" [attr.aria-busy]="loading">
+  <div class="events-container">
+    <p class="state-panel" *ngIf="loading" role="status">Loading events…</p>
+    <div class="state-panel" *ngIf="error" role="alert"><p>{{ error }}</p><button type="button" *ngIf="organizationid" (click)="retry()">Try again</button></div>
+    <ng-container *ngIf="!loading && !error">
+      <app-event-card *ngIf="event" [event]="event" [featured]="true" [queryParams]="fetchedParams"
+        [sponsorship]="sponsorship(event)" [sponsorshipSoldOut]="sponsorshipSoldOut(event)"></app-event-card>
+      <p *ngIf="packageError" class="availability-note" role="status">Sponsorship availability could not be loaded. <button type="button" (click)="retry()">Try again</button></p>
+      <section class="event-listing" *ngIf="!isEmbedded && eventList.length" aria-labelledby="upcoming-title">
+        <div class="event-toolbar">
+          <label class="search-control"><span>Search events</span><input type="search" [(ngModel)]="search" (ngModelChange)="filterChanged()" placeholder="Search events…"></label>
+          <label *ngIf="locations.length"><span>Location</span><select [(ngModel)]="location" (ngModelChange)="filterChanged()"><option value="">All locations</option><option *ngFor="let place of locations" [value]="place">{{ place }}</option></select></label>
+          <button type="button" *ngIf="search || location" (click)="resetFilters()">Clear filters</button>
+        </div>
+        <div class="listing-heading"><h2 id="upcoming-title">Upcoming Events</h2><span *ngIf="event">Featured event shown above</span></div>
+        <div class="events-grid">
+          <app-event-card *ngFor="let item of pageEvents; trackBy: trackEvent" [event]="item" [queryParams]="fetchedParams" [sponsorship]="sponsorship(item)" [sponsorshipSoldOut]="sponsorshipSoldOut(item)"></app-event-card>
+        </div>
+        <p class="state-panel" *ngIf="!filteredEvents.length" role="status">{{ search || location ? 'No other events match your filters.' : 'There are no additional upcoming events. Explore the featured event above.' }}</p>
+        <div class="pagination-row" *ngIf="filteredEvents.length">
+          <p role="status">Showing {{ resultStart }}–{{ resultEnd }} of {{ filteredEvents.length }} events</p>
+          <nav aria-label="Event pages" *ngIf="pageCount > 1">
+            <button type="button" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Previous</button>
+            <span aria-current="page">Page {{ currentPage }} of {{ pageCount }}</span>
+            <button type="button" [disabled]="currentPage === pageCount" (click)="changePage(currentPage + 1)">Next</button>
+          </nav>
+        </div>
+      </section>
+      <div class="state-panel" *ngIf="!eventList.length"><h2>No upcoming events</h2><p>Check back for new events from this organization.</p></div>
+    </ng-container>
+  </div>
+</section>

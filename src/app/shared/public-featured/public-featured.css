@@ -1,0 +1,111 @@
+/* Presentation only: DOM order is media, information/actions, sharing.
+   The information spans both desktop rows; the media row stays content-sized. */
+:host .public-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-rows: min-content 1fr;
+  align-items: start;
+  align-content: start;
+  height: auto;
+  background: #f7f3fc;
+}
+:host .public-featured > .public-featured-media {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+:host .public-featured > .public-featured-media > img,
+:host .public-featured > .public-featured-media > iframe,
+:host .public-featured > .public-featured-media > a,
+:host .public-featured > .public-featured-media > a > img,
+:host .public-featured > .public-featured-media .image-placeholder,
+:host .public-featured > .public-featured-media .image-fallback,
+:host .public-featured > .public-featured-media .campaign-media-fallback {
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center top;
+}
+:host .public-featured > .public-featured-media .image-placeholder,
+:host .public-featured > .public-featured-media .image-fallback,
+:host .public-featured > .public-featured-media .campaign-media-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+:host .public-featured > .public-featured-body {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  min-width: 0;
+  padding: 24px;
+}
+:host .public-featured > .public-featured-share {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px 16px;
+}
+:host .public-featured .actions,
+:host .public-featured .event-actions,
+:host .public-featured .campaign-giving { margin-top: 0; }
+/* Campaign retains its slightly taller established mobile/media proportion. */
+:host .campaign-feature.public-featured > .public-featured-media { aspect-ratio: 16 / 10; }
+:host .event-card.public-featured > .public-featured-media { aspect-ratio: 1.65; }
+@media (max-width: 767px) {
+  :host .public-featured { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  :host .public-featured > .public-featured-media,
+  :host .public-featured > .public-featured-body,
+  :host .public-featured > .public-featured-share { grid-column: 1; grid-row: auto; }
+  :host .public-featured > .public-featured-body { padding: 20px; }
+  :host .public-featured > .public-featured-share { padding: 0 20px 20px; }
+}
+/* Campaign's existing controls remain bound to its existing handlers. */
+:host .public-featured-share .campaign-share { flex-wrap: wrap; overflow: visible; gap: 6px; }
+:host .public-featured-share .campaign-share > span { display: block; flex-basis: 100%; font-size: 13px; font-weight: 600; }
+:host .public-featured-share .campaign-share > span::before { content: none; }
+:host .public-featured-share .campaign-share > button { flex: 0 0 36px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+@media (max-width: 767px), (pointer: coarse) {
+  :host .public-featured-share .campaign-share > button { flex-basis: 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+}
+/* Consistent secondary details action across public channel cards. */
+:host a.channel-details-action,
+:host button.channel-details-action,
+:host #campaign-details-tab:not(.active) {
+  background: #eee5fa;
+  color: #4b2285;
+  border: 1px solid #8b65b8;
+  border-radius: 5px;
+  font-weight: 600;
+}
+:host a.channel-details-action:hover,
+:host button.channel-details-action:hover,
+:host #campaign-details-tab:not(.active):hover { background: #dfcef3; color: #3b176c; }
+:host .channel-details-action:focus-visible { outline: 3px solid #5b2ca0; outline-offset: 3px; }
+
+/* Saved content layouts reuse the port's cards and controls. The split name
+   identifies the information column, matching the original personalization. */
+@media (min-width: 768px) {
+  :host-context([data-content-layout="Right-Split"]) .public-featured { grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
+  :host-context([data-content-layout="Left-Split"]) .public-featured { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+  :host-context([data-content-layout="Left-Split"]) .public-featured > .public-featured-media,
+  :host-context([data-content-layout="Left-Split"]) .public-featured > .public-featured-share { grid-column: 2; }
+  :host-context([data-content-layout="Left-Split"]) .public-featured > .public-featured-body { grid-column: 1; }
+  :host-context([data-content-layout="Hero"]) .public-featured { grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-radius: 16px; overflow: hidden; }
+}

@@ -1,0 +1,37 @@
+/* Map Campaign presentation names to the existing channel palette. */
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview){
+ --ga-brand-primary:var(--ga-channel-brand);
+ --ga-heading-color:var(--ga-channel-heading);
+ --ga-border-subtle:var(--ga-channel-border);
+ --ga-surface-accent:var(--ga-channel-accent);
+ --ga-button-brand:var(--ga-channel-brand);
+ --ga-button-primary:var(--ga-channel-primary);
+ --ga-button-text:var(--ga-banner-on-brand,var(--ga-channel-white));
+}
+/* Channel overview adapters for Campaign's established action and navigation tokens. */
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-detail-tabs {display:flex;border-bottom:1px solid var(--ga-border-subtle);margin:16px 0;gap:4px;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-detail-tabs > * {flex:1;min-width:0;padding:12px 6px;border:0;border-radius:5px;background:transparent;color:var(--ga-heading-color);text-align:center;font:inherit;font-size:13px;font-weight:600;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-detail-tabs > .active {background:var(--ga-button-primary);color:var(--ga-button-text);}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-detail-tabs > *:focus-visible {outline:3px solid var(--ga-brand-primary);outline-offset:2px;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .unified-detail .actions .showcase-action-tile {display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:10px;padding:16px 12px;border-radius:12px;background:var(--ga-surface-accent);color:var(--ga-button-brand);border-color:var(--ga-border-subtle);}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .unified-detail .actions .showcase-action-tile.primary {background:var(--ga-button-primary);color:var(--ga-button-text);}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-action-tile > i:first-child {font-size:28px;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-action-tile > i:last-child {margin-left:auto;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-action-tile strong {display:block;font-size:16px;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .showcase-action-tile small {display:block;font-size:12px;font-weight:400;margin-top:4px;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .detail-secondary-title {display:flex;align-items:center;gap:12px;}
+:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .detail-secondary-title::before,:host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .detail-secondary-title::after {content:'';height:1px;flex:1;background:var(--ga-border-subtle);}
+@media(max-width:767px){
+ :host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .unified-detail > .public-featured-body {grid-row:2;}
+ :host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .unified-detail > .detail-actions {grid-row:3;}
+ :host :is(.raffle-page,.auction-page,.classes-page,.stores-page,.event-overview) .unified-detail .detail-impact-share {grid-row:4;}
+}
+
+:host .classes-page .registration-notice{display:flex;gap:16px;padding:16px;border-radius:12px;background:var(--ga-surface-accent);margin-bottom:16px;}
+:host .classes-page .registration-notice>i{font-size:32px;color:var(--ga-brand-primary);}
+:host .classes-page .registration-notice h4{font-size:18px;font-weight:700;}
+:host .classes-page .registration-notice p{margin:0;}
+
+:host .event-overview .event-beneficiary{padding:12px 16px;border-left:3px solid var(--ga-brand-primary);border-radius:5px;background:var(--ga-surface-accent);}
+:host .event-overview .unified-detail .event-media > a {display:block;position:absolute;inset:0;width:100%;height:100%;}
+:host .event-overview .unified-detail .event-media > a > img,:host .event-overview .unified-detail .event-media .image-fallback {width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top;}
