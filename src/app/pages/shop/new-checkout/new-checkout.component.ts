@@ -1256,7 +1256,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     const required = [Validators.required, ValidatorService.noWhitespaceValidator];
     this.isShippingRequired = this.requiresShipping();
     contactForm.controls['countryCode'].setValidators(pod ? [Validators.required, Validators.pattern(/^\s*[a-zA-Z]{2}\s*$/)] : []);
-    contactForm.controls['phoneNumber'].setValidators(pod ? [] : [ValidatorService.noWhitespaceValidator, Validators.minLength(10)]);
+    contactForm.controls['phoneNumber'].setValidators(pod ? [] : (this.isShippingRequired ? [ValidatorService.noWhitespaceValidator, Validators.minLength(10)] : []));
     contactForm.controls['shippingAddress'].setValidators(this.isShippingRequired ? required : []);
     contactForm.controls['city'].setValidators(this.isShippingRequired ? required : []);
     contactForm.controls['state'].setValidators(this.isShippingRequired && (!pod || country === 'US' || country === 'CA') ? required : []);
