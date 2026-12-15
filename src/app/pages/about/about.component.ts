@@ -40,6 +40,15 @@ export class AboutComponent implements OnInit {
     const date = new Date(value + 'T00:00:00Z');
     return !isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value && value <= new Date().toLocaleDateString('en-CA') ? value : '';
   }
+  get incorporationDateLabel(): string {
+    // Format from the date-only string parts so no timezone conversion can
+    // shift the displayed day (GIVE-3085: April 12 was shown as April 11).
+    const value = this.incorporationDate;
+    if (!value) return '';
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const [year, month, day] = value.split('-').map(Number);
+    return `${months[month - 1]} ${day}, ${year}`;
+  }
   get yearsIncorporated(): number {
     const date = this.incorporationDate;
     if (!date) return 0;

@@ -67,7 +67,7 @@
 </div>
 <div *ngIf="incorporationDate">
 <dt>Incorporation date</dt>
-<dd>{{incorporationDate ? (incorporationDate | date:'MMMM d, y':'UTC') : 'Not provided'}}</dd>
+<dd>{{incorporationDateLabel || 'Not provided'}}</dd>
 </div>
 <div *ngIf="incorporationDate">
 <dt>Years incorporated</dt>
