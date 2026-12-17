@@ -1,6 +1,6 @@
 import { saveChannelCart } from '../../../shared/order-payment/channel-cart';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DropDownListComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -16,6 +16,14 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { forkJoin, Subscription, timer } from 'rxjs';
 import { switchMap, timeout } from 'rxjs/operators';
 import { isPodProduct, normalizePodCountry } from '../../../services/print-on-demand';
+
+// Phone is optional at checkout (GIVE-3099): blank (including an untouched
+// mask) passes; a value that is entered must carry 10 to 15 digits.
+export function optionalCheckoutPhone(control: AbstractControl): ValidationErrors | null {
+  const digits = String(control.value ?? '').replace(/\D/g, '');
+  if (!digits) return null;
+  return digits.length >= 10 && digits.length <= 15 ? null : { minlength: true };
+}
 
 @Component({
   selector: 'app-new-checkout',
@@ -224,7 +232,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
         state: new FormControl(null),
         city: new FormControl(null),
         zipCode: new FormControl(null),
-        phoneNumber: new FormControl(null, [ValidatorService.noWhitespaceValidator, Validators.minLength(10)]),
+        phoneNumber: new FormControl(null, [optionalCheckoutPhone]),
         notes: new FormControl('')
       })
     });
@@ -1256,7 +1264,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     const required = [Validators.required, ValidatorService.noWhitespaceValidator];
     this.isShippingRequired = this.requiresShipping();
     contactForm.controls['countryCode'].setValidators(pod ? [Validators.required, Validators.pattern(/^\s*[a-zA-Z]{2}\s*$/)] : []);
-    contactForm.controls['phoneNumber'].setValidators(pod ? [] : (this.isShippingRequired ? [ValidatorService.noWhitespaceValidator, Validators.minLength(10)] : []));
+    contactForm.controls['phoneNumber'].setValidators([optionalCheckoutPhone]);
     contactForm.controls['shippingAddress'].setValidators(this.isShippingRequired ? required : []);
     contactForm.controls['city'].setValidators(this.isShippingRequired ? required : []);
     contactForm.controls['state'].setValidators(this.isShippingRequired && (!pod || country === 'US' || country === 'CA') ? required : []);
