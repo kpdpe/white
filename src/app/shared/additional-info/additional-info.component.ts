@@ -1,3 +1,4 @@
+import { classRegistrationFieldVisible, isClassTransportationToggle } from './class-registration';
 import { Component, EventEmitter, Input, OnDestroy, Output, TemplateRef, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -28,6 +29,7 @@ export class AdditionalInfoComponent implements OnDestroy {
   modalRef!: NgbModalRef;
   @ViewChild('additionalInfoModal') additionalInfoModal!: TemplateRef<any>;
   private subscriptions = new Subscription();
+  private transportationSubscription?: Subscription;
   private initialDefaultValues: Record<string, any> = {};
   listItems: any[] = [];
   isTransportationFieldsAvailable: boolean = false;
@@ -49,12 +51,22 @@ export class AdditionalInfoComponent implements OnDestroy {
   ) { }
 
   ngOnDestroy(): void {
+    this.transportationSubscription?.unsubscribe();
     this.subscriptions.unsubscribe();
     this.classFieldsRequest?.unsubscribe();
     this.closeAdditionalInfoModal();
   }
 
   private buildForm() {
+    this.transportationSubscription?.unsubscribe();
+    if (this.module === 'class') {
+      const toggleIndex = this.fields.findIndex(field => this.isTransportationToggle(field));
+      if (toggleIndex >= 0) {
+        const [toggle] = this.fields.splice(toggleIndex, 1);
+        const phoneIndex = this.fields.findIndex(field => this.normalizeName(field.label) === 'contact_phone');
+        this.fields.splice(phoneIndex >= 0 ? phoneIndex + 1 : toggleIndex, 0, toggle);
+      }
+    }
     const group: Record<string, FormControl> = {};
     this.initialDefaultValues = {}; // Reset map
 
@@ -134,6 +146,38 @@ export class AdditionalInfoComponent implements OnDestroy {
       group[controlName] = new FormControl(initialValue, validators);
     });
     this.registrationForm = new FormGroup(group);
+    const toggle = this.module === 'class' && this.fields.find(field => this.isTransportationToggle(field));
+    if (toggle) {
+      const updatePickupControls = () => {
+        this.fields.forEach(field => {
+          const name = this.normalizeName(field.label);
+          if (!['pickup_location', 'pickup_address', 'pickup_time'].includes(name)) return;
+          const control = this.registrationForm.get(name)!;
+          if (this.isFieldVisible(field)) {
+            control.enable({ emitEvent: false });
+          } else {
+            control.reset('', { emitEvent: false });
+            control.disable({ emitEvent: false });
+          }
+        });
+      };
+      this.transportationSubscription = this.registrationForm.get(this.normalizeName(toggle.label))!
+        .valueChanges.subscribe(updatePickupControls);
+      updatePickupControls();
+    }
+  }
+
+  private isTransportationToggle(field: any): boolean {
+    return isClassTransportationToggle(field);
+  }
+
+  isFieldVisible(field: any): boolean {
+    return this.module !== 'class' || classRegistrationFieldVisible(field, this.fields,
+      item => this.registrationForm.get(this.normalizeName(item.label))?.value);
+  }
+
+  get visibleFields(): any[] {
+    return this.fields.filter(field => this.isFieldVisible(field));
   }
 
   normalizeName(label: string): string {
@@ -227,7 +271,7 @@ export class AdditionalInfoComponent implements OnDestroy {
 
   onRegistration() {
     if (this.registrationForm.valid) {
-      const payload = this.fields.map(f => {
+      const payload = this.visibleFields.map(f => {
         const controlName = this.normalizeName(f.label);
         const controlValue = this.registrationForm.get(controlName)?.value;
 
@@ -308,6 +352,7 @@ export class AdditionalInfoComponent implements OnDestroy {
     //   }
     // });
     this.registrationForm.reset(this.initialDefaultValues);
+    this.registrationForm.updateValueAndValidity();
   }
 
   formatAndCleanPhoneNumber(evt: any, label: string): void {

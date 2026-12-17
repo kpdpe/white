@@ -1,3 +1,4 @@
+import { finalize } from 'rxjs/operators';
 import { SponsorshipContactComponent } from '../../../shared/sponsorship-contact.component';
 import { saveChannelCart } from '../../../shared/order-payment/channel-cart';
 import { EventService } from '../../../services/event.service';
@@ -322,7 +323,10 @@ export class AuctionCheckoutComponent implements OnInit, OnDestroy {
 
   @ViewChild(SponsorshipContactComponent) sponsorshipContact?: SponsorshipContactComponent;
 
+  submitting = false;
+
   onCheckout() {
+    if (this.submitting) return;
     const sponsorshipError = sponsorshipCheckoutError(this.getSponsorshipPackages().filter(item => item.isSelected !== false));
     if (sponsorshipError) {
       const missingInfo = this.getSponsorshipPackages().find(item => item.isSelected !== false && item.require_additional_info && !item.additional_info?.trim());
@@ -343,7 +347,8 @@ export class AuctionCheckoutComponent implements OnInit, OnDestroy {
           ...line, sponsor: { ...line.sponsor, email: contact.email, phone: contact.phone }
         })) };
       this.spinnerService.show();
-      this.eventService.checkout(this.organizationid, request).subscribe({ next: res => {
+      this.submitting = true;
+      this.eventService.checkout(this.organizationid, request).pipe(finalize(() => this.submitting = false)).subscribe({ next: res => {
         this.spinnerService.hide();
         if (!res?.ticket_order_id) { this.toastMessage.Error('Unable to create sponsorship order.'); return; }
         saveChannelCart('auction', res.ticket_order_id, this.cartData);
@@ -368,7 +373,11 @@ export class AuctionCheckoutComponent implements OnInit, OnDestroy {
       } });
       return;
     }
-    if (this.form.valid && !this.checkIfChidlFormInvalid()) {
+    if (this.form.invalid || this.checkIfChidlFormInvalid()) {
+      this.showErroFormErroMessage();
+      return;
+    }
+    {
 
       let request: any = {
       };
@@ -392,7 +401,8 @@ export class AuctionCheckoutComponent implements OnInit, OnDestroy {
         bid_price : bid_price
       }
       this.spinnerService.show();
-      this.auctionService.postAuctionItem(this.organizationid, this.auctionId, this.itemId, this.checkoutData).subscribe((res: any) => {
+      this.submitting = true;
+      this.auctionService.postAuctionItem(this.organizationid, this.auctionId, this.itemId, this.checkoutData).pipe(finalize(() => this.submitting = false)).subscribe((res: any) => {
         //   let paymentIntakeURL = environment.paymentIntakeUrl;
         //   paymentIntakeURL += "auction?type=auction&orderid=" + this.auctionId;
         // paymentIntakeURL += "&itemid=" + this.itemId;
@@ -461,6 +471,7 @@ export class AuctionCheckoutComponent implements OnInit, OnDestroy {
 
   }
   showErroFormErroMessage() {
+    setTimeout(() => document.querySelector<HTMLElement>('.purchase-page input.ng-invalid, .purchase-page ejs-maskedtextbox.ng-invalid input')?.focus());
     this.common.markAsTouchedFormControl(this.form);
 
     const control = <FormArray>this.form.controls['auctions'];

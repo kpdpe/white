@@ -1,0 +1,35 @@
+<section class="purchase-card">
+  <h2 id="checkout-contact-heading" tabindex="-1"><i class="bi bi-person" aria-hidden="true"></i>Contact Information</h2>
+  <div *ngIf="!signedIn && !guest" class="purchase-options">
+    <button type="button" class="purchase-action" [disabled]="blocked" (click)="startGuest.emit()">{{guestLabel}}</button>
+    <button type="button" [disabled]="blocked" (click)="login.emit()">Sign in</button>
+    <button type="button" (click)="register.emit()">Create account</button>
+  </div>
+  <div *ngIf="signedIn || guest" [formGroup]="contact">
+    <div class="purchase-status" *ngIf="signedIn">
+      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+      <div><strong>You’re signed in</strong><br>{{profile?.email || profile?.user_name}}</div>
+      <button type="button" (click)="logout.emit()">Sign out</button>
+    </div>
+    <div class="purchase-pair" *ngIf="contact.get('first_name')">
+      <label>First name <b>*</b>
+        <input autocomplete="given-name" formControlName="first_name" required aria-describedby="first-error">
+        <small id="first-error" *ngIf="invalid('first_name')" role="alert">Enter your first name.</small>
+      </label>
+      <label>Last name <b>*</b>
+        <input autocomplete="family-name" formControlName="last_name" required aria-describedby="last-error">
+        <small id="last-error" *ngIf="invalid('last_name')" role="alert">Enter your last name.</small>
+      </label>
+    </div>
+    <label [for]="emailId">Email address <b>*</b></label>
+    <input [id]="emailId" type="email" autocomplete="email" formControlName="email" required aria-describedby="email-error">
+    <small id="email-error" *ngIf="invalid('email')" role="alert">Enter a valid email address.</small>
+    <ng-container *ngIf="contact.get('phone')">
+      <label for="checkout-phone">Phone number <b>*</b></label>
+      <ejs-maskedtextbox id="checkout-phone" width="100%" cssClass="checkout-telephone" mask="000-000-0000" formControlName="phone"
+        [htmlAttributes]="{'aria-label':'Phone number','autocomplete':'tel','aria-describedby':'phone-error'}"></ejs-maskedtextbox>
+      <small id="phone-error" *ngIf="invalid('phone')" role="alert">Enter a 10-digit phone number.</small>
+    </ng-container>
+    <button type="button" *ngIf="guest" (click)="cancelGuest.emit()">Cancel guest checkout</button>
+  </div>
+</section>

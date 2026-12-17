@@ -30,7 +30,7 @@ function load(file, dependencies = {}) {
   equal(!!sponsorHelper.sponsorshipCheckoutError([{...sponsor(),quantity:1.5}]), true, 'Whole sponsorship quantity');
   equal(bundles.raffleOrderLine({event_id:'r',bundle_id:'five',quantity:2}).bundle_quantity,2,'Bundle quantity sent');
   equal(bundles.sameRaffleCartLine({event_id:'r',bundle_id:'five'},{event_id:'r',bundle_id:'twenty'}),false,'Bundles remain separate');
-  const deps = {'../../../shared/order-payment/channel-cart':load('src/app/shared/order-payment/channel-cart.ts'),'rxjs':{...rx,timer:()=>rx.of(0)}, 'rxjs/operators':require('rxjs/operators'), '@angular/core':{Component:decorator,ViewChild:decorator,Inject:decorator}, '@angular/forms':forms,
+  const deps = {'@angular/common':{isPlatformBrowser:()=>true},'../../../shared/order-payment/channel-cart':load('src/app/shared/order-payment/channel-cart.ts'),'rxjs':{...rx,timer:()=>rx.of(0)}, 'rxjs/operators':require('rxjs/operators'), '@angular/core':{Component:decorator,ViewChild:decorator,Inject:decorator}, '@angular/forms':forms,
     '../../../shared/sponsorship-checkout':sponsorHelper, '../../../shared/raffle-bundle-cart':bundles,
     '../../../../environments/environment':{environment:{paymentIntakeUrl:'https://example.invalid/'}},
     '../../../_helpers/validator.service':{ValidatorService:{}}};
@@ -58,7 +58,7 @@ function load(file, dependencies = {}) {
     required.eventService = required.raffleService = { checkout: (_, data) => { sent = data; return rx.of({ ticket_order_id:'order', order_id:'order' }); } };
     required.startNativePayment = () => {};
     required.onCheckout();
-    equal(sent.sponsorship_checkout.additional_info, 'Please recognize our volunteers.', collection + ' sends entered sponsor information');
+    equal(sent.sponsorship_checkouts[0].additional_info, 'Please recognize our volunteers.', collection + ' sends entered sponsor information');
   }
   equal(sponsorHelper.sponsorshipCheckoutError([{...sponsor(), require_additional_info:false, additional_info:''}]), null, 'Optional information can be empty');
   equal(!!sponsorHelper.sponsorshipCheckoutError([{...sponsor(), additional_info:'x'.repeat(4001)}]), true, 'Information length matches backend limit');
@@ -70,7 +70,7 @@ function load(file, dependencies = {}) {
   equal(request.event_tickets.length,2,'Both bundle lines sent');
   equal(request.event_tickets[0].bundle_quantity,2,'Two five-entry bundles');
   equal(request.event_tickets[1].bundle_quantity,1,'One twenty-entry bundle');
-  equal(request.sponsorship_checkout.sponsorship_package_id,'package','Sponsor included');
+  equal(request.sponsorship_checkouts[0].sponsorship_package_id,'package','Sponsor included');
   equal(raffle.cartData.sponsorshipPackages.length,0,'Submitted sponsorship cleared');
   equal(raffle.cartData.raffles.length,0,'Submitted bundles cleared');
   equal(raffle.destination[1],'raffle-order','Raffle order handoff');
@@ -105,19 +105,19 @@ function load(file, dependencies = {}) {
   event.eventService={checkout:(_,data)=>{request=data;return rx.of({ticket_order_id:'event-order'});}};
   event.onCheckout();
   equal(request.order_items[0].quantity,2,'Event tickets retained');
-  equal(request.sponsorship_checkout.quantity,1,'Event sponsorship retained');
+  equal(request.sponsorship_checkouts[0].quantity,1,'Event sponsorship retained');
   equal(new URL(event.paymentUrl).searchParams.get('orderid'),'event-order','Event order handoff');
   let auction=page(Auction,'auctions',[]);
   auction.eventService={checkout:(_,data)=>{request=data;return rx.of({ticket_order_id:'auction-order'});}};
   auction.auctionService={postAuctionItem(){throw Error('Sponsorship must never submit a bid');}};
   auction.onCheckout();
   equal(request.order_items.length,0,'Standalone auction sponsorship');
-  equal(request.sponsorship_checkout.event_id,'fundraiser','Auction event retained');
+  equal(request.sponsorship_checkouts[0].event_id,'fundraiser','Auction event retained');
   equal(auction.destination[0],'/checkout/payment/auction','Auction uses order-based intake');
   equal(auction.destination[1],'auction-order','Auction order handoff');
   for (const [Type,collection] of [[Raffle,'raffles'],[Event,'ticketTypes'],[Auction,'auctions']]) {
     const p=page(Type,collection,[]);p.cartData.sponsorshipPackages.push(sponsor());p.onCheckout();
-    equal(p.error.includes('Only one'),true,'Extra sponsorship blocks submission');
+    equal(p.error.includes('Use quantity'),true,'Duplicate package blocks submission');
   }
   raffle=page(Raffle,'raffles',[{event_id:'r',quantity:1,price:5,isSelected:true,bundle_id:'retired',bundle_unavailable:true}]);
   raffle.onCheckout();equal(raffle.error.includes('no longer available'),true,'Unavailable bundle rejected');

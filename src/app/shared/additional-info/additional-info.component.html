@@ -6,7 +6,7 @@
 
   <div class="modal-body additional-form-scroll">
     <form [formGroup]="registrationForm" (ngSubmit)="onRegistration()">
-      <div *ngFor="let field of fields" class="form-group mb-2">
+      <div *ngFor="let field of visibleFields" class="form-group mb-2">
         <label [for]="normalizeName(field.label)" class="form-lable-update">
           {{ field.label }} <span *ngIf="field.required" class="e-error">*</span>
         </label>
@@ -193,12 +193,18 @@
       </ng-container> -->
 
       <div class="d-flex justify-content-end mt-4 additional-form-footer">
-        <button type="submit" class="btn custom-btn greenBtn py-2 me-lg-3 me-md-0 me-sm-0 me-0 mb-3 w-lg-auto w-md-auto w-100">
-          Submit
-        </button>
-        <button type="button" class="btn custom-btn pinkBtn py-2 mb-3 w-lg-auto w-md-auto w-100" data-bs-dismiss="modal" aria-label="Close" (click)="closeAdditionalInfoModal()">
-          Cancel
-        </button>
+        <ng-template #submitButton>
+          <button type="submit" class="btn custom-btn greenBtn py-2 me-md-0 me-sm-0 me-0 mb-3 w-lg-auto w-md-auto w-100" [class.me-lg-3]="module !== 'class'">
+            Submit
+          </button>
+        </ng-template>
+        <ng-template #cancelButton>
+          <button type="button" class="btn custom-btn pinkBtn py-2 mb-3 w-lg-auto w-md-auto w-100" [class.me-lg-3]="module === 'class'" data-bs-dismiss="modal" aria-label="Close" (click)="closeAdditionalInfoModal()">
+            Cancel
+          </button>
+        </ng-template>
+        <ng-container *ngTemplateOutlet="module === 'class' ? cancelButton : submitButton"></ng-container>
+        <ng-container *ngTemplateOutlet="module === 'class' ? submitButton : cancelButton"></ng-container>
       </div>
     </form>
   </div>

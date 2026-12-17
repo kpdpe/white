@@ -59,7 +59,7 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
   cartItemsList: any[] = [];
   isPromoCodeFromAdditionalInfo: boolean = false;
   isPromocodeModalOpened: boolean = false;
-  isSelectedValue: boolean;
+
   promoCodeIdFromRes: any;
 
   constructor(
@@ -348,6 +348,10 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
   }
 
   removePromoCode() {
+    this.promoValidationVersion++;
+    this.validatedPromoCode = null;
+    this.promoCodeIdFromRes = null;
+    this.isPromoCodeFromAdditionalInfo = false;
     this.promoCodeForm.controls['promo_code'].setValue(null);
     this.discountAmount = 0;
     this.discountCategoryItems = [];
@@ -417,6 +421,10 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
     this.discountAmount = 0;
     this.discountCategoryItems = [];
     this.isPromocodeModalOpened = true;
+    this.promoValidationVersion++;
+    this.validatedPromoCode = null;
+    this.promoCodeIdFromRes = null;
+    this.isPromoCodeFromAdditionalInfo = false;
   }
 
   setFormData(classTypes: any) {
@@ -469,6 +477,8 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
     this.checkingRegistration = true;
     const organizationId = this.organizationid;
     try {
+      await this.promoValidation;
+      if (this.checkoutDestroyed || organizationId !== this.organizationid) return;
       const classIds = [...new Set<string>(this.cartItemsList.filter(item => item.isSelected).map(item => item.class_id))];
       if (!classIds.length) { this.checkingRegistration = false; return; }
       for (const classId of classIds) {
@@ -576,7 +586,9 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
           discount_amount: this.discountAmount,
         },
       ];
-      request.applied_promo_codes = appliedPromoCodes;
+      request.applied_promo_codes = this.validatedPromoCode &&
+        this.validatedPromoCode === this.promoCodeForm.value.promo_code?.trim()
+        ? appliedPromoCodes : [];
 
       let total = this.promoCodeForm.value.promo_code?.trim()
         ? this.getTotalWithPromocodes()
@@ -700,7 +712,7 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
     for (let i = 0; i < control.length; i++) {
       const formGroup = <FormGroup>control.controls[i];
 
-      if (formGroup.invalid || this.isSelectedValue == false) {
+      if (formGroup.invalid) {
         isInvalid = true;
         break;
       }
@@ -713,11 +725,9 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
   }
 
   showErroFormErroMessage() {
+    setTimeout(() => document.querySelector<HTMLElement>('.purchase-page input.ng-invalid, .purchase-page ejs-maskedtextbox.ng-invalid input')?.focus());
     this.common.markAsTouchedFormControl(this.form);
-    const firstElementWithError = document.querySelector('.numberonhanderror');
-    if (firstElementWithError) {
-      this.common.scrollTo(firstElementWithError);
-    }
+
 
     const contactInfoGroup = this.form.controls['contactInfo'] as FormGroup;
     if (contactInfoGroup?.invalid) {
@@ -733,171 +743,70 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
     this.isPromocodeModalOpened = false;
   }
 
-  // applyPromoCode() {
-  //   if (this.promoCodeForm.valid) {
-  //     this.promoCodeForm.controls['promo_code'].setValue(
-  //       this.promoCodeForm.value.promo_code?.trim()
-  //     );
+  private validatedPromoCode: string | null = null;
+  private promoValidationVersion = 0;
+  private promoValidation: Promise<void> = Promise.resolve();
 
-  //     let categoryItems: any = [];
-
-  //     for (let i = 0; i < this.cartItemsList.length; i++) {
-  //       const item = this.cartItemsList[i];
-  //       if (item.isSelected) {
-  //         const quantity = parseInt(item.quantity) || 1;
-  //         categoryItems.push({
-  //           category_id: item.class_id,
-  //           price: item.price,
-  //           quantity: quantity,
-  //         });
-  //       }
-  //     }
-
-  //     let request: any = {
-  //       organization_id: this.organizationid,
-  //       category: 'class',
-  //       category_items: categoryItems,
-  //       promo_code: this.promoCodeForm.value.promo_code?.trim(),
-  //       price_amount: this.getTotal(),
-  //     };
-
-  //     if (this.isPromocodeModalOpened) {
-  //       this.spinnerService.show();
-  //       this.isPromocodeModalOpened = false;
-  //     }
-  //     this.common.applyPromoCodes(this.organizationid, request).subscribe(
-  //       (res: any) => {
-  //         if (res) {
-  //           if (this.modalRef) {
-  //             this.modalRef.close();
-  //           }
-
-  //           const totalPriceAmount = res.discount_category_items.reduce(
-  //             (total: number, item: any) => {
-  //               return total + item.price * (item.quantity || 1);
-  //             },
-  //             0
-  //           );
-
-  //           this.discountCategoryItems = res.discount_category_items;
-  //           this.price_amount = totalPriceAmount;
-  //           this.discountAmount = res.discount_amount;
-  //           this.promoCodeType = res.promo_code_type;
-  //           this.promoCodeIdFromRes = res.promo_code_id;
-  //         }
-  //         this.spinnerService.hide();
-  //       },
-  //       (error: any) => {
-  //         this.spinnerService.hide();
-  //         if (error.status === 400 || this.isPromoCodeFromAdditionalInfo) {
-  //           const invalidPromoCode = this.promoCodeForm.value.promo_code?.trim();
-  //           this.promoCodeForm.controls['promo_code'].setErrors({
-  //             invalidPromoCode: `Invalid Promo Code: ${invalidPromoCode}`,
-  //           });
-  //         }
-  //       }
-  //     );
-  //   } else {
-  //     this.common.markAsTouchedFormControl(this.promoCodeForm);
-  //   }
-  // }
-
-  applyPromoCode() {
-    if (this.promoCodeForm.valid) {
-      this.promoCodeForm.controls['promo_code'].setValue(
-        this.promoCodeForm.value.promo_code?.trim()
-      );
-
-      let categoryItems: any = [];
-      for (let i = 0; i < this.cartItemsList.length; i++) {
-        const item = this.cartItemsList[i];
-        if (item.isSelected) {
-          const quantity = parseInt(item.quantity) || 1;
-          categoryItems.push({
-            category_id: item.class_id,
-            price: item.price,
-            quantity: quantity,
-          });
-        }
-      }
-
-      let request: any = {
-        organization_id: this.organizationid,
-        category: 'class',
-        category_items: categoryItems,
-        promo_code: this.promoCodeForm.value.promo_code?.trim(),
-        price_amount: this.getTotal(),
-      };
-
-      if (this.isPromocodeModalOpened) {
-        this.spinnerService.show();
-        this.isPromocodeModalOpened = false;
-      }
-
-      this.common.applyPromoCodes(this.organizationid, request).subscribe((res: any) => {
-          if (res?.errorMessage) {
-            let errorMessage = 'Invalid Promo Code';
-            try {
-              const parsedError = JSON.parse(res.errorMessage);
-              if (parsedError?.Message) {
-                errorMessage = parsedError.Message;
-              }
-            } catch (e) {
-              console.log('Error parsing promo error');
-            }
-            this.promoCodeForm.controls['promo_code'].setErrors({
-              invalidPromoCode: errorMessage,
-            });
-            this.promoCodeForm.controls['promo_code'].markAsTouched();
-            this.discountAmount = 0;
-            this.discountCategoryItems = [];
-            this.toastMessage.Error(errorMessage);
-            this.spinnerService.hide();
-            return;
-          }
-          if (res) {
-            if (this.modalRef) {
-              this.modalRef.close();
-            }
-            const totalPriceAmount = res.discount_category_items.reduce(
-              (total: number, item: any) => {
-                return total + item.price * (item.quantity || 1);
-              },
-              0
-            );
-            this.discountCategoryItems = res.discount_category_items;
-            this.price_amount = totalPriceAmount;
-            this.discountAmount = res.discount_amount;
-            this.promoCodeType = res.promo_code_type;
-            this.promoCodeIdFromRes = res.promo_code_id;
-          }
-          this.spinnerService.hide();
-        },
-        (error: any) => {
-          this.spinnerService.hide();
-          if (error.status === 400 || this.isPromoCodeFromAdditionalInfo) {
-            let errorMessage = 'Invalid Promo Code';
-            if (error?.error?.errorMessage) {
-              try {
-                const parsedError = JSON.parse(error.error.errorMessage);
-                if (parsedError?.Message) {
-                  errorMessage = parsedError.Message;
-                }
-              } catch (e) {
-                console.log('Error parsing promo error');
-              }
-            }
-            this.promoCodeForm.controls['promo_code'].setErrors({
-              invalidPromoCode: errorMessage,
-            });
-            this.promoCodeForm.controls['promo_code'].markAsTouched();
-            this.toastMessage.Error(errorMessage);
-          }
-        }
-      );
-    } else {
-      this.common.markAsTouchedFormControl(this.promoCodeForm);
+  applyPromoCode(): Promise<void> {
+    const code = this.promoCodeForm.value.promo_code?.trim();
+    const automatic = this.isPromoCodeFromAdditionalInfo;
+    const version = ++this.promoValidationVersion;
+    this.validatedPromoCode = null;
+    this.promoCodeIdFromRes = null;
+    this.discountAmount = 0;
+    this.discountCategoryItems = [];
+    if (!code) return Promise.resolve();
+    this.promoCodeForm.controls['promo_code'].setValue(code);
+    if (!this.promoCodeForm.valid) {
+      if (!automatic) this.common.markAsTouchedFormControl(this.promoCodeForm);
+      return Promise.resolve();
     }
+    const request = {
+      organization_id: this.organizationid,
+      category: 'class',
+      category_items: this.cartItemsList.filter(item => item.isSelected).map(item => ({
+        category_id: item.class_id, price: item.price, quantity: parseInt(item.quantity) || 1,
+      })),
+      promo_code: code,
+      price_amount: this.getTotal(),
+    };
+    const current = () => version === this.promoValidationVersion && !this.checkoutDestroyed &&
+      this.promoCodeForm.value.promo_code?.trim() === code;
+    const reject = (error: any) => {
+      if (!current()) return;
+      if (automatic) {
+        // Registration metadata is not a code entered by the customer.
+        this.removePromoCode();
+        return;
+      }
+      let message = 'Invalid Promo Code';
+      try {
+        const parsed = JSON.parse(error?.error?.errorMessage || error?.errorMessage || '{}');
+        message = parsed?.Message || message;
+      } catch { /* Use the standard validation message. */ }
+      this.promoCodeForm.controls['promo_code'].setErrors({ invalidPromoCode: message });
+      this.promoCodeForm.controls['promo_code'].markAsTouched();
+      this.toastMessage.Error(message);
+    };
+    this.promoValidation = firstValueFrom(this.common.applyPromoCodes(this.organizationid, request).pipe(timeout(15000)))
+      .then((res: any) => {
+        if (!current()) return;
+        if (!res || res.errorMessage || !Array.isArray(res.discount_category_items) || !res.promo_code_id?.trim()) {
+          reject(res);
+          return;
+        }
+        this.validatedPromoCode = code;
+        this.discountCategoryItems = res.discount_category_items;
+        this.price_amount = res.discount_category_items.reduce((total: number, item: any) => total + item.price * (item.quantity || 1), 0);
+        this.discountAmount = res.discount_amount;
+        this.promoCodeType = res.promo_code_type;
+        this.promoCodeIdFromRes = res.promo_code_id;
+        if (this.isPromocodeModalOpened) {
+          this.modalRef?.close();
+          this.isPromocodeModalOpened = false;
+        }
+      }).catch(reject);
+    return this.promoValidation;
   }
 
   isDiscountApplicable(categoryId: string): boolean {
@@ -936,7 +845,7 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
   removeOne(index: number) {
     const item = this.cartItemsList[index];
 
-    if (item.quantity <= 0) {
+    if (item.quantity <= 1) {
       return;
     }
 
@@ -960,48 +869,27 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
   }
 
   onQuantityChange(index: number, event: any) {
-    const newQuantity = parseInt(event.target.value) || 0;
     const item = this.cartItemsList[index];
-    const maxCapacity = item.max_capacity || 999;
-
-    if (newQuantity >= 0 && newQuantity <= maxCapacity) {
-      this.cartItemsList[index].quantity = newQuantity;
-      this.cartItemsList[index].isSelected = newQuantity > 0;
-
-      if (this.promoCodeForm.get('promo_code')?.value) {
-        this.applyPromoCode();
-      }
-    } else if (newQuantity > maxCapacity) {
-      this.cartItemsList[index].quantity = maxCapacity;
-      event.target.value = maxCapacity;
-    }
+    const quantity = Math.max(1, Math.floor(Number(event.target.value) || 1));
+    item.quantity = Math.min(item.max_capacity || 999, quantity);
+    event.target.value = item.quantity;
+    this.selectionChanged();
   }
 
-  onSelectedChange(classTypeForm: FormGroup, event: any) {
-    let mainClassTypeFormGroupArray = <FormArray>(
-      this.form.controls['classTypes']
-    );
-    mainClassTypeFormGroupArray.updateValueAndValidity();
-
-    if (classTypeForm.value.isSelected) {
-      this.addValidatorsToQuantity(classTypeForm, classTypeForm.value);
-    } else {
-      classTypeForm.controls['quantity'].clearValidators();
-    }
-    classTypeForm.controls['quantity'].updateValueAndValidity();
-
-    this.isSelectedValue = event.target.checked;
+  // Session rows expand the stored class list. A row index is not a class index.
+  get registrationCount(): number {
+    return this.cartItemsList.reduce((total, row) =>
+      total + (row.isSelected ? Number(row.quantity || 0) : 0), 0);
   }
 
-  addValidatorsToQuantity(classTypeForm: FormGroup, classType: any) {
-    let quantityValidators = [Validators.required, Validators.min(1)];
+  get invalidSelection(): boolean {
+    return this.cartItemsList.some(row => row.isSelected &&
+      (!Number.isSafeInteger(row.quantity) || row.quantity < 1 ||
+       (row.max_capacity > 0 && row.quantity > row.max_capacity)));
+  }
 
-    if (classType.max_capacity && classType.max_capacity > 0) {
-      quantityValidators.push(Validators.max(classType.max_capacity));
-    }
-
-    classTypeForm.controls['quantity'].setValidators(quantityValidators);
-    classTypeForm.controls['quantity'].updateValueAndValidity();
+  selectionChanged(): void {
+    if (this.promoCodeForm.get('promo_code')?.value) this.applyPromoCode();
   }
 
   private mergeCartItems(cartClassTypes: any[]): any[] {
@@ -1020,10 +908,10 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
 
   applyPromoCodeFromAdditionalInfo() {
     const additionalInfo = this.common.getAllAdditionalInfo(this.organizationid);
-    const classAdditionalInfoData = additionalInfo[this.common.classAdditionalInfoKey];
+    const classAdditionalInfoData = additionalInfo?.[this.common.classAdditionalInfoKey] || {};
     const promoCodeControl = this.promoCodeForm.get('promo_code');
 
-    for (const item of this.cartItems) {
+    for (const item of this.cartItems || []) {
       const classId = item.class_id;
       const fieldsForClass: any[] = classAdditionalInfoData[classId];
 
@@ -1051,4 +939,3 @@ export class NewClassCheckoutComponent implements OnInit, OnDestroy {
     }
   }
 }
-

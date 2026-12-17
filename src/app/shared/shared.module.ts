@@ -1,3 +1,4 @@
+import { CheckoutContactComponent } from './order-payment/checkout-contact.component';
 import { BalancedDescriptionComponent } from './channel-detail/balanced-description.component';
 import { ChannelDetailLayoutComponent } from './channel-detail/channel-detail-layout.component';
 import { ChannelHighlightsComponent } from './channel-detail/channel-highlights.component';
@@ -77,6 +78,7 @@ const MODULES = [
 ];
 
 const COMPOMENTS = [
+  CheckoutContactComponent,
   ChannelOrderDetailComponent,
   SafePipe,
   ReadMoreComponent,

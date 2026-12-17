@@ -15,6 +15,7 @@ export class EventMetadataComponent {
   @Input() event: any;
   @Input() full = false;
   @Input() listing = false;
+  @Input() checkout = false;
   readonly listingVenue = listingVenue;
   readonly text = eventText;
   readonly validDate = validEventDate;
@@ -23,10 +24,11 @@ export class EventMetadataComponent {
   readonly address = eventAddress;
   constructor(private common: CommonService) {}
   format(value: unknown, kind: 'date' | 'time'): string {
-    return formatEventDate(value, this.listing ? listingTimeZone(this.common.campaignData) : eventTimeZone(this.common.campaignData), kind);
+    return formatEventDate(value, this.listing || this.checkout ? listingTimeZone(this.common.campaignData) : eventTimeZone(this.common.campaignData), kind);
   }
   get endLabel(): string {
-    const finish = eventEnd(this.event);
+    // A recurrence cutoff is not the end time of the purchased occurrence.
+    const finish = this.checkout ? validEventDate(this.event?.event_end_datetime) : eventEnd(this.event);
     if (!finish) return '';
     return (this.format(this.event?.event_datetime, 'date') === this.format(finish, 'date')
       ? '' : this.format(finish, 'date') + ', ') + this.format(finish, 'time');

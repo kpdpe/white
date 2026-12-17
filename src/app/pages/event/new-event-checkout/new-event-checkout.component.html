@@ -22,374 +22,136 @@
     <section class="payment-card payment-help"><h2><i class="bi bi-headset" aria-hidden="true"></i> Need help?</h2><p>We're here to help.</p><a href="mailto:support@gogiveanywhere.com"><strong>Email us</strong><span>support@gogiveanywhere.com</span></a><a href="tel:+19493426501"><strong>Call us</strong><span>(949) 342-6501</span></a><a [routerLink]="['/event/event-order', paymentOrderId]" [queryParams]="{organizationid: organizationid}"><strong>View order status</strong><span>Check the status of your order</span></a></section>
   </aside>
 </section>
-<section class="data-section lightWihteLabel" *ngIf="!paymentActive">
-  <nav class="order-help" aria-label="Previous orders"><a routerLink="/event/ticket/order" [queryParams]="fetchedParams">Find a previous order</a></nav>
-  <section class="shopping_expreience_main">
-    <div class="container-new formqrtCardboard">
-      <div class="shopping_expreience_row" *ngIf="cartLineCount > 0">
-        <div class="shopping_expreience_cart_header">
-          <h2>Your Event Cart ({{cartLineCount}} items)</h2><button class="cart-clear" type="button" (click)="clearCartPrompt = !clearCartPrompt">Clear cart</button><div *ngIf="clearCartPrompt" class="clear-prompt" role="alert">Remove all tickets and sponsorships? <button type="button" (click)="clearEventCart()">Clear cart</button><button type="button" (click)="clearCartPrompt = false">Keep items</button></div>
-          <p *ngIf="getCheckoutItemCount() > 0">
-            {{getCheckoutItemCount()}} items Selected
-          </p>
-        </div>
-        <div class="row w-100 m-0">
-          <div class="col-lg-12 col-md-12 col-sm-12 col-12 px-0 order-lg-0 order-md-0 order-sm-1 order-1">
-            <div class="shopping_expreience_cart_item">
-              <div class="shopping_expreience_cart_item_block">
-                <div
-                  class="product-details-checkoutSection checkoutselectedListsItems eventCardCheckoutBoxes row m-0 w-100">
-                  <h3 class="cart-group-title" *ngIf="getTicketTypeControls().length"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i> Event tickets</h3>
-                  <div [formGroup]="ticketType" *ngFor="let ticketType of getTicketTypeControls().controls; let i=index"
-                    class=" col-lg-12 col-md-12 col-sm-12 col-12 px-0 mb-2">
-                    <div class="cardProductViewSingle_item row w-100 mx-auto mb-0">
-                      <div class="shopping_expreience_cart_img col-lg-2 col-md-2 col-sm-4 col-12"
-                        *ngIf="ticketType.value?.eventDetail?.image_url">
-                        <img  [src]="ticketType.value?.eventDetail?.image_url" [alt]="ticketType.value?.eventDetail?.name || 'Event ticket'"
-                          class="storeListedImageView w-100 h-100">
-                      </div>
-                      <div class="nameCartandQuantity col-lg-6 col-md-6 col-sm-8 col-12">
-                        <h2>{{ticketType.value?.eventDetail?.name}}</h2>
 
-                        <app-event-metadata [event]="ticketType.value?.eventDetail"></app-event-metadata>
-                        <p *ngIf="getTicketTypeDisplay(ticketType.value)" class="descEventDetails">
-                          <strong>Ticket Type :</strong> {{ getTicketTypeDisplay(ticketType.value) }}
-                        </p>
-                      </div>
-                      <div class="shopping_expreience_cart_info col-lg-4 col-md-4 col-sm-12 col-12">
-                        <div class="shopping_expreience_cart_title mt-lg-0 mt-md-0 mt-sm-4 mt-4">
-                          <div class="AttrbuteItemextraAll mt-0">
-                            <div *ngIf="ticketType.value.has_price_categories && ticketType.value.selectedPriceCategory"
-                              class="extraAttributeList d-flex flex-row justify-content-start">
-                              <span>{{ticketType.value.selectedPriceCategory.name}}: </span>
-                            </div>
-                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content">
-                              <span>Price</span> <b class="ms-auto"> {{ticketType.value.price | currency:'USD' }}</b>
-                            </div>
-                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content"
-                              *ngIf="discountAmount && isDiscountApplicable(ticketType.value)">
-                              <ng-container *ngIf="promoCodeType == 'percent_discount'">
-                                <span>Discount</span> <span
-                                  class="mindisctext green-txt ms-auto">&#8722;{{getPercentage()}}&#37;</span>
-                              </ng-container>
-                              <ng-container *ngIf="promoCodeType == 'fixed_amount_discount'">
-                                <span>$Off</span> <span
-                                  class="mindisctext green-txt ms-auto">&#8722;&#36;{{getDiscountAmount(ticketType.value)}}</span>
-                              </ng-container>
-                            </div>
-                            <div class="shopping_expreience_cart_total d-flex flex-row justify-content">
-                              <span>Total </span>
-                              <b class="  ms-auto grossAmount">
-                                <ng-container
-                                  *ngIf="ticketType.controls['quantity'].valid && (!isDiscountApplicable(ticketType.value) || !promoCodeForm.value.promo_code?.trim())">
-                                  {{(ticketType.value.price * (ticketType.value.quantity))| currency:'USD' }}
-                                </ng-container>
-                                <ng-container
-                                  *ngIf="ticketType.controls['quantity'].valid && isDiscountApplicable(ticketType.value) && promoCodeForm.value.promo_code?.trim()">
-                                  <span class="mindisctext">
-                                    {{ (ticketType.value.price * (ticketType.value.quantity) -
-                                    getDiscountAmount(ticketType.value) | currency:'USD')}}</span>
-                                  <span class="min-cut-off-text">{{(ticketType.value.price *
-                                    (ticketType.value.quantity))| currency:'USD'}}</span>
-                                </ng-container>
-                                <ng-container *ngIf="ticketType.controls['quantity'].invalid">
-                                  -
-                                </ng-container>
-                              </b>
-                            </div>
-                          </div>
-                          <div
-                            class="shopping_expreience_cart_qty_block mt-4 d-flex justify-content-between align-items-center">
-                            <div class="shopping_expreience_cart_qty d-flex align-items-center">
-                              <ejs-tooltip target='.form-switch'>
-                                <div class="form-check form-switch d-inline-flex py-1 " title="Select to checkout">
-                                  <input class="form-check-input" type="checkbox" [id]="'ticket-selected-' + i" [attr.aria-label]="'Include ' + ticketType.value?.eventDetail?.name + ' in checkout'"
-                                    formControlName="isSelected" (change)="onSelectedChange(ticketType)" />
-                                </div>
-                              </ejs-tooltip>
-                              <div class="quantityboxCounting">
-                                <span class="d-flex">
-                                  <button class="general_fund_for_info_btn general_fund_for_info_btn_1 btn d-flex"
-                                    (click)="addOne(i)" aria-label="Increase ticket quantity">
-                                    <i class="bi bi-plus-lg"></i>
-                                  </button>
-                                  <input class="form-control" type="number" autocomplete="off" name="cart-item-{{i+1}}" aria-label="Ticket quantity"
-                                    [(ngModel)]="ticketType.value.quantity" formControlName="quantity"
-                                    (input)="onQuantityInputChange(i)" (ngModelChange)="onQuantityInputChange(i)"
-                                    style="width: auto; max-width: 50px; text-align: center; border: 1px solid #dfdfdf; border-radius: 0;">
-                                  <button class="general_fund_for_info_btn general_fund_for_info_btn_1 btn d-flex"
-                                    (click)="removeOne(i)" aria-label="Decrease ticket quantity">
-                                    <i class="bi bi-dash-lg"></i>
-                                  </button>
-                                </span>
-                              </div>
-                            </div>
-                            <ejs-tooltip target='.deletebtn'>
-                              <button type="button" class="shopping_expreience_cart_remove" title="Remove product"
-                                (click)="deleteTicketType(ticketType.value, i)">
-                                <i class="bi bi-trash3-fill"></i>
-                              </button>
-                            </ejs-tooltip>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="shopping_expreience_cart_caption mb-0" style="line-height: unset !important;"
-                      *ngIf="ticketType.controls['quantity'].valid">
-                      <span [ngClass]="{'hiddenError': !ticketType.value.numberOnHandCustomError}"
-                        class="text-danger numberonhanderror">
-                        {{ticketType.value.numberOnHandCustomError}}
-                      </span>
-                    </p>
-                    <ng-container
-                      *ngIf="getTicketTypeControls().controls?.length && form.get('ticketTypes') != null && form.get('ticketTypes').touched && form.get('ticketTypes').errors && form.get('ticketTypes').errors.atLeastOneRequiredBool">
-                      <p class="text-danger" style="line-height: unset !important;">
-                        Please select at least one item to checkout
-                      </p>
-                    </ng-container>
-                    <div
-                      *ngIf="ticketType.controls['quantity'].invalid &&
-                                                    (ticketType.controls['quantity'].touched || ticketType.controls['quantity'].dirty ) && ticketType.controls['quantity'].errors">
-                      <small class="text-danger"
-                        *ngIf="ticketType.controls['quantity'].errors.required || ticketType.controls['quantity'].errors.whitespace || ticketType.controls['quantity'].errors.min ">
-                        Quantity is required
-                      </small>
-                      <small class="text-danger" *ngIf="ticketType.controls['quantity'].errors.min ">
-                        <ng-container *ngIf="!form.value.quantity || form.value.quantity < 1 ">
-                          Please enter valid quantity
-                        </ng-container>
-                        <ng-container *ngIf="form.value.quantity && form.value.quantity > 0 ">
-                          Quantity should be {{ticketType.controls['quantity'].errors.min.min }} or greater than
-                          {{ticketType.controls['quantity'].errors.min.min }}
-                        </ng-container>
-                      </small>
-                      <small class="text-danger" *ngIf="ticketType.controls['quantity'].errors.max ">
-                        Quantity should be {{ticketType.controls['quantity'].errors.max.max }} or less than than
-                        {{ticketType.controls['quantity'].errors.max.max }}
-                      </small>
-                    </div>
-                  </div>
-                  <h3 class="cart-group-title" *ngIf="getSponsorshipPackages().length"><i class="bi bi-star-fill" aria-hidden="true"></i> Sponsorship packages</h3>
-                  <div *ngFor="let sponsorship of getSponsorshipPackages(); let i=index"
-                    class="col-lg-12 col-md-12 col-sm-12 col-12 px-0 mb-2">
-                    <div class="cardProductViewSingle_item row w-100 mx-auto mb-0">
-                      <div class="shopping_expreience_cart_img col-lg-2 col-md-2 col-sm-4 col-12"
-                        *ngIf="sponsorship?.eventDetail?.image_url">
-                        <img [src]="sponsorship.eventDetail.image_url"
-                          [alt]="sponsorship?.eventDetail?.name || sponsorship?.name"
-                          class="storeListedImageView w-100 h-100">
-                      </div>
-                      <div class="nameCartandQuantity col-lg-6 col-md-6 col-sm-8 col-12">
-                        <h2>{{sponsorship?.eventDetail?.name}}</h2>
-                        <app-event-metadata [event]="sponsorship?.eventDetail"></app-event-metadata>
-                        <p class="descEventDetails">
-                          <strong>Sponsorship Package :</strong>  <img *ngIf="sponsorship?.icon" [src]="sponsorship.icon" alt="Sponsorship" class="sponsorshipPackageIcon" /> {{sponsorship?.name}}
-                        </p>
-                        <p class="descEventDetails" *ngIf="sponsorship?.label">
-                          {{sponsorship.label}}
-                        </p>
-                        <p class="descEventDetails" *ngIf="sponsorship?.included_admissions">
-                          <strong>Includes {{sponsorship.included_admissions * (sponsorship.quantity || 1)}} admissions.</strong> Sponsorship admissions are managed separately from individual tickets.
-                        </p>
-                      </div>
-                      <div class="shopping_expreience_cart_info col-lg-4 col-md-4 col-sm-12 col-12">
-                        <div class="shopping_expreience_cart_title mt-lg-0 mt-md-0 mt-sm-4 mt-4">
-                          <div class="AttrbuteItemextraAll mt-0">
-                            <div class="shopping_expreience_cart_price d-flex flex-row justify-content">
-                              <span>Price</span>
-                              <b class="ms-auto">{{sponsorship?.price | currency:'USD'}}</b>
-                            </div>
-                            <div class="shopping_expreience_cart_total d-flex flex-row justify-content">
-                              <span>Total </span>
-                              <b class="ms-auto grossAmount">
-                                {{((sponsorship?.price || 0) * (sponsorship?.quantity || 1)) | currency:'USD'}}
-                              </b>
-                            </div>
-                          </div>
-                          <div class="shopping_expreience_cart_qty_block mt-4 d-flex justify-content-between align-items-center">
-                            <div class="shopping_expreience_cart_qty d-flex align-items-center">
-                              <ejs-tooltip target='.form-switch'>
-                                <div class="form-check form-switch d-inline-flex py-1 " title="Select to checkout">
-                                  <input class="form-check-input" type="checkbox" [checked]="sponsorship?.isSelected !== false" [attr.aria-label]="'Include ' + sponsorship.name + ' in checkout'"
-                                    (change)="sponsorship.isSelected = $any($event.target).checked; onSelectedChange(sponsorship, 'sponsorship')" />
-                                </div>
-                              </ejs-tooltip>
-                              <div class="quantityboxCounting">
-                                <span class="d-flex">
-                                  <button type="button"
-                                    class="general_fund_for_info_btn general_fund_for_info_btn_1 btn d-flex"
-                                    (click)="addSponsorshipQuantity(sponsorship)" aria-label="Increase sponsorship quantity">
-                                    <i class="bi bi-plus-lg"></i>
-                                  </button>
-                                  <input class="form-control" type="number" autocomplete="off"
-                                    [value]="sponsorship?.quantity || 1" readonly aria-label="Sponsorship quantity"
-                                    style="width: auto; max-width: 50px; text-align: center; border: 1px solid #dfdfdf; border-radius: 0;">
-                                  <button type="button"
-                                    class="general_fund_for_info_btn general_fund_for_info_btn_1 btn d-flex"
-                                    (click)="removeSponsorshipQuantity(sponsorship)" aria-label="Decrease sponsorship quantity">
-                                    <i class="bi bi-dash-lg"></i>
-                                  </button>
-                                </span>
-                              </div>
-                            </div>
-                            <ejs-tooltip target='.deletebtn'>
-                              <button type="button" class="shopping_expreience_cart_remove"
-                                title="Remove sponsorship package"
-                                (click)="deleteSponsorshipPackage(sponsorship)">
-                                <i class="bi bi-trash3-fill"></i>
-                              </button>
-                            </ejs-tooltip>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <section class="cart-review-actions" *ngIf="!checkoutStage"><div class="order-summary"><h3><i class="bi bi-receipt me-2" aria-hidden="true"></i>Order summary</h3><p><span>Tickets subtotal</span><strong>{{getTotal() - getSponsorshipPackageTotal() | currency:'USD'}}</strong></p><p><span>Sponsorship subtotal</span><strong>{{getSponsorshipPackageTotal() | currency:'USD'}}</strong></p><p class="summary-total"><span>Subtotal</span><strong>{{getTotal() | currency:'USD'}}</strong></p><small>Applicable fees and payment options are shown on the secure payment page.</small></div><div class="review-buttons"><a routerLink="/event" [queryParams]="fetchedParams">← Continue shopping</a><button class="continue-checkout" type="button" [disabled]="getCheckoutItemCount() === 0" (click)="beginCheckout()">Proceed to Checkout →</button></div><p *ngIf="getCheckoutItemCount() === 0" role="status">Select at least one item to continue.</p></section>
-          <div *ngIf="checkoutStage" class="col-lg-12 col-md-12 col-sm-12 col-12 shippingLoginBox order-lg-1 order-md-1 order-sm-0 order-0">
-            <button class="channel-back-action back-to-cart" type="button" (click)="checkoutStage = false"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to cart</button><h2 id="checkout-contact-heading" tabindex="-1">Purchaser information</h2><p>Enter your contact details. Any information required by the event is collected with your ticket selection.</p><app-sponsorship-contact [packages]="selectedSponsorships" [editQuantity]="false" (remove)="removeCheckoutSponsorship($event)"></app-sponsorship-contact>
-            <div class="shopping_expreience_login" *ngIf="!allowedToCheckout">
-              <div class="d-flex flex-wrap align-items-center justify-content-end">
-                <a class=" actionslightBtnLinks buttons" role="button" tabindex="0" (keydown.enter)="onLogin()" (click)="onLogin()">
-                  Login and check out</a>
-                <a class=" actionslightBtnLinks" role="button" tabindex="0" (keydown.enter)="onGuestCheckout()" (click)="onGuestCheckout()" style="margin-left: 10px;">
-                  Continue Guest Check Out
-                </a>
-              </div>
-              <div class="shopping_expreience_login_block">
-                <div class="createAnAccountBtn d-flex align-items-center justify-content-end">
-                  <a class="shopping_expreience_login_title text-decoration-none" role="button" tabindex="0" (keydown.enter)="onCreateAccount()" (click)="onCreateAccount()"
-                    style="cursor: pointer;">
-                    Create an account
-                  </a>
-                  <i class="bi bi-info-circle-fill shopping_expreience_login_title infoBtnItemsList ms-2"
-                    style="cursor: pointer;" (mouseenter)="toggleList(true)" (mouseleave)="toggleList(false)"></i>
-                </div>
-                <ul class="shopping_expreience_login_list hoverListItems" id="collapseListBenefitItems"
-                  [ngClass]="{'show': showList}">
-                  <li>
-                    <p>Track your purchase in your dashboard</p>
-                  </li>
-                  <li>
-                    <p>Add multiple shipping address</p>
-                  </li>
-                  <li>
-                    <p>
-                      Enjoy the benefits of membership <strong>sign up in less than minute - no cost to sign up</strong>
-                    </p>
-                  </li>
-                </ul>
-                <div class="shoping-button for-sm">
-                  <a type="submit" class="channel-back-action actionslightBtnLinks" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
-                </div>
-              </div>
-            </div>
-            <div class=" position-relative contact GuestloginShopAuthForm"
-              *ngIf="countinueAsGuest || authService.isUserLoggedIn()">
-              <div class="shopping_expreience_cart_item_block pt-2">
-                <div class="shopping_expreience_cart_header pb-2">
-                  <h6><i class="bi bi-person me-2" aria-hidden="true"></i>Contact Information</h6>
-                </div>
-                <div class="contact_box pt-2">
-                  <ng-container *ngIf="authService.isUserLoggedIn() && userProfileData">
-                    <div class="pb-3">
-                      <h5 class="d-flex flex-wrap justify-content-space align-items-center"><span>Welcome
-                          {{userProfileData?.user_name}} </span> <a role="button" tabindex="0" (keydown.enter)="onLogout()" (click)="onLogout()"
-                          class="cursor-pointer ms-auto logoutoptionUser">Logout</a></h5>
-                    </div>
-                  </ng-container>
-                  <ng-container>
-                    <div class="form-content">
-                      <div class="row w-100 m-0" [formGroup]="getContactForm()" *ngIf="getContactForm()"
-                        style="margin: 0;">
-                        <div class="col-12 px-lg-2 px-md-2 px-sm-0 px-0 mb-3">
-                          <label for="event-checkout-email">Email address</label><input id="event-checkout-email" type="email" autocomplete="email"  class="form-control " formControlName="email" placeholder="Email"
-                            [ngClass]="{ 'is-invalid': (getContactForm().controls['email'].touched ) && getContactForm().controls['email'].errors, 'is-valid': getContactForm().controls['email'].valid }">
-                          <div
-                            *ngIf="getContactForm().controls['email'].invalid && (getContactForm().controls['email'].touched || getContactForm().controls['email'].dirty )">
-                            <small class="text-danger"
-                              *ngIf="getContactForm().controls['email'].errors.required || getContactForm().controls['email'].errors.whitespace ">
-                              Email is required
-                            </small>
-                            <small class="text-danger" *ngIf="getContactForm().controls['email'].errors.invalidEmail ">
-                              Please enter valid email
-                            </small>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div *ngIf="allowedToCheckout || authService.isUserLoggedIn()" class="form-group mb-3 pl-10">
-                      <div class="total-n-code justify-content-between"
-                        *ngIf="!promoCodeForm.value.promo_code?.trim() || promoCodeForm.invalid">
-                        <a (click)="openPromoCodeModal(addPromoCodeModal)"
-                          class="form-group cursor-pointer voilet-txt promo-code-link text-end mt-3"
-                          onmouseover="this.style.color = '#C70039';">
-                          <span *ngIf="!promoCodeForm.value.promo_code?.trim() || promoCodeForm.invalid">
-                            <b>Have Promo Code(s)?</b>
-                          </span>
-                        </a>
-                      </div>
-                      <div class="total-n-code" *ngIf="promoCodeForm.value.promo_code?.trim() && promoCodeForm.valid">
-                        <div class="loadPromoValid" *ngIf="promoCodeForm.valid && discountAmount > 0">
-                          <i class="bi bi-ticket-perforated promocodevisibleIcon"></i>
-                          <div class="promocontent">
-                            <h3 class="promomApplied">"{{promoCodeForm.value.promo_code?.trim()}}"</h3>
-                          </div>
-                          <div class="percent-and-remove">
-                            <a title="Delete Promocode" (click)="removePromoCode()" class="removePromoCode">Remove</a>
-                          </div>
-                        </div>
-                      </div>
-                      <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="discountAmount">
-                        <strong>Subtotal:</strong>
-                        <span class="ms-auto priceshowingTotal">
-                          <span class="discountWords">{{getTotalWithPromocodes() | currency:'USD'}}</span>
-                          <span class="last-amount text-innerline min-cut-off-text">{{getTotal() | currency:'USD'}}</span>
-                        </span>
-                      </p>
-                      <p class="all_total ng-star-inserted d-flex flex-wrap pt-2" *ngIf="!discountAmount">
-                        <strong>Subtotal:</strong>
-                        <span class="ms-auto priceshowingTotal">
-                          <span class="last-amount-current">{{getTotal() | currency:'USD'}}</span>
-                        </span>
-                      </p>
-                    </div>
-                  </ng-container>
-                                      <div class="payment-actions" *ngIf="allowedToCheckout || authService.isUserLoggedIn()">
-                      <p class="payment-note">Review your final total, fees, and payment options on the secure payment page.</p>
-                      <div class="payment-action-buttons">
-                        <button type="button" class="channel-back-action payment-back" [disabled]="submitting" (click)="checkoutStage = false"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to cart</button>
-                        <button type="button" class="payment-continue" [disabled]="submitting" (click)="onCheckout()">
-                          {{submitting ? 'Preparing payment…' : 'Continue to Payment'}}
-                        </button>
-                      </div>
-                    </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="card mt-20 mb-10"
-        *ngIf="cartLineCount === 0">
-        <div class="card-body">
-          <div class="row w-100 m-0">
-            <div class="col-sm-12 text-center">
-              <h1><i class="bi bi-cart-fill text-primary"></i></h1>
-              <h2>Your cart is empty!</h2>
-              <a type="submit" class="channel-back-action actionslightBtnLinks for-sm mt-3 text-center" (click)="goBack()"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to shopping</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
+<main class="purchase-page event" *ngIf="!paymentActive">
+  <p *ngIf="cartLoading" role="status">Checking availability…</p>
+  <section class="purchase-card" *ngIf="cartLoadFailed" role="alert">
+    We couldn’t check availability. <button type="button" (click)="getTicketTypesFromCart()">Retry</button>
   </section>
-</section>
+  <ng-container *ngIf="!cartLoading && !cartLoadFailed">
+  <fieldset class="purchase-grid" *ngIf="cartLineCount; else empty" [disabled]="submitting" [attr.aria-busy]="submitting">
+    <div>
+      <section class="purchase-card">
+        <div class="purchase-line">
+          <h2><i class="bi bi-cart3" aria-hidden="true"></i>Shopping cart ({{cartLineCount}} {{cartLineCount === 1 ? 'item' : 'items'}})</h2>
+          <button type="button" (click)="clearCartPrompt=!clearCartPrompt">Clear cart</button>
+        </div>
+        <div class="clear-prompt" *ngIf="clearCartPrompt" role="alert">Remove all tickets and sponsorships?
+          <button type="button" (click)="clearEventCart()">Clear cart</button>
+          <button type="button" (click)="clearCartPrompt=false">Keep items</button>
+        </div>
+        <h3 class="purchase-group" *ngIf="getTicketTypeControls().length">Event tickets</h3>
+        <article class="purchase-item" *ngFor="let ticket of getTicketTypeControls().controls; let i=index"
+          [formGroup]="ticket" [class.excluded]="ticket.value.isSelected === false">
+          <input type="checkbox" formControlName="isSelected" (change)="onSelectedChange(ticket)"
+            [attr.aria-label]="'Include ' + ticket.value.eventDetail?.name + ' in checkout'">
+          <img *ngIf="ticket.value.eventDetail?.image_url; else fallback" [src]="ticket.value.eventDetail?.image_url" alt="">
+          <ng-template #fallback><i class="purchase-image bi bi-ticket-perforated" aria-hidden="true"></i></ng-template>
+          <div class="purchase-detail">
+            <strong>{{ticket.value.eventDetail?.name}}</strong>
+            <app-event-metadata [checkout]="true" [event]="ticket.value.eventDetail"></app-event-metadata>
+            <p>Ticket type · {{getTicketTypeDisplay(ticket.value) || ticket.value.name}}</p>
+            <p *ngIf="ticket.value.selectedPriceCategory">{{ticket.value.selectedPriceCategory.name}}</p>
+            <p>{{ticket.value.price | currency}} per ticket</p>
+            <div class="purchase-line">
+              <div class="purchase-stepper">
+                <button type="button" [disabled]="ticket.value.isSelected === false || ticket.value.quantity <= (ticket.value.minAllowed || 1)" (click)="removeOne(i)" aria-label="Decrease ticket quantity">−</button>
+                <input type="number" min="1" step="1" aria-label="ticket quantity" [readonly]="ticket.value.isSelected === false" formControlName="quantity" (input)="onQuantityInputChange(i)">
+                <button type="button" [disabled]="ticket.value.isSelected === false || (ticket.value.max_allowed && ticket.value.quantity >= ticket.value.max_allowed)" (click)="addOne(i)" aria-label="Increase ticket quantity">+</button>
+              </div>
+              <strong>{{ticket.value.isSelected === false ? 'Excluded' : (ticket.value.price * ticket.value.quantity | currency)}}</strong>
+            </div>
+            <small *ngIf="ticket.value.isSelected && ticket.invalid" role="alert">Enter a whole quantity from {{ticket.value.minAllowed || 1}} to {{ticket.value.max_allowed}}.</small>
+            <small *ngIf="ticket.value.numberOnHandCustomError" role="alert">{{ticket.value.numberOnHandCustomError}}</small>
+            <div class="purchase-line">
+              <button type="button" (click)="deleteTicketType(ticket.value, i)" [attr.aria-label]="'Remove ' + ticket.value.eventDetail?.name">
+                <i class="bi bi-trash" aria-hidden="true"></i> Remove
+              </button>
+            </div>
+          </div>
+        </article>
+        <h3 class="purchase-group" *ngIf="getSponsorshipPackages().length">Sponsorship packages</h3>
+        <article class="purchase-item" *ngFor="let item of getSponsorshipPackages(); let i=index"
+          [class.excluded]="item.isSelected === false">
+          <input type="checkbox" [checked]="item.isSelected !== false" (change)="item.isSelected=$any($event.target).checked; onSelectedChange(item,'sponsorship')"
+            [attr.aria-label]="'Include ' + item.name + ' in checkout'">
+          <img *ngIf="item.icon || item.eventDetail?.image_url; else fallback" [src]="item.icon || item.eventDetail?.image_url" alt="">
+          <ng-template #fallback><i class="purchase-image bi bi-star" aria-hidden="true"></i></ng-template>
+          <div class="purchase-detail">
+            <strong>{{item.name}}</strong>
+            <p>{{item.eventDetail?.name}}</p>
+            <app-event-metadata [checkout]="true" *ngIf="item.eventDetail" [event]="item.eventDetail"></app-event-metadata>
+            <p *ngIf="item.label">{{item.label}}</p>
+            <p *ngIf="item.included_admissions">Includes {{item.included_admissions * (item.quantity || 1)}} admissions, managed separately from tickets.</p>
+            <p>{{item.price | currency}} per sponsorship</p>
+            <div class="purchase-line">
+              <div class="purchase-stepper">
+                <button type="button" [disabled]="item.isSelected === false || item.quantity <= 1" (click)="removeSponsorshipQuantity(item)" aria-label="Decrease sponsorship quantity">−</button>
+                <input type="number" min="1" step="1" aria-label="sponsorship quantity" [readonly]="true" [value]="item.quantity || 1">
+                <button type="button" [disabled]="item.isSelected === false || ((item.quantity_remaining ?? item.quantity_available) != null && item.quantity >= (item.quantity_remaining ?? item.quantity_available))" (click)="addSponsorshipQuantity(item)" aria-label="Increase sponsorship quantity">+</button>
+              </div>
+              <strong>{{item.isSelected === false ? 'Excluded' : (item.price * item.quantity | currency)}}</strong>
+            </div>
+            <div class="purchase-line">
+              <button type="button" (click)="deleteSponsorshipPackage(item)" [attr.aria-label]="'Remove ' + item.name">
+                <i class="bi bi-trash" aria-hidden="true"></i> Remove
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <ng-container *ngIf="checkoutStage">
+        <button type="button" class="channel-back-action back-to-cart" (click)="checkoutStage=false">← Back to cart</button>
+        <section class="purchase-card" *ngIf="selectedSponsorships.length">
+          <app-sponsorship-contact [packages]="selectedSponsorships" [editQuantity]="false" (remove)="removeCheckoutSponsorship($event)"></app-sponsorship-contact>
+        </section>
+        <app-checkout-contact [contact]="getContactForm()" [guest]="countinueAsGuest"
+        [signedIn]="authService.isUserLoggedIn()" [profile]="userProfileData"
+        guestLabel="Continue Guest Check Out" emailId="event-checkout-email"
+        (login)="onLogin()" (register)="onCreateAccount()" (logout)="onLogout()"
+        (startGuest)="onGuestCheckout()" (cancelGuest)="onGuestCheckoutCancel()"></app-checkout-contact>
+      </ng-container>
+    </div>
+    <aside>
+      <section class="purchase-card order-summary" aria-label="Order summary">
+        <h2><i class="bi bi-tag" aria-hidden="true"></i>Order summary</h2>
+        <div class="purchase-line" *ngIf="selectedTickets">Event tickets ({{selectedTickets}})<strong>{{getTotal() - getSponsorshipPackageTotal() | currency}}</strong></div>
+        <div class="purchase-line" *ngIf="getSponsorshipPackageCount()">Sponsorship packages ({{getSponsorshipPackageCount()}})<strong>{{getSponsorshipPackageTotal() | currency}}</strong></div>
+        <ng-container *ngIf="checkoutStage && (allowedToCheckout || authService.isUserLoggedIn())">
+          <button type="button" *ngIf="!discountAmount" (click)="openPromoCodeModal(addPromoCodeModal)">Add promo code</button>
+          <div class="purchase-line" *ngIf="discountAmount">
+            {{promoCodeForm.value.promo_code}} <button type="button" (click)="removePromoCode()">Remove</button>
+            <strong>−{{discountAmount | currency}}</strong>
+          </div>
+        </ng-container>
+        <div class="purchase-line purchase-total" aria-live="polite">
+          Subtotal
+          <strong>{{(discountAmount ? getTotalWithPromocodes() : getTotal()) | currency}}</strong>
+        </div>
+        <small>Review fees and payment options on the secure payment page.</small>
+        <small *ngIf="!getCheckoutItemCount()" role="alert">Select an item to continue.</small>
+        <button type="button" class="purchase-action" *ngIf="!checkoutStage" [disabled]="!getCheckoutItemCount() || invalidSelection" (click)="beginCheckout()">Proceed to Checkout →</button>
+        <button type="button" class="purchase-action payment-continue" *ngIf="checkoutStage"
+          [disabled]="submitting || !allowedToCheckout || !getCheckoutItemCount() || invalidSelection" (click)="onCheckout()">
+          {{submitting ? 'Please wait…' : 'Continue to Payment'}}
+        </button>
+        <div class="purchase-secure" role="status"><i class="bi bi-lock" aria-hidden="true"></i> {{submitting ? 'Processing…' : 'Secure checkout'}}</div>
+      </section>
+      <section class="purchase-card purchase-purpose">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <h2>Attend with purpose</h2>
+        Your participation helps support the nonprofit and its mission.
+      </section>
+    </aside>
+  </fieldset>
+  <ng-template #empty>
+    <section class="purchase-card">
+      <h2>Your event cart is empty.</h2>
+      <a class="purchase-action" routerLink="/event" [queryParams]="fetchedParams">Back to events</a>
+    </section>
+  </ng-template>
+  </ng-container>
+</main>
 <ng-template class="modal fade" #addPromoCodeModal tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-header">
     <h5 class="modal-title" id="exampleModalLabel">Enter Promo Code</h5>

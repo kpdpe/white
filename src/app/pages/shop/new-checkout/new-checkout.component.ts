@@ -1,8 +1,7 @@
 import { saveChannelCart } from '../../../shared/order-payment/channel-cart';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DropDownListComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { environment } from '../../../../environments/environment';
 import { AccountService } from '../../../services/account.service';
@@ -16,6 +15,14 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { forkJoin, Subscription, timer } from 'rxjs';
 import { switchMap, timeout } from 'rxjs/operators';
 import { isPodProduct, normalizePodCountry } from '../../../services/print-on-demand';
+
+// Phone is optional at checkout (GIVE-3099): blank (including an untouched
+// mask) passes; a value that is entered must carry 10 to 15 digits.
+export function optionalCheckoutPhone(control: AbstractControl): ValidationErrors | null {
+  const digits = String(control.value ?? '').replace(/\D/g, '');
+  if (!digits) return null;
+  return digits.length >= 10 && digits.length <= 15 ? null : { minlength: true };
+}
 
 @Component({
   selector: 'app-new-checkout',
@@ -46,6 +53,23 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   cartProducts: any = [];
 
   countinueAsGuest = false;
+  readonly countries = (() => {
+    const names = new (Intl as any).DisplayNames(['en'], { type: 'region' });
+    return 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ')
+      .map(code => ({ code, label: names.of(code) }))
+      .sort((a,b) => a.label.localeCompare(b.label));
+  })();
+
+  readonly regions = {
+    US: 'AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|AS American Samoa|GU Guam|MP Northern Mariana Islands|PR Puerto Rico|VI US Virgin Islands|AA Armed Forces Americas|AE Armed Forces Europe|AP Armed Forces Pacific'.split('|'),
+    CA: 'AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon'.split('|')
+  };
+
+  get destination(): string {
+    return this.getContactForm().get('countryCode').value;
+  }
+
+  cartLoadFailed = false;
   allowedToCheckout = false;
   isLoginClicked = false;
   isForgetPassword = false;
@@ -55,10 +79,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   accountInfo: any;
   userShippingAddress: any = [];
   userProfileData: any;
-  shippingProfileDropDownFields: Object = { text: 'name', value: 'name' };
   selectShippingAddress: any;
-  @ViewChild('ddlSelectShippingAddress')
-  public ddlSelectShippingAddress: DropDownListComponent;
   banner_url: any;
   banner_title: any;
   emailId: any;
@@ -114,7 +135,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     if (!products.length) return;
     const country = normalizePodCountry(this.form.get('contactInfo.countryCode')?.value);
     if (!/^[A-Z]{2}$/.test(country)) {
-      this.podMessage = 'Enter the two-letter shipping country code to check delivery availability.';
+      this.podMessage = 'Select a country or region to check delivery availability.';
       return;
     }
     this.podAvailability = 'checking';
@@ -212,6 +233,8 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
       }),
       total: new FormControl(null),
       contactInfo: new FormGroup({
+        firstName: new FormControl('', [Validators.required, ValidatorService.noWhitespaceValidator]),
+        lastName: new FormControl('', [Validators.required, ValidatorService.noWhitespaceValidator]),
         name: new FormControl(null, [Validators.required, ValidatorService.noWhitespaceValidator]),
         email: new FormControl(null, [Validators.required, ValidatorService.noWhitespaceValidator, ValidatorService.emailValidator]),
         // shippingAddress: new FormControl(null, [Validators.required, ValidatorService.noWhitespaceValidator]),
@@ -220,16 +243,22 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
         // zipCode: new FormControl(null, [Validators.required, ValidatorService.noWhitespaceValidator, Validators.pattern(/(^\d{5}$)|(^\d{5}-\d{4}$)/)]),
         shippingAddress: new FormControl(null),
         shippingAddress2: new FormControl(''),
-        countryCode: new FormControl(''),
+        countryCode: new FormControl('US'),
         state: new FormControl(null),
         city: new FormControl(null),
         zipCode: new FormControl(null),
-        phoneNumber: new FormControl(null, [ValidatorService.noWhitespaceValidator, Validators.minLength(10)]),
+        phoneNumber: new FormControl(null, [optionalCheckoutPhone]),
         notes: new FormControl('')
       })
     });
 
+    const contact = this.getContactForm();
     this.checkoutFormChanges = this.form.valueChanges.subscribe(() => {
+      // Keep the existing single recipient name in the order contract.
+      if (contact.controls.name.enabled) {
+        const { firstName, lastName } = contact.getRawValue();
+        contact.controls.name.setValue([firstName?.trim(), lastName?.trim()].filter(Boolean).join(' '), { emitEvent: false });
+      }
       this.validationOnShippingRequirements();
       this.refreshPodAvailability();
     });
@@ -242,6 +271,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   }
 
   onSelectedChange(product: FormGroup) {
+    this.removePromoCode();
     let mainProductFormGroupArray = <FormArray>this.form.controls['products'];
     mainProductFormGroupArray.updateValueAndValidity();
 
@@ -299,14 +329,16 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
           isSelected: new FormControl(true),
           require_shipping_address: new FormControl(productItems[0]?.require_shipping_address || productItems[0]?.required_shipping_address || isPodProduct(productItems[0])),
           isPrintOnDemand: new FormControl(isPodProduct(productItems[0])),
+          stockLimit: new FormControl(null),
           quantityValidators: new FormControl([])
         });
-        let quantityValidators = [Validators.required, Validators.min(1)]
+        let quantityValidators = [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/)]
         if (productItems[0]?.manage_inventory && !isPodProduct(productItems[0])) {
           if (productItems[0]?.inventory_field_items?.length > 0) {
             let inventoryatrributesData = this.getInventoryData(productItems[0]?.inventory_field_items, product?.attributes);
             if (inventoryatrributesData) {
 
+              newFormgroup.controls.stockLimit.setValue(inventoryatrributesData.number_on_hand);
               quantityValidators.push(Validators.max(inventoryatrributesData.number_on_hand));
               //newFormgroup.controls['quantity'].addValidators()
               //newFormgroup.controls['quantity'].updateValueAndValidity();
@@ -342,8 +374,8 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
       const control = <FormArray>this.form.controls['products'];
       for (let i = 0; i < control.length; i++) {
         const formGroup = <FormGroup>control.controls[i];
-        if (formGroup.value.isSelected) {
-          count++;;
+        if (formGroup.value.isSelected && formGroup.valid) {
+          count += Number(formGroup.value.quantity);
         }
 
       }
@@ -361,6 +393,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
 
   }
   getStoreItemFromCart() {
+    this.cartLoadFailed = false;
     this.cartProducts = this.cartData.products;
     let result = this.cartData.products.map((x: any) => x.storefront_item_id);
     let request: any = {
@@ -450,11 +483,12 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
         this.spinnerService.hide();
       }
       else {
-        // remove all
+        this.cartLoadFailed = true;
         this.spinnerService.hide();
       }
     },
-      (error: any) => {
+      () => {
+        this.cartLoadFailed = true;
         this.spinnerService.hide();
       }
     );
@@ -524,10 +558,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     this.cartData.products.splice(removeIndex, 1);
     this.common.addToCart(this.cartData, this.common.storeCartType);
 
-    if (this.promoCodeForm.get('promo_code').value) {
-      this.applyPromoCode();
-    }
-
+    this.removePromoCode();
     this.validationOnShippingRequirements();
   }
 
@@ -564,7 +595,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
       request.save_address = false;
       if (this.authService.isUserLoggedIn()) {
         request.payer_account_id = this.accountInfo.id;
-        request.save_address = true;
+        request.save_address = this.requiresShipping() && this.selectShippingAddress === "Create Shipping Profile";
         if (this.selectShippingAddress == "Create Shipping Profile") {
 
           //request.use_saved_address = false;
@@ -578,8 +609,12 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
 
 
       let contactInfoFromGroup = this.form.controls['contactInfo'] as FormGroup;
+      const contact = contactInfoFromGroup.getRawValue();
+      const profile = this.optionalContact ? this.userProfileData : null;
+      const enteredName = [contact.firstName, contact.lastName].map(part => part?.trim()).filter(Boolean).join(' ');
+      const accountName = [profile?.first_name, profile?.last_name].filter(Boolean).join(' ').trim();
       let shipping_address: any = {
-        name: contactInfoFromGroup.getRawValue().name,
+        name: enteredName || contact.name || accountName || profile?.user_name || '',
         phone: contactInfoFromGroup.value.phoneNumber
       }
       let address: any = {
@@ -589,11 +624,12 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
         city: contactInfoFromGroup.value.city
       };
       const countryCode = normalizePodCountry(contactInfoFromGroup.getRawValue().countryCode);
-      if (this.hasPodItems() && countryCode) address.country_code = countryCode;
-      if (this.hasPodItems()) address.street_2 = contactInfoFromGroup.getRawValue().shippingAddress2?.trim() || '';
-      request.email = contactInfoFromGroup.getRawValue().email;
+      if (this.requiresShipping() && countryCode) address.country_code = countryCode;
+      if (this.requiresShipping()) address.street_2 = contactInfoFromGroup.getRawValue().shippingAddress2?.trim() || '';
+      request.email = contact.email?.trim() || profile?.email;
       request.notes = contactInfoFromGroup.getRawValue().notes;
-      shipping_address.address = address;
+      shipping_address.address = this.requiresShipping() ? address : {};
+      if (!this.requiresShipping()) shipping_address.phone = null;
 
       //address.city
 
@@ -732,6 +768,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     else {
 
       this.showErroFormErroMessage();
+      setTimeout(() => document.querySelector<HTMLElement>('.store-checkout input.ng-invalid, .store-checkout select.ng-invalid')?.focus());
 
     }
   }
@@ -871,7 +908,6 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     if (this.authService.isUserLoggedIn()) {
       this.accountInfo = this.authService.getAccount();
 
-      this.addDefaultShippingProfile();
       this.spinnerService.show();
       this.accountService.getUserProfile(this.accountInfo).subscribe((res: any) => {
         this.spinnerService.hide();
@@ -880,7 +916,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
           this.allowedToCheckout = true;
           this.userProfileData = res;
           if (res.shipping_addresses && res.shipping_addresses.length > 0) {
-            this.userShippingAddress = res.shipping_addresses;
+            this.userShippingAddress = [...res.shipping_addresses];
           }
           this.addDefaultShippingProfile();
         }
@@ -905,14 +941,12 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
 
     };
     this.selectShippingAddress = defaultData.name;
-    this.userShippingAddress.splice(2, 0, defaultData);
+    this.userShippingAddress.push(defaultData);
     if (this.userProfileData?.shipping_addresses?.length > 0) {
 
       let address = this.userProfileData?.shipping_addresses[0];
       this.selectShippingAddress = address.name;
-      timer(500).subscribe(() => {
-        this.onShippingProfileChange({ value: this.selectShippingAddress });
-      });
+      this.onShippingProfileChange({ value: this.selectShippingAddress });
     }
     else {
       this.setDefaultShippingAddressData();
@@ -928,16 +962,11 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
       contactInfoGroup.controls["shippingAddress"].setValue(address?.street_1?.trim());
       contactInfoGroup.controls["zipCode"].setValue(address?.postal_code?.trim());
       contactInfoGroup.controls["state"].setValue((address?.state || address?.province)?.trim());
-      contactInfoGroup.controls["countryCode"].setValue(normalizePodCountry(address?.country_code));
+      contactInfoGroup.controls["countryCode"].setValue(normalizePodCountry(address?.country_code) || 'US');
       contactInfoGroup.controls["shippingAddress2"].setValue(address?.street_2 || "");
       contactInfoGroup.controls["city"].setValue(address?.city?.trim());
       contactInfoGroup.controls["phoneNumber"].setValue(this.userProfileData?.phone_number?.trim());
-      let name = this.userProfileData?.first_name?.trim();
-      if (name) {
-        name += " ";
-      }
-      name += this.userProfileData?.last_name?.trim();
-      contactInfoGroup.controls["name"].setValue(name);
+
 
     }
 
@@ -946,10 +975,13 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
 
   onShippingProfileChange(data: any) {
     const contactInfoGroup = this.form.controls['contactInfo'] as FormGroup;
+    const notes = contactInfoGroup.get('notes').value;
     this.resetContactInfoFormGroup();
+    contactInfoGroup.get('notes').setValue(notes);
 
     if (data.value) {
-      let address: any = this.ddlSelectShippingAddress.getDataByValue(data.value);
+      this.selectShippingAddress = data.value;
+      const address = this.userShippingAddress.find(item => item.name === data.value);
       if (address?.address) {
         //let address: any = {
         //  street_1: contactInfoFromGroup.value.shippingAddress,
@@ -961,22 +993,19 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
         contactInfoGroup.controls["shippingAddress"].setValue(address.address.street_1);
         contactInfoGroup.controls["zipCode"].setValue(address.address.postal_code);
         contactInfoGroup.controls["state"].setValue(address.address.state || address.address.province);
-        contactInfoGroup.controls["countryCode"].setValue(normalizePodCountry(address.address.country_code));
+        contactInfoGroup.controls["countryCode"].setValue(normalizePodCountry(address.address.country_code) || 'US');
         contactInfoGroup.controls["shippingAddress2"].setValue(address.address.street_2 || "");
         contactInfoGroup.controls["city"].setValue(address.address?.city?.trim());
         contactInfoGroup.controls["phoneNumber"].setValue(address.phone);
 
-        contactInfoGroup.controls["name"].setValue(address.name);
+        contactInfoGroup.controls["name"].setValue(address.name, { emitEvent: false });
         contactInfoGroup.controls["name"].disable();
-        contactInfoGroup.controls["email"].disable();
-
-
-
-
+        const [first, ...rest] = address.name.trim().split(/\s+/);
+        contactInfoGroup.patchValue({ firstName: first, lastName: rest.join(' ') });
       }
       else {
-        contactInfoGroup.controls["email"].setValue(null);;
-        if (this.userProfileData?.shipping_addresses?.length <= 0) {
+        contactInfoGroup.controls["email"].setValue(this.userProfileData?.email);
+        if (!this.userProfileData?.shipping_addresses?.length) {
 
           this.setDefaultShippingAddressData();
 
@@ -988,7 +1017,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
         contactInfoGroup.controls["email"].enable();
         contactInfoGroup.controls["email"].updateValueAndValidity();
         contactInfoGroup.controls["name"].clearValidators();
-        contactInfoGroup.controls["name"].addValidators([Validators.required, ValidatorService.noWhitespaceValidator, ValidatorService.shippingProfileNameValidator(this.userProfileData.shipping_addresses)]);
+        contactInfoGroup.controls["name"].addValidators([ValidatorService.shippingProfileNameValidator(this.userProfileData?.shipping_addresses || [])]);
         contactInfoGroup.controls["name"].updateValueAndValidity();
 
       }
@@ -999,6 +1028,10 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   }
 
   onLogout() {
+    this.userProfileData = null;
+    this.userShippingAddress = [];
+    this.selectShippingAddress = null;
+    this.resetContactInfoFormGroup();
     this.authService.onLogout();
     this.countinueAsGuest = false;
     this.allowedToCheckout = false;
@@ -1007,15 +1040,30 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     //}
   }
 
+  get optionalContact(): boolean {
+    return !!this.userProfileData && !this.countinueAsGuest;
+  }
+
   resetContactInfoFormGroup() {
     const contactInfoGroup = this.form.controls['contactInfo'] as FormGroup;
-    contactInfoGroup.reset();
+    const profile = this.optionalContact ? this.userProfileData : null;
+    const validators = profile ? [] : [Validators.required, ValidatorService.noWhitespaceValidator];
+    for (const field of ['firstName', 'lastName', 'name']) {
+      contactInfoGroup.controls[field].setValidators(validators);
+    }
+    contactInfoGroup.controls.email.setValidators([...validators, ValidatorService.emailValidator]);
+    contactInfoGroup.reset({
+      email: profile?.email || '',
+      countryCode: 'US',
+      firstName: profile?.first_name || '',
+      lastName: profile?.last_name || ''
+    });
+    contactInfoGroup.get('firstName')?.enable();
+    contactInfoGroup.get('lastName')?.enable();
     contactInfoGroup.controls["name"].enable();
     contactInfoGroup.controls["email"].enable();
-    contactInfoGroup.controls["email"].setValue(this.userProfileData?.email);
-    contactInfoGroup.controls["name"].clearValidators();
-    contactInfoGroup.controls["name"].addValidators([Validators.required, ValidatorService.noWhitespaceValidator]);
     contactInfoGroup.controls["name"].markAsUntouched();
+    contactInfoGroup.controls["name"].updateValueAndValidity();
 
   }
   goBack() {
@@ -1033,7 +1081,9 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   addOne(index: number) {
     const control = this.getProductControls().at(index).get('quantity');
     const currentQuantity = control.value || 0;
-    control.setValue(currentQuantity + 1);
+    const limit = this.getProductControls().at(index).value.stockLimit;
+    if (limit != null && currentQuantity >= limit) return;
+    control.setValue(Number(currentQuantity) + 1);
     control.markAsTouched();
     //control.updateValueAndValidity();
 
@@ -1047,7 +1097,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   removeOne(index: number) {
     const control = this.getProductControls().at(index).get('quantity');
     const currentQuantity = control.value || 0;
-    if (currentQuantity > 0) {
+    if (currentQuantity > 1) {
       control.setValue(currentQuantity - 1);
     }
     control.markAsTouched();
@@ -1061,6 +1111,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     this.modalRef = this.modalService.open(content, { centered: true });
     this.promoCodeForm.controls["promo_code"].setValue(null);
     this.discountAmount = 0;
+    this.promoCodeIdFromRes = null;
     this.discountCategoryItems = [];
   }
 
@@ -1073,6 +1124,7 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
   }
 
   removePromoCode() {
+    this.promoCodeIdFromRes = null;
     this.promoCodeForm.controls["promo_code"].setValue(null);
     this.discountAmount = 0;
     this.discountCategoryItems = [];
@@ -1082,8 +1134,9 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     if (this.promoCodeForm.valid) {
       this.promoCodeForm.controls["promo_code"].setValue(this.promoCodeForm.value.promo_code?.trim());
 
-      let categoryItems: any = this.cartData.products.map((item: any, index: number) => {
-        const productControl = this.getProductControls().at(index);
+      let categoryItems: any = this.getProductControls().controls
+        .filter(product => product.value.isSelected).map(productControl => {
+        const item = productControl.value;
         const quantity = productControl.get('quantity')?.value || 0;
 
         return {
@@ -1253,15 +1306,33 @@ export class NewCheckoutComponent implements OnInit, OnDestroy {
     const contactForm = this.form.get('contactInfo') as FormGroup;
     const pod = this.hasPodItems();
     const country = normalizePodCountry(contactForm.get('countryCode')?.value);
+    const regions = this.regions?.[country];
+    const state = contactForm.get('state');
+    if (regions && state.value) {
+      const input = state.value.trim().toUpperCase();
+      const match = regions.find(region => region.slice(0,2) === input || region.slice(3).toUpperCase() === input);
+      if (match && match.slice(0,2) !== state.value) state.setValue(match.slice(0,2), {emitEvent:false});
+    }
     const required = [Validators.required, ValidatorService.noWhitespaceValidator];
     this.isShippingRequired = this.requiresShipping();
-    contactForm.controls['countryCode'].setValidators(pod ? [Validators.required, Validators.pattern(/^\s*[a-zA-Z]{2}\s*$/)] : []);
-    contactForm.controls['phoneNumber'].setValidators(pod ? [] : (this.isShippingRequired ? [ValidatorService.noWhitespaceValidator, Validators.minLength(10)] : []));
+    // Saved names identify delivery recipients. Pickup uses the account contact.
+    if (this.userProfileData && this.selectShippingAddress && this.selectShippingAddress !== 'Create Shipping Profile'
+        && contactForm.get('firstName')?.pristine && contactForm.get('lastName')?.pristine && contactForm.get('name').disabled) {
+      const [first, ...rest] = this.selectShippingAddress.trim().split(/\s+/);
+      const firstName = this.isShippingRequired ? first : this.userProfileData.first_name || first;
+      const lastName = this.isShippingRequired ? rest.join(' ') : this.userProfileData.last_name || '';
+      const name = this.isShippingRequired ? this.selectShippingAddress : [firstName, lastName].join(' ').trim();
+      if (contactForm.get('name').value !== name) contactForm.patchValue({firstName,lastName,name}, {emitEvent:false});
+    }
+    contactForm.controls['countryCode'].setValidators(this.isShippingRequired ? [Validators.required, Validators.pattern(/^\s*[a-zA-Z]{2}\s*$/)] : []);
+    contactForm.controls['phoneNumber'].setValidators([optionalCheckoutPhone]);
     contactForm.controls['shippingAddress'].setValidators(this.isShippingRequired ? required : []);
     contactForm.controls['city'].setValidators(this.isShippingRequired ? required : []);
-    contactForm.controls['state'].setValidators(this.isShippingRequired && (!pod || country === 'US' || country === 'CA') ? required : []);
+    contactForm.controls['state'].setValidators(this.isShippingRequired && (country === 'US' || country === 'CA')
+      ? [...required, control => regions && !regions.some(region => region.slice(0,2) === control.value) ? { region: true } : null] : []);
     contactForm.controls['zipCode'].setValidators(this.isShippingRequired ? [
-      ...required, ...(!pod || country === 'US' ? [Validators.pattern(/(^\d{5}$)|(^\d{5}-\d{4}$)/)] : [])
+      ...required, ...(country === 'US' ? [Validators.pattern(/(^\d{5}$)|(^\d{5}-\d{4}$)/)] :
+        country === 'CA' ? [Validators.pattern(/^[a-z]\d[a-z] ?\d[a-z]\d$/i)] : [])
     ] : []);
     Object.values(contactForm.controls).forEach(ctrl => ctrl.updateValueAndValidity({ emitEvent: false }));
     contactForm.updateValueAndValidity({ emitEvent: false });

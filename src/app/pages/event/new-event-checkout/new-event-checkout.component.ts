@@ -20,7 +20,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-new-event-checkout',
   templateUrl: './new-event-checkout.component.html',
-  styleUrls: ['./new-event-checkout.component.css', '../../../shared/order-payment/secure-checkout.css']
+  styleUrls: ['../../../shared/order-payment/channel-cart.css', './new-event-checkout.component.css', '../../../shared/order-payment/secure-checkout.css']
 })
 export class NewEventCheckoutComponent implements OnInit, OnDestroy {
 
@@ -109,6 +109,16 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
   submitting = false;
   get cartLineCount(): number { return this.getTicketTypeControls().length + this.getSponsorshipPackages().length; }
   get selectedSponsorships(): any[] { return this.getSponsorshipPackages().filter(item => item.isSelected !== false); }
+  get selectedTickets(): number {
+    return this.getTicketTypeControls().controls.reduce((count, row) =>
+      count + (row.value.isSelected && row.valid ? Number(row.value.quantity) : 0), 0);
+  }
+
+  get invalidSelection(): boolean {
+    return this.getTicketTypeControls().controls.some(row =>
+      row.value.isSelected && (row.invalid || !!row.value.numberOnHandCustomError));
+  }
+
   beginCheckout(): void {
     if (this.getCheckoutItemCount() < 1) return;
     this.checkoutStage = true;
@@ -325,6 +335,7 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
       return;
     }
 
+    this.removePromoCode();
     // Event ticket
     const mainTicketTypeFormGroupArray =
       this.form.controls['ticketTypes'] as FormArray;
@@ -345,7 +356,7 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
     let min_allowed = 0;
     let max_allowed = 0;
     let number_on_hand = ticketType.number_on_hand;
-    let quantityValidatores = [Validators.required];
+    let quantityValidatores = [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/)];
     if (ticketType.min_allowed > 0 && ticketType?.number_on_hand >= ticketType.min_allowed) {
       quantityValidatores.push(Validators.min(ticketType.min_allowed));
       min_allowed = ticketType.min_allowed;
@@ -579,7 +590,12 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
     }
     return null;
   }
+  cartLoading = false;
+  cartLoadFailed = false;
+
   getTicketTypesFromCart() {
+    this.cartLoading = true;
+    this.cartLoadFailed = false;
     this.cartTicketTypes = this.cartData.ticketTypes;
 
     let result = this.cartData.ticketTypes.map((x: any) => x.ticket_type_id);
@@ -589,7 +605,7 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
     }
     this.spinnerService.show();
 
-    this.eventService.getCheckoutEventTicketTypes(this.organizationid, request).subscribe((res: any) => {
+    this.eventService.getCheckoutEventTicketTypes(this.organizationid, request).pipe(finalize(() => this.cartLoading = false)).subscribe((res: any) => {
       // if(res?.length == 1 && res[0].ticket_type?.price_categories[0]?.price == 0){
       //   this.isTicketFree = true;
       // }
@@ -699,7 +715,8 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
       }
 
     },
-      (error: any) => {
+      () => {
+        this.cartLoadFailed = true;
         this.spinnerService.hide();
       }
     );
@@ -943,11 +960,9 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
     return isInvalid;
   }
   showErroFormErroMessage() {
+    setTimeout(() => document.querySelector<HTMLElement>('.purchase-page input.ng-invalid, .purchase-page ejs-maskedtextbox.ng-invalid input')?.focus());
     this.common.markAsTouchedFormControl(this.form);
-    const firstElementWithError = document.querySelector('.numberonhanderror');
-    if (firstElementWithError) {
-      this.common.scrollTo(firstElementWithError);
-    }
+
 
     const control = <FormArray>this.form.controls['ticketTypes'];
     for (let i = 0; i < control.length; i++) {
@@ -1274,8 +1289,8 @@ export class NewEventCheckoutComponent implements OnInit, OnDestroy {
     if (this.promoCodeForm.valid) {
       this.promoCodeForm.controls["promo_code"].setValue(this.promoCodeForm.value.promo_code?.trim());
 
-      let categoryItems: any = this.cartData.ticketTypes.map((item: any, index: number) => {
-        const ticketTypeControl = this.getTicketTypeControls().at(index);
+      const categoryItems = this.getTicketTypeControls().controls.filter(row => row.value.isSelected).map(ticketTypeControl => {
+        const item = ticketTypeControl.value;
         const quantity = ticketTypeControl.get('quantity')?.value || 0;
 
         return {

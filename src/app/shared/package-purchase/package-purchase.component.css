@@ -397,7 +397,7 @@
 :host a:focus-visible,
 :host input:focus-visible,
 :host summary:focus-visible {
-    outline: 3px solid #1667d9;
+    outline: 3px solid #5b2ca0;
     outline-offset: 3px;
 }
 
@@ -948,4 +948,94 @@
 .package-title strong { white-space: nowrap; overflow-wrap: normal; }
 @media (prefers-reduced-motion: reduce) {
     .event-package-grid { scroll-behavior: auto; }
+}
+
+/* Final scoped design */
+:host .purchase-layout {grid-template-columns:minmax(220px,24%) minmax(0,1fr);}
+:host .event-overview {background:#f4f8fb;padding:14px;}
+:host .event-description p {font-size:12px;line-height:1.7;color:#242033;margin:16px 0;white-space:pre-line;}
+:host ::ng-deep .event-overview app-event-metadata i,
+:host ::ng-deep .event-overview app-event-metadata svg {color:#5b2ca0 !important;}
+:host .event-information-boxes {display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+:host .event-overview .event-about-box {margin:0;padding:0;border:1px solid #ded5ec;border-radius:8px;background:#f0edf8;overflow:hidden;box-sizing:border-box;interpolate-size:allow-keywords;}
+:host .event-about-box summary {display:flex;align-items:center;gap:9px;padding:14px;list-style:none;color:#502488;font-weight:600;cursor:pointer;}
+:host .event-about-box summary::-webkit-details-marker {display:none;}
+:host .event-about-box summary::marker {content:"";}
+:host .event-about-box summary span {flex:1;min-width:0;}
+:host .event-info-icon {font-size:17px;color:#5b2ca0;}
+:host .event-toggle-icon {font-size:14px;color:#5b2ca0;}
+:host .event-about-box .bi-dash-lg {display:none;}
+:host .event-about-box[open] .bi-plus-lg {display:none;}
+:host .event-about-box[open] .bi-dash-lg {display:inline-block;}
+:host .event-about-content {padding:12px;margin:0 12px 12px;background:#faf8fd;border-radius:5px;}
+:host .event-overview .event-about-content p {color:#242033;font-size:12px;line-height:1.7;margin:0;}
+:host .event-overview .event-about-content p+p {margin-top:10px;}
+:host .event-about-box::details-content {height:0;opacity:0;overflow:hidden;transition:height .35s ease,opacity .25s ease,content-visibility .35s allow-discrete;}
+:host .event-about-box[open]::details-content {height:auto;opacity:1;}
+:host .event-package-grid {padding-top:12px;}
+:host .event-package-grid .package-option {position:relative;scroll-snap-stop:always;--price-color:#187c49;--title-color:#60636b;--icon-bg:#f0f1f4;}
+:host .event-package-grid .package-option:first-child {--price-color:#502488;--title-color:#502488;--icon-bg:#eee6fa;background:#faf7ff;border-color:var(--ga-banner-border,#a58bc9);}
+:host .event-package-grid .package-option:nth-child(4n+2) {--title-color:#996000;--icon-bg:#fff3d7;border-color:#e8dfc5;}
+:host .event-package-grid .package-option:nth-child(4n+4) {--title-color:#a64b2c;--icon-bg:#fbeae2;}
+:host .best-value {position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:#502488;color:white;font-size:10px;font-weight:700;white-space:nowrap;padding:3px 10px;border-radius:3px;}
+:host .package-title h3 {color:var(--title-color);text-transform:uppercase;}
+:host .package-title strong {color:var(--price-color);font-size:18px;white-space:nowrap;}
+:host .package-title .package-icon,:host .package-title>i {background:var(--icon-bg);border-radius:50%;width:48px;height:48px;flex:0 0 48px;padding:9px;box-sizing:border-box;line-height:30px;}
+:host .package-description {font-size:11px;line-height:1.6;}
+:host .package-option .package-benefits-preview,:host .package-option .package-benefits-remaining {list-style:none;padding-left:0;}
+:host .package-option li {display:flex;align-items:flex-start;gap:7px;}
+:host .benefit-check {color:var(--price-color);flex:0 0 14px;font-size:14px;line-height:1.4;}
+:host .benefit-text {min-width:0;}
+@media (min-width:1200px) { :host .event-package-grid .package-option {flex:0 0 calc((100% - 36px)/4);padding:14px 10px;} }
+@media (min-width:992px) and (max-width:1199px) { :host .purchase-layout {grid-template-columns:minmax(200px,30%) minmax(0,1fr);} }
+@media (max-width:991px) { :host .purchase-layout {grid-template-columns:minmax(0,1fr);} }
+@media (prefers-reduced-motion:reduce) { :host .event-about-box::details-content {transition:none;} }
+
+
+/* Purple theme overrides scoped to purchase components */
+:host ::ng-deep app-event-purchase-header {
+    --bs-primary: #5b2ca0 !important;
+    --bs-primary-rgb: 91, 44, 160 !important;
+    --bs-link-color: #5b2ca0 !important;
+    --bs-link-hover-color: #5b2ca0 !important;
+    --bs-nav-link-color: #5b2ca0 !important;
+    --bs-nav-tabs-link-active-color: #5b2ca0 !important;
+}
+:host ::ng-deep app-event-purchase-header a,
+:host ::ng-deep app-event-purchase-header a i,
+:host ::ng-deep app-event-purchase-header .nav-link,
+:host ::ng-deep app-event-purchase-header [role="tab"],
+:host ::ng-deep app-event-purchase-header .text-primary,
+:host ::ng-deep app-event-purchase-header .step.active,
+:host ::ng-deep app-event-purchase-header .purchase-step.active,
+:host ::ng-deep app-event-purchase-header .checkout-step.active,
+:host ::ng-deep app-event-purchase-header [aria-current="step"] {
+    color: #5b2ca0 !important;
+}
+:host ::ng-deep app-event-purchase-header .nav-link.active,
+:host ::ng-deep app-event-purchase-header a.active,
+:host ::ng-deep app-event-purchase-header [aria-selected="true"] {
+    border-bottom-color: #5b2ca0 !important;
+}
+:host ::ng-deep app-event-purchase-header .active .step-number,
+:host ::ng-deep app-event-purchase-header .active .step-circle,
+:host ::ng-deep app-event-purchase-header .active .step-index,
+:host ::ng-deep app-event-purchase-header [aria-current="step"] .step-number {
+    background-color: #5b2ca0 !important;
+    border-color: #5b2ca0 !important;
+    color: #fff !important;
+}
+:host ::ng-deep .event-overview app-event-metadata i,
+:host ::ng-deep .event-overview app-event-metadata i::before,
+:host ::ng-deep .event-overview app-event-metadata .bi,
+:host ::ng-deep .event-overview app-event-metadata svg,
+:host ::ng-deep .event-overview app-event-metadata .text-primary,
+:host ::ng-deep .event-overview app-event-metadata a,
+:host .event-overview .event-about-box summary,
+:host .event-overview .event-about-box summary span,
+:host .event-overview .event-about-box summary i,
+:host .event-overview summary,
+:host .benefits-toggle,
+:host .selection-footer a {
+    color: #5b2ca0 !important;
 }

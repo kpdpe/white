@@ -10652,3 +10652,17 @@ app-main-layout.events-public-shell app-silentauction .note_help_main {
 app-main-layout.events-public-shell app-silentauction .note_help_main i {
   color: var(--ga-banner-ink, #6132a6) !important;
 }
+app-checkout-contact .checkout-telephone.e-input-group,
+app-checkout-contact .checkout-telephone.e-input-group input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+app-checkout-contact .checkout-telephone.e-input-group input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #9695ae;
+  border-radius: 8px;
+}

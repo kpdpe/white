@@ -1,3 +1,4 @@
+import { finalize } from 'rxjs/operators';
 import { saveChannelCart } from '../../../shared/order-payment/channel-cart';
 import { raffleOrderLine } from '../../../shared/raffle-bundle-cart';
 import { sponsorshipCheckoutError, sponsorshipCheckoutLines } from '../../../shared/sponsorship-checkout';
@@ -151,14 +152,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     })
 
 
-    // Load raffle list first
-    this.loadRaffleList().then(() => {
-      this.cartData = this.common.getCart(this.organizationid, this.common.raffleCartType);
-      if (this.cartData && this.cartData.raffles?.length > 0) {
-        this.cartRaffles = this.cartData.raffles;
-        this.getRaffleFromCart();
-      }
-    });
+    if (this.cartRaffles?.length) this.getRaffleFromCart();
 
     this.logoutEventSubscription = this.authService.getLogoutEventTrigger().subscribe((data: any) => {
       this.onLogout();
@@ -181,16 +175,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     }
   }
 
-  loadRaffleList(): Promise<void> {
-    return new Promise((resolve) => {
-      this.raffleService.getOrganizationRaffles(this.organizationid).subscribe(res => {
-        if (res) {
-          this.raffleList = res.filter((x: any) => x.open);
-        }
-        resolve();
-      });
-    });
-  }
+  cartLoading = false;
+  cartLoadFailed = false;
 
   get hasPrizeEntries():boolean{return (this.cartRaffles||[]).some(row=>!!row.raffle_prize_id);}
 
@@ -213,12 +199,14 @@ export class CheckoutComponent implements OnInit, OnDestroy {
 
         const bundle = raffle.bundle_id ? raffleDetail?.raffle_bundles?.find(b => b.bundle_id === raffle.bundle_id && b.available) : null;
         let newFormgroup = new FormGroup({
+          closed: new FormControl(!raffleDetail),
+          drawing: new FormControl(raffleDetail?.drawing_datetime || null),
           bundle_id: new FormControl(raffle.bundle_id || ''),
           bundle_name: new FormControl(bundle?.name || raffle.bundle_name || ''),
           entries_per_bundle: new FormControl(bundle?.entries_per_bundle || 1),
           bundle_unavailable: new FormControl(!!raffle.bundle_id && !bundle),
           event_id: new FormControl(raffle.event_id),
-          quantity: new FormControl(raffle.quantity, [Validators.required, Validators.min(1)]),
+          quantity: new FormControl(raffle.quantity, [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/)]),
           event_datetime: new FormControl(raffle.event_datetime),
           notes: new FormControl(null),
           name: new FormControl(raffle.name),
@@ -234,7 +222,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
           event: new FormControl(null),
           tickets: new FormControl(raffle.tickets)
         });
-        mainRaffleFormGroupArray.controls.push(newFormgroup);
+        mainRaffleFormGroupArray.push(newFormgroup);
       }
 
       mainRaffleFormGroupArray.updateValueAndValidity();
@@ -362,7 +350,10 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     this.common.addToCart(this.cartData, this.common.raffleCartType);
   }
 
+  submitting = false;
+
   onCheckout() {
+    if (this.submitting) return;
     const sponsorshipError = sponsorshipCheckoutError(this.getSponsorshipPackages().filter(item => item.isSelected !== false));
     if (sponsorshipError) { this.toastMessage.Error(sponsorshipError); return; }
     // Allow sponsorship-only checkout when no raffle ticket form rows are selected.
@@ -440,7 +431,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       if (sponsorships.length) request.sponsorship_checkouts = sponsorships;
 
       this.spinnerService.show();
-      this.raffleService.checkout(this.organizationid, request).subscribe((res: any) => {
+      this.submitting = true;
+      this.raffleService.checkout(this.organizationid, request).pipe(finalize(() => this.submitting = false)).subscribe((res: any) => {
 
         if (res && res?.order_id?.trim()) {
           saveChannelCart('raffle', res.order_id, this.cartData);
@@ -547,6 +539,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
 
   }
   showErroFormErroMessage() {
+    setTimeout(() => document.querySelector<HTMLElement>('.purchase-page input.ng-invalid, .purchase-page ejs-maskedtextbox.ng-invalid input')?.focus());
     this.common.markAsTouchedFormControl(this.form);
 
     const control = <FormArray>this.form.controls['raffles'];
@@ -815,39 +808,48 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   addOne(raffle: FormGroup, index: number) {
     const currentQuantity = raffle.get('quantity').value || 0;
     raffle.get('quantity').setValue(currentQuantity + 1);
-    this.updateCartQuantity(raffle.value.event_id, currentQuantity + 1);
+    this.saveQuantity(raffle);
 
-    if (this.promoCodeForm.get('promo_code').value) {
-      this.removePromoCode();
-    }
   }
 
   removeOne(raffle: FormGroup, index: number) {
     const currentQuantity = raffle.get('quantity').value || 0;
     if (currentQuantity > 1) {
       raffle.get('quantity').setValue(currentQuantity - 1);
-      this.updateCartQuantity(raffle.value.event_id, currentQuantity - 1);
+      this.saveQuantity(raffle);
     }
 
-    if (this.promoCodeForm.get('promo_code').value) {
-      this.removePromoCode();
+  }
+
+
+  saveQuantity(raffle: FormGroup): void {
+    this.removePromoCode();
+    if (raffle.invalid) return;
+    // A raffle can have multiple prizes and bundles. Update only this cart line.
+    const row = this.cartData.raffles.find(item => item.temp_id === raffle.value.temp_id);
+    if (row) {
+      row.quantity = raffle.value.quantity;
+      this.common.addToCart(this.cartData, this.common.raffleCartType);
     }
   }
 
 
-  updateCartQuantity(eventId: string, newQuantity: number) {
-    let cartData = this.common.getCart(this.organizationid, this.common.raffleCartType);
-    if (cartData && cartData.raffles) {
-      cartData.raffles = cartData.raffles.map((item: any) => {
-        if (item.event_id === eventId) {
-          return { ...item, quantity: newQuantity };
-        }
-        return item;
-      });
-      this.common.addToCart(cartData, this.common.raffleCartType);
-    }
+  get invalidSelection(): boolean {
+    return this.getRaffleControls().controls.some(row => row.value.isSelected &&
+      (row.invalid || row.value.closed || row.value.bundle_unavailable));
   }
 
+  get entryCount(): number {
+    return this.getRaffleControls().controls.reduce((total, row) =>
+      total + (row.value.isSelected && row.valid && !row.value.bundle_unavailable
+        ? row.value.quantity * row.value.entries_per_bundle : 0), 0);
+  }
+
+  get bundleCount(): number {
+    return this.getRaffleControls().controls.reduce((total, row) =>
+      total + (row.value.isSelected && row.valid && row.value.bundle_id
+        ? Number(row.value.quantity) : 0), 0);
+  }
 
   calculateCartTotal(): number {
     let total = 0;
@@ -871,44 +873,29 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   }
 
   getRaffleFromCart() {
+    this.cartLoading = true;
+    this.cartLoadFailed = false;
     this.spinnerService.show();
-    this.raffleService.getOrganizationRaffles(this.organizationid).subscribe(res => {
-      if (res) {
-        this.raffleList = res.filter((x: any) => x.open);
-
-        // Update cart raffles with their raffle names
-        if (this.cartData && this.cartData.raffles) {
-          this.cartRaffles = this.cartData.raffles.map(raffle => {
-            let raffleDetail;
-            if (raffle.raffle_prize_id) {
-              // If it's a prize, find the raffle it belongs to
-              raffleDetail = this.raffleList.find(r => r.event_id === raffle.raffle_id);
-            } else {
-              // If it's a raffle ticket, use its own event_id
-              raffleDetail = this.raffleList.find(r => r.event_id === raffle.event_id);
-            }
-
-            return {
-              ...raffle,
-              raffleName: raffleDetail?.name || raffleDetail?.event_id
-            };
-          });
-        }
-        this.cartRaffles = this.cartData.raffles;
+    this.raffleService.getOrganizationRaffles(this.organizationid).pipe(finalize(() => {
+      this.cartLoading = false;
+      this.spinnerService.hide();
+    })).subscribe({
+      next: rows => {
+        if (!Array.isArray(rows)) { this.cartLoadFailed = true; return; }
+        this.raffleList = rows.filter(row => row.open);
         this.setFormData();
-      }
-      this.spinnerService.hide();
-    }, error => {
-      this.spinnerService.hide();
+      },
+      error: () => this.cartLoadFailed = true
     });
   }
 
   onSelectedChange(raffle: any) {
+    this.removePromoCode();
     let mainProductFormGroupArray = <FormArray>this.form.controls['raffles'];
     mainProductFormGroupArray.updateValueAndValidity();
 
     if (raffle.value.isSelected) {
-      raffle.controls["quantity"].setValidators([Validators.required, Validators.min(1)]);
+      raffle.controls["quantity"].setValidators([Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/)]);
 
     }
     else {
@@ -941,8 +928,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     if (this.promoCodeForm.valid) {
       this.promoCodeForm.controls["promo_code"].setValue(this.promoCodeForm.value.promo_code?.trim());
 
-      let categoryItems: any = this.cartData.raffles.map((item: any, index: number) => {
-        const raffleControl = this.getRaffleControls().at(index);
+      const categoryItems = this.getRaffleControls().controls.filter(row => row.value.isSelected).map(raffleControl => {
+        const item = raffleControl.value;
         const quantity = raffleControl.get('quantity')?.value || 0;        
 
         return {

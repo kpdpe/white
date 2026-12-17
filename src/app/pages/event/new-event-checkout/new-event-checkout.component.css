@@ -1,23 +1,3 @@
-
-/* Events purchase styling is local to this checkout component. */
-:host{display:block;color:#101936}.container-new{max-width:1240px!important;width:100%;padding-left:clamp(16px,4vw,40px)!important;padding-right:clamp(16px,4vw,40px)!important}.shopping_expreience_main{padding:24px 0 40px!important}.shopping_expreience_row{border:1px solid #dfe5ee;border-radius:10px;background:#fff;padding:24px!important}.shopping_expreience_cart_header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-bottom:1px solid #dfe5ee;margin-bottom:20px;padding-bottom:16px}.shopping_expreience_cart_header h2{font-size:1.5rem;color:#101936}.cart-clear{margin-left:auto;border:0;background:none;color:#5b2ca0}.clear-prompt{width:100%;padding:16px;background:#f7f4fb}.clear-prompt button{margin-left:12px;min-height:44px}.cart-group-title{font-size:1.15rem;color:#101936;font-weight:700;margin:16px 0}.cart-group-title i{color:#5b2ca0;margin-right:8px}.cardProductViewSingle_item{border:1px solid #dfe5ee;border-radius:8px;padding:16px!important;background:white!important}.nameCartandQuantity h2{font-size:1.1rem!important}.shopping_expreience_cart_img img{border-radius:6px;object-fit:cover;max-height:160px}.AttrbuteItemextraAll{background:#f7f4fb!important;border-radius:6px}.cart-review-actions{width:100%;margin-top:24px}.order-summary{max-width:480px;margin-left:auto;background:#f7f4fb;padding:24px;border-radius:8px}.order-summary h3{font-size:1.15rem}.order-summary p{display:flex;justify-content:space-between;gap:16px}.summary-total{border-top:1px solid #dfe5ee;padding-top:12px;font-size:1.2rem}.order-summary small{color:#566176}.review-buttons{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:24px}.continue-checkout,.submitPay{background:#5b2ca0!important;color:white!important;border:0;border-radius:5px;padding:12px 20px;min-height:44px}.continue-checkout:disabled{opacity:.5}.back-to-cart{color:#5b2ca0;background:none;border:0;padding:12px 0}.shippingLoginBox{margin-top:24px!important;border-top:1px solid #dfe5ee;padding-top:24px}.shippingLoginBox h2{font-size:1.5rem;color:#101936}.shippingLoginBox>p{color:#566176}.all_total{background:#f7f4fb;padding:16px!important;border-radius:8px}.quantityboxCounting button{min-width:44px;min-height:44px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1667d9;outline-offset:3px}@media(max-width:767px){.shopping_expreience_row{padding:16px!important}.order-summary{max-width:none;padding:16px}.review-buttons>*{width:100%;text-align:center}.shopping_expreience_cart_img{max-width:160px}.shippingLoginBox{order:2!important}}
-
-.data-section{padding:0!important}.order-help{max-width:1240px;margin:16px auto 0;padding:0 clamp(16px,4vw,40px);text-align:right}.order-help a,.review-buttons a{color:#5b2ca0}.shopping_expreience_main{margin:0!important}.shopping_expreience_row{box-shadow:none!important}.formqrtCardboard{background:transparent!important}.nameCartandQuantity h2{color:#101936!important}.cart-review-actions .order-summary{margin-top:0}.shopping_expreience_cart_qty button[aria-label]{color:#5b2ca0}
-
-.payment-actions { max-width: 540px; margin: 24px 0 0 auto; }
-.payment-actions .payment-note { margin: 0 0 12px; color: #566176; font-size: .875rem; line-height: 1.5; text-align: right; }
-.payment-action-buttons { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
-.payment-action-buttons button { min-height: 44px; font-size: .95rem; font-weight: 600; border-radius: 5px; }
-.payment-back { border: 0; background: transparent; color: #5b2ca0; padding: 10px 0; }
-.payment-continue { border: 1px solid #5b2ca0; background: #5b2ca0; color: white; padding: 12px 24px; }
-.payment-action-buttons button:disabled { opacity: .6; cursor: wait; }
-@media (max-width: 575px) {
-  .payment-actions { max-width: none; }
-  .payment-actions .payment-note { text-align: left; }
-  .payment-action-buttons { flex-direction: column-reverse; gap: 8px; }
-  .payment-continue { width: 100%; }
-}
-
 .embedded-payment{max-width:1100px;margin:24px auto;padding:24px;border:1px solid #dedfeb;border-radius:10px;background:#fff}.embedded-payment h2{color:#100b50;font-size:24px}.embedded-payment p{font-size:14px;line-height:1.5}.embedded-payment a{color:#6224aa;text-decoration:underline}.payment-frame-status{min-height:21px;margin-top:16px}@media(max-width:600px){.embedded-payment{margin:16px 8px;padding:12px}}
 
 /* Events payment layout; shared site navigation and footer remain owned by main-layout. */

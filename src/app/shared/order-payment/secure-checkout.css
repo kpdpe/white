@@ -23,3 +23,16 @@
 .secure-checkout .muted,.secure-checkout .cart-lock-note{font-size:12px;margin-top:12px}
 @media(max-width:850px){.secure-checkout.payment-layout,.secure-checkout.event-payment-layout{display:flex;flex-direction:column}.secure-checkout>section,.secure-checkout>aside{width:100%;box-sizing:border-box}.secure-checkout>.payment-sidebar{order:-1}}
 @media(max-width:540px){.secure-checkout .payment-card{padding:16px}.secure-checkout .payment-navigation{align-items:flex-start;flex-direction:column}}
+
+/* Preserve the Store payment shell, including its original breakpoint. */
+.purchase-payment.channel-checkout,.event-payment-layout.secure-checkout {max-width:1264px}
+.purchase-payment .secure-checkout.payment-layout,.secure-checkout.event-payment-layout {grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:24px}
+.purchase-payment .secure-checkout .payment-card,.secure-checkout.event-payment-layout .payment-card {border-radius:16px;border-color:#dedcec}
+.purchase-payment .checkout-steps [aria-current] {color:var(--ga-brand-primary,#68228c)}
+@media(min-width:901px) and (min-height:800px){
+  .purchase-payment .payment-sidebar,.event-payment-layout .payment-sidebar {position:sticky;top:90px}
+}
+@media(max-width:900px){
+  .purchase-payment .secure-checkout.payment-layout,.secure-checkout.event-payment-layout {display:flex;flex-direction:column}
+  .purchase-payment .secure-checkout > *,.secure-checkout.event-payment-layout > * {width:100%}
+}
