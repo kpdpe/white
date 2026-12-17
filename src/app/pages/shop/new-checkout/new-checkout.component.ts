@@ -24,14 +24,6 @@ export function optionalCheckoutPhone(control: AbstractControl): ValidationError
   return digits.length >= 10 && digits.length <= 15 ? null : { minlength: true };
 }
 
-// Phone is optional at checkout (GIVE-3099): blank (including an untouched
-// mask) passes; a value that is entered must carry 10 to 15 digits.
-export function optionalCheckoutPhone(control: AbstractControl): ValidationErrors | null {
-  const digits = String(control.value ?? '').replace(/\D/g, '');
-  if (!digits) return null;
-  return digits.length >= 10 && digits.length <= 15 ? null : { minlength: true };
-}
-
 @Component({
   selector: 'app-new-checkout',
   templateUrl: './new-checkout.component.html',
